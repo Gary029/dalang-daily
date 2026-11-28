@@ -1,4 +1,5 @@
-import type { PuzzlePublic, Slot } from './puzzle.ts';
+import type { PuzzlePublic, Setting, Slot } from './puzzle.ts';
+import type { Pose } from './shadow.ts';
 
 export type CardGrade = 'card' | 'gold';
 
@@ -15,7 +16,22 @@ export type Profile = {
   met: Record<string, true>;
   /** puzzle ids whose story chapter is unlocked (for the book) */
   read: string[];
+  /** your own solved scenes, newest last, for the lakon and monthly films */
+  scenes: SceneShot[];
 };
+
+/** one solved scene as you posed it (only your own answer, never the bank's) */
+export type SceneShot = {
+  day: number;
+  id: string;
+  cast: string[];
+  poses: Pose[];
+  lamps: number;
+  setting: Setting;
+};
+
+/** how many past scenes a profile keeps (about two months) */
+export const MAX_SCENES = 70;
 
 export const MAX_OIL = 3;
 
@@ -93,6 +109,7 @@ export type SolveResponse = {
   /** the book after this solve */
   met: Record<string, true>;
   read: string[];
+  scenes: SceneShot[];
 };
 
 export type ShareResponse = {
@@ -136,4 +153,5 @@ export const emptyProfile = (): Profile => ({
   oil: 0,
   met: {},
   read: [],
+  scenes: [],
 });

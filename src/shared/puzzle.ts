@@ -30,6 +30,18 @@ import {
 
 export type Slot = Pose | null;
 
+/** where a scene happens; drawn faintly behind the shadows, never scored */
+export type Setting =
+  | 'palace'
+  | 'mountain'
+  | 'forest'
+  | 'sea'
+  | 'camp'
+  | 'village'
+  | 'garden'
+  | 'city'
+  | 'heaven';
+
 /** What the post needs to play a puzzle. The answer is not in here. */
 export type PuzzlePublic = {
   id: string;
@@ -46,6 +58,9 @@ export type PuzzlePublic = {
   lamps: number;
   /** which joints move: 0 front shoulder, 1 + elbow, 2 + back arm, 3 + head */
   joints: number;
+  setting: Setting;
+  /** puppets who start exactly where yesterday's scene left them */
+  continues: string[];
   /** run-length encoded target shadow: what the match is checked against */
   target: string;
   /** the same target as outlines, only for drawing it smoothly */
@@ -94,6 +109,8 @@ export const toPublic = (p: PuzzleDef): PuzzlePublic => ({
   par: p.par,
   lamps: p.lamps,
   joints: p.joints,
+  setting: p.setting,
+  continues: p.continues,
   target: p.target,
   targetShapes: shapesOf(p.offered, p.solution, p.lamps),
 });
@@ -338,3 +355,24 @@ export const maskWidth = (m: Mask): number => {
   }
   return hi < lo ? 0 : hi - lo + 1;
 };
+
+// --- months, for the monthly film --------------------------------------------
+
+const dateOf = (day: number) => new Date(ANCHOR_UTC + day * DAY_MS);
+
+/** the calendar month a puzzle day falls in */
+export const monthOf = (day: number): { key: string; label: string } => {
+  const d = dateOf(day);
+  return {
+    key: `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`,
+    label: d.toLocaleDateString('en-GB', {
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    }),
+  };
+};
+
+/** the last day of a month: the day its film is ready */
+export const isMonthEnd = (day: number): boolean =>
+  monthOf(day).key !== monthOf(day + 1).key;

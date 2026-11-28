@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import type { CardGrade } from '../shared/api.ts';
+import type { CardGrade, SceneShot } from '../shared/api.ts';
 import { RANKS, rankFor } from '../shared/api.ts';
 import { FIGURES, SETS, figure } from '../shared/figures.ts';
 import { PUSAKA, pusaka } from '../shared/pusaka.ts';
 import tales from '../shared/tales.json';
+import { lakonScenes, monthFilms } from './films.ts';
 import { Icon, KAWUNG, PuppetArt, PusakaArt } from './ui.tsx';
 
 /**
@@ -34,6 +35,11 @@ export const Book = (props: {
   onPusaka: (id: string) => void;
   onWayang: (id: string) => void;
   onMake: (() => void) | null;
+  /** your solved scenes, for the films */
+  scenes: SceneShot[];
+  /** today's puzzle day, to find this month */
+  today: number;
+  onFilm: (title: string, scenes: SceneShot[]) => void;
 }) => {
   const [tab, setTab] = useState<Tab>('pusaka');
   const owned = Object.keys(props.cards).length;
@@ -166,9 +172,44 @@ export const Book = (props: {
 
       {tab === 'lakon' && (
         <div className="sets lakon">
+          <section className="set films">
+            <h3>
+              Films{' '}
+              <span className="muted">your own scenes, in story order</span>
+            </h3>
+            <div className="row">
+              {monthFilms(props.scenes, props.today).map((m) => (
+                <button
+                  key={m.key}
+                  className="btn ghost"
+                  onClick={() => props.onFilm(`${m.label}`, m.scenes)}
+                >
+                  {m.current ? 'This month' : m.label} · {m.scenes.length}{' '}
+                  {m.scenes.length === 1 ? 'scene' : 'scenes'}
+                </button>
+              ))}
+              {props.scenes.length === 0 && (
+                <p className="muted">
+                  Solve a day's shadow and it joins this month's film.
+                </p>
+              )}
+            </div>
+          </section>
           {LAKONS.map((l) => (
             <section key={l} className="set">
-              <h3>{l}</h3>
+              <h3>
+                {l}
+                {lakonScenes(props.scenes, l).length > 0 && (
+                  <button
+                    className="link-btn film-link"
+                    onClick={() =>
+                      props.onFilm(l, lakonScenes(props.scenes, l))
+                    }
+                  >
+                    Watch the film
+                  </button>
+                )}
+              </h3>
               <ol className="chapters">
                 {TALES.filter((t) => t.lakon === l).map((t, n) =>
                   props.read.includes(t.id) ? (

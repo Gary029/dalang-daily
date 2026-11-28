@@ -218,3 +218,49 @@ test('a solve fills the book: the pusaka, the wayang met and the chapter', async
     assert.equal(r.met[id], undefined, 'decoys are not met');
   assert.deepEqual(r.read, [def.id]);
 });
+
+test('a puppet carried over starts exactly where yesterday ended', () => {
+  let carried = 0;
+  BANK.puzzles.forEach((p, k) => {
+    if (k % 7 === 0) assert.deepEqual(p.continues, [], `${p.id} opens a lakon`);
+    for (const id of p.continues) {
+      const prev = BANK.puzzles[k - 1]!;
+      const was = prev.solution[prev.offered.indexOf(id)];
+      const now = p.start[p.offered.indexOf(id)];
+      assert.deepEqual(now, was, `${p.id}: ${id}`);
+      carried++;
+    }
+  });
+  assert.ok(carried >= 6, `only ${carried} puppets carry over`);
+});
+
+test('a story solve keeps your own scene for the films', async () => {
+  const kv = memoryKV();
+  const def = BANK.puzzles[1]!;
+  const r = await recordSolve(kv, {
+    postId: 't3_film',
+    user: 'u',
+    info: { day: 1, index: 1 },
+    def,
+    slots: def.solution,
+    moves: 99,
+  });
+  assert.equal(r.scenes.length, 1);
+  const shot = r.scenes[0]!;
+  assert.equal(shot.id, def.id);
+  assert.equal(shot.setting, def.setting);
+  assert.deepEqual(
+    shot.cast,
+    def.cast
+      .filter((id) => def.offered.includes(id))
+      .sort((a, b) => def.offered.indexOf(a) - def.offered.indexOf(b))
+  );
+});
+
+test('the month ends where the calendar says', async () => {
+  const { isMonthEnd, monthOf } = await import('./puzzle.ts');
+  // day 0 is Mon 23 Nov 2026, so day 7 is 30 Nov and day 8 is 1 Dec
+  assert.equal(isMonthEnd(7), true);
+  assert.equal(isMonthEnd(6), false);
+  assert.equal(monthOf(8).label, 'December 2026');
+});

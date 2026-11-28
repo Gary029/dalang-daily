@@ -1098,3 +1098,33 @@ button:focus-visible {
 .reveal.finale {
   z-index: 30;
 }
+
+/* ---------- films ---------- */
+.film-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+.film-canvas {
+  max-width: 100%;
+  max-height: 100%;
+  border: 6px solid var(--wood);
+  border-radius: 6px;
+}
+.film-actions {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 12px calc(16px + env(safe-area-inset-bottom));
+}
+.film-link {
+  margin-left: 10px;
+  font-size: 13px;
+}
+.films .row {
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-start;
+}

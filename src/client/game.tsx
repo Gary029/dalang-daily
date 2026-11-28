@@ -9,7 +9,12 @@ import {
   useState,
 } from 'react';
 import { createRoot } from 'react-dom/client';
-import type { CardGrade, SolveResponse, TodayResponse } from '../shared/api.ts';
+import type {
+  CardGrade,
+  SceneShot,
+  SolveResponse,
+  TodayResponse,
+} from '../shared/api.ts';
 import { MAX_OIL, rankFor } from '../shared/api.ts';
 import { shareText } from '../shared/share.ts';
 import { SETS, figure } from '../shared/figures.ts';
@@ -18,6 +23,8 @@ import { decodeMask, equal, matchRatio } from '../shared/grid.ts';
 import {
   LEVELS,
   WEEKDAYS,
+  isMonthEnd,
+  monthOf,
   shadowOf,
   shapesOf,
   type PuzzlePublic,
@@ -33,6 +40,8 @@ import { api } from './api.ts';
 import { isMuted, setMuted, solvedPhrase, tick, wrongPhrase } from './audio.ts';
 import { Kelir } from './board.tsx';
 import { Book, PusakaView } from './book.tsx';
+import { monthFilms } from './films.ts';
+import { Film } from './film.tsx';
 import { Builder } from './builder.tsx';
 import { Finale } from './finale.tsx';
 import { Reveal } from './reveal.tsx';
@@ -134,6 +143,17 @@ const firstTip = (puzzle: PuzzlePublic): string | null => {
 
 type Toast = { text: string; id: number };
 
+/** "Bima stands where yesterday's scene ended." for puppets carried over */
+const carried = (p: PuzzlePublic): string => {
+  const names = p.continues.map((id) => figure(id).name);
+  if (names.length === 0) return '';
+  const who =
+    names.length === 1
+      ? names[0]
+      : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+  return `${who} ${names.length === 1 ? 'stands' : 'stand'} where yesterday's scene ended. `;
+};
+
 const App = () => {
   const [data, setData] = useState<TodayResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -164,11 +184,13 @@ const App = () => {
   const [book, setBook] = useState<{
     met: Record<string, true>;
     read: string[];
-  }>({
-    met: {},
-    read: [],
-  });
+    scenes: SceneShot[];
+  }>({ met: {}, read: [], scenes: [] });
   const [finale, setFinale] = useState(false);
+  const [film, setFilm] = useState<{
+    title: string;
+    scenes: SceneShot[];
+  } | null>(null);
   const [muted, setMute] = useState(isMuted());
   const [toast, setToast] = useState<Toast | null>(null);
   const [tip, setTip] = useState<string | null>(null);
@@ -187,7 +209,11 @@ const App = () => {
       .then((d) => {
         setData(d);
         setCards(d.profile.cards);
-        setBook({ met: d.profile.met ?? {}, read: d.profile.read ?? [] });
+        setBook({
+          met: d.profile.met ?? {},
+          read: d.profile.read ?? [],
+          scenes: d.profile.scenes ?? [],
+        });
         setHints(d.hints);
         if (d.solved) {
           setMode('daily');
@@ -210,6 +236,7 @@ const App = () => {
             tale: d.tale,
             met: d.profile.met ?? {},
             read: d.profile.read ?? [],
+            scenes: d.profile.scenes ?? [],
             oil: d.profile.oil,
             oilUsed: 0,
             board: d.board,
@@ -270,7 +297,7 @@ const App = () => {
           return;
         }
         setCards(r.cards);
-        setBook({ met: r.met, read: r.read });
+        setBook({ met: r.met, read: r.read, scenes: r.scenes });
         setSentTrail([...trail.current]);
         setTimeout(() => {
           if (mode === 'warmup') markSeen('warmup');
@@ -489,6 +516,7 @@ const App = () => {
         glow={glow}
         overflow={mode === 'warmup' || showsOverflow(puzzle.weekday)}
         lamps={puzzle.lamps}
+        setting={mode === 'warmup' ? undefined : puzzle.setting}
         pickable={pickable}
         onPick={(k) => setSel(k)}
         label={
@@ -523,7 +551,7 @@ const App = () => {
       )}
 
       <p className="coach" aria-live="polite">
-        {coach ?? (mode === 'daily' ? puzzle.scene : '')}
+        {coach ?? (mode === 'daily' ? `${carried(puzzle)}${puzzle.scene}` : '')}
       </p>
 
       <div className="controls" aria-label="Move the selected puppet">
@@ -684,6 +712,15 @@ const App = () => {
           hints={hints.length}
           trail={sentTrail}
           canMake={!!data.username && Object.keys(book.met).length >= 2}
+          onMonthFilm={
+            isMonthEnd(data.day) && !data.author
+              ? () => {
+                  const m = monthFilms(book.scenes, data.day)[0];
+                  if (m) setFilm({ title: m.label, scenes: m.scenes });
+                }
+              : null
+          }
+          monthLabel={monthOf(data.day).label}
           onFinale={
             puzzle.weekday === 6 && !data.author ? () => setFinale(true) : null
           }
@@ -709,6 +746,9 @@ const App = () => {
           onClose={() => setAlbum(false)}
           onPusaka={setCard}
           onWayang={setWayang}
+          scenes={book.scenes}
+          today={data.day}
+          onFilm={(title, scenes) => setFilm({ title, scenes })}
           onMake={
             data.username && Object.keys(book.met).length >= 2
               ? () => {
@@ -727,6 +767,13 @@ const App = () => {
         />
       )}
       {wayang && <CardView id={wayang} onClose={() => setWayang(null)} />}
+      {film && (
+        <Film
+          title={film.title}
+          scenes={film.scenes}
+          onDone={() => setFilm(null)}
+        />
+      )}
       {finale && result && (
         <Finale
           offered={puzzle.offered}
@@ -760,6 +807,8 @@ const ResultCard = (props: {
   onMake: () => void;
   onCopy: (text: string) => void;
   onFinale: (() => void) | null;
+  onMonthFilm: (() => void) | null;
+  monthLabel: string;
 }) => {
   const { data, puzzle, result } = props;
   const copyText = shareText(
@@ -896,6 +945,11 @@ const ResultCard = (props: {
           Book
         </button>
       </div>
+      {props.onMonthFilm && (
+        <button className="btn wide" onClick={props.onMonthFilm}>
+          Your film of {props.monthLabel} is ready
+        </button>
+      )}
       {props.onFinale && (
         <button className="btn wide" onClick={props.onFinale}>
           Watch the week's finale

@@ -1,5 +1,6 @@
 import {
   MAX_OIL,
+  MAX_SCENES,
   emptyProfile,
   rankFor,
   type BoardRow,
@@ -300,6 +301,7 @@ export const recordSolve = async (
       myRank: null,
       met: profile.met,
       read: profile.read,
+      scenes: profile.scenes,
       ...c,
     };
   }
@@ -320,6 +322,26 @@ export const recordSolve = async (
     // the book: who you met, which chapters you can read
     for (const id of def.cast) profile.met[id] = true;
     if (def.tale && !profile.read.includes(def.id)) profile.read.push(def.id);
+    // keep the scene as you posed it, for the films (story days only)
+    if (!isWarmup && !isUgc(def)) {
+      const placed = def.offered.flatMap((id, k) => {
+        const pose = slots[k];
+        return pose ? [{ id, pose }] : [];
+      });
+      profile.scenes = [
+        ...(profile.scenes ?? []).filter((q) => q.day !== info.day),
+        {
+          day: info.day,
+          id: def.id,
+          cast: placed.map((q) => q.id),
+          poses: placed.map((q) => q.pose),
+          lamps: def.lamps,
+          setting: def.setting,
+        },
+      ]
+        .sort((a, b) => a.day - b.day)
+        .slice(-MAX_SCENES);
+    }
     if (isWarmup) {
       profile.warmupDone = true;
     } else if (isUgc(def)) {
@@ -375,6 +397,7 @@ export const recordSolve = async (
     oilUsed,
     met: profile.met,
     read: profile.read,
+    scenes: profile.scenes,
     ...(isWarmup ? { board: [], myRank: null } : await board(kv, postId, user)),
     ...c,
   };

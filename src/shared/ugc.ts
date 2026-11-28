@@ -116,6 +116,8 @@ export const toUgc = (
   par: check.par,
   lamps: 1,
   joints: 3,
+  setting: 'village',
+  continues: [],
   target: encodeMask(shadowOf(req.offered, req.slots)),
   solution: [...req.slots],
   cards: [],

@@ -149,6 +149,16 @@ const cempalaClip = (a: AudioContext) => {
   });
 };
 
+let tap: MediaStreamAudioDestinationNode | null = null;
+
+/** a live copy of the gamelan, for recording the film as a video */
+export const audioTap = (): MediaStream | null => {
+  const a = ac();
+  if (!a) return null;
+  tap ??= a.createMediaStreamDestination();
+  return tap.stream;
+};
+
 const play = (buf: AudioBuffer, at: number, gain: number) => {
   const a = ac();
   if (!a) return;
@@ -157,6 +167,7 @@ const play = (buf: AudioBuffer, at: number, gain: number) => {
   const g = a.createGain();
   g.gain.value = gain * 0.7; // GamelanPlayer master volume
   src.connect(g).connect(a.destination);
+  if (tap) g.connect(tap);
   src.start(a.currentTime + at);
 };
 

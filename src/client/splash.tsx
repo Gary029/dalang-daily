@@ -65,6 +65,7 @@ const Splash = () => {
               selected={null}
               glow={solved ? 1 : 0}
               lamps={p.lamps}
+              setting={p.setting}
               label={`Today's outline: ${p.title}`}
             />
           </div>

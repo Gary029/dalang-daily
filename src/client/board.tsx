@@ -6,6 +6,7 @@ import {
   type PointerEvent,
 } from 'react';
 import { GH, GW, getBit, type Mask } from '../shared/grid.ts';
+import type { Setting } from '../shared/puzzle.ts';
 import { LAMP_B_DX, type PlacedPolys } from '../shared/shadow.ts';
 import { cellAt, drawKelir } from './kelir.ts';
 
@@ -17,6 +18,7 @@ type Props = {
   lamps?: number;
   glow?: number;
   overflow?: boolean;
+  setting?: Setting | undefined;
   /** puppet masks in stage order, for tapping a shadow to pick it */
   pickable?: { index: number; mask: Mask }[];
   onPick?: (index: number | null) => void;
@@ -52,7 +54,7 @@ export const Kelir = (props: Props) => {
     return () => ro.disconnect();
   }, [props.maxWidth]);
 
-  const { shadow, target, selected, glow, overflow } = props;
+  const { shadow, target, selected, glow, overflow, setting } = props;
   useEffect(() => {
     const c = canvas.current;
     if (!c || size.w === 0) return;
@@ -66,8 +68,9 @@ export const Kelir = (props: Props) => {
       selected,
       glow: glow ?? 0,
       overflow: overflow ?? true,
+      setting,
     });
-  }, [shadow, target, selected, glow, overflow, size]);
+  }, [shadow, target, selected, glow, overflow, setting, size]);
 
   const onPointer = (e: PointerEvent<HTMLCanvasElement>) => {
     if (!props.onPick || !canvas.current) return;

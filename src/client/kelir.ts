@@ -1,5 +1,7 @@
 import { GH, GW, type Poly } from '../shared/grid.ts';
+import type { Setting } from '../shared/puzzle.ts';
 import type { PlacedPolys } from '../shared/shadow.ts';
+import { settingLayer } from './setting.ts';
 
 /**
  * Draws the kelir with smooth shadows. The grid decides the match; this only
@@ -15,6 +17,8 @@ export type KelirLayers = {
   glow?: number;
   /** paint shadow that falls outside the outline red (off on the hardest days) */
   overflow?: boolean;
+  /** the scene's place, painted faintly into the cloth (never scored) */
+  setting?: Setting | undefined;
 };
 
 let clothCache: { w: number; h: number; c: HTMLCanvasElement } | null = null;
@@ -140,6 +144,11 @@ export const drawKelir = (canvas: HTMLCanvasElement, layers: KelirLayers) => {
   const ctx = canvas.getContext('2d')!;
   ctx.clearRect(0, 0, w, h);
   ctx.drawImage(cloth(w, h), 0, 0);
+  if (layers.setting) {
+    ctx.globalAlpha = 0.09;
+    ctx.drawImage(settingLayer(w, h, layers.setting), 0, 0);
+    ctx.globalAlpha = 1;
+  }
   if (layers.glow) {
     ctx.globalAlpha = layers.glow * 0.45;
     const g = ctx.createRadialGradient(

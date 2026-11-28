@@ -97,6 +97,21 @@ if (params.get('album') === 'all') {
     for (const id of q.cast) p.met[id] = true;
     if (!p.read.includes(q.id)) p.read.push(q.id);
   }
+  // a month of solved scenes, so the films have something to play
+  p.scenes = BANK.puzzles.map((q, k) => {
+    const placed = q.offered.flatMap((id, n) => {
+      const pose = q.solution[n];
+      return pose ? [{ id, pose }] : [];
+    });
+    return {
+      day: day - BANK.puzzles.length + 1 + k,
+      id: q.id,
+      cast: placed.map((x) => x.id),
+      poses: placed.map((x) => x.pose),
+      lamps: q.lamps,
+      setting: q.setting,
+    };
+  });
   p.warmupDone = true;
   await kv.set(`profile:${USER}`, JSON.stringify(p));
 }

@@ -15,6 +15,7 @@ import {
   type Mask,
 } from '../src/shared/grid.ts';
 import {
+  type Setting,
   parOf,
   shadowOf,
   solve,
@@ -32,6 +33,7 @@ import {
   partMask,
   poseFromIndex,
   puppetMask,
+  samePose,
   type Pose,
 } from '../src/shared/shadow.ts';
 import { andNotInto, emptyMask, orInto } from '../src/shared/grid.ts';
@@ -46,6 +48,8 @@ type Spec = {
   tale: string;
   /** the heirloom this scene gives */
   pusaka: string;
+  /** where the scene happens, drawn faintly on the kelir */
+  setting: Setting;
 };
 
 const W1 = 'Bima Suci';
@@ -62,6 +66,7 @@ export const STORY: Spec[] = [
     decoys: ['gareng'],
     tale: 'Semar laughs and the night begins. In Astina, King Duryudana wants Bima gone before the great war, and the teacher Durna has an idea: send him to find the water of life. Who will Durna call?',
     pusaka: 'kayon',
+    setting: 'palace',
   },
   {
     lakon: W1,
@@ -72,6 +77,7 @@ export const STORY: Spec[] = [
     decoys: ['arjuna', 'buta'],
     tale: "Durna swears the water, Tirta Pawitra, lies in a cave on Mount Candramuka. Bima's brothers smell a trap. Bima bows to his teacher and simply walks. But the mountain is not empty.",
     pusaka: 'rujakpolo',
+    setting: 'mountain',
   },
   {
     lakon: W1,
@@ -82,6 +88,7 @@ export const STORY: Spec[] = [
     decoys: ['cakil', 'duryudana'],
     tale: "The giants Rukmuka and Rukmakala rush at him, and Bima knocks their heads together. Where they fall, the gods Indra and Bayu stand, freed from Batara Guru's curse. “There is no water here,” they say. On the way down, another giant waits in the trees.",
     pusaka: 'pancanaka',
+    setting: 'mountain',
   },
   {
     lakon: W1,
@@ -92,6 +99,7 @@ export const STORY: Spec[] = [
     decoys: ['arjuna', 'buta'],
     tale: 'Cakil spins in, all twirls and knife. Bima does not dance. Like every Cakil, the giant ends on his own keris. Bima stamps back to Astina, and somewhere behind him two familiar voices are arguing.',
     pusaka: 'keris-cakil',
+    setting: 'forest',
   },
   {
     lakon: W1,
@@ -102,6 +110,7 @@ export const STORY: Spec[] = [
     decoys: ['bagong', 'semar', 'sengkuni'],
     tale: 'Gareng says the water was a trick; Petruk says a teacher never lies. They settle it with a song and a fall. In Astina, Durna tells Bima the mountain was only a test: the real water lies at the bottom of the sea. Someone in the palace is smiling.',
     pusaka: 'kentongan',
+    setting: 'mountain',
   },
   {
     lakon: W1,
@@ -111,6 +120,7 @@ export const STORY: Spec[] = [
     decoys: ['yudhistira', 'arjuna'],
     tale: 'Sengkuni whispers to Duryudana: no man comes back from the deep. Bima walks into the waves anyway, and the naga Nemburnawa coils around him. He tears it apart with his thumbnail Pancanaka. Then, in the quiet of the deep, someone small speaks his name.',
     pusaka: 'dadu',
+    setting: 'palace',
   },
   {
     lakon: W1,
@@ -121,6 +131,7 @@ export const STORY: Spec[] = [
     decoys: ['guru', 'bagong'],
     tale: 'Dewaruci tells Bima to enter his left ear. Inside lies a world wider than the sea, and there Bima learns the water of life was never outside him. He comes home calm. Next week, on Mount Indrakila, another Pandawa sits down to be still.',
     pusaka: 'tirta',
+    setting: 'sea',
   },
   {
     lakon: W2,
@@ -131,6 +142,7 @@ export const STORY: Spec[] = [
     decoys: ['nakula'],
     tale: 'Mpu Kanwa told it in Old Javanese almost a thousand years ago: Arjuna goes up the mountain to ask the gods for a weapon, so his brothers can win back what the Kurawa took. Before he goes, the eldest brother has one thing to say.',
     pusaka: 'pulanggeni',
+    setting: 'mountain',
   },
   {
     lakon: W2,
@@ -140,6 +152,7 @@ export const STORY: Spec[] = [
     decoys: ['sadewa', 'sengkuni'],
     tale: 'Yudhistira gives Arjuna his blessing and a warning: the gods will test you. While Arjuna is gone, the camp needs guards.',
     pusaka: 'kalimasada',
+    setting: 'palace',
   },
   {
     lakon: W2,
@@ -149,6 +162,7 @@ export const STORY: Spec[] = [
     decoys: ['arjuna', 'gareng'],
     tale: "Nakula and Sadewa watch all night, and nothing comes. On the mountain, Indra sends seven nymphs of heaven, Supraba and Tilotama among them, to break Arjuna's stillness. He does not open his eyes. Then something less lovely comes out of the forest.",
     pusaka: 'gandewa',
+    setting: 'camp',
   },
   {
     lakon: W2,
@@ -159,6 +173,7 @@ export const STORY: Spec[] = [
     decoys: ['bima', 'buta'],
     tale: 'Cakil spins and slashes; Arjuna barely moves. As in every flower battle, the giant falls on his own keris. Then an old brahmin climbs the path and asks Arjuna why he wants a weapon. Arjuna answers well, and the old man is Indra. Down in the village, Bagong heard it all wrong.',
     pusaka: 'wijayakusuma',
+    setting: 'forest',
   },
   {
     lakon: W2,
@@ -169,6 +184,7 @@ export const STORY: Spec[] = [
     decoys: ['gareng', 'semar', 'sengkuni'],
     tale: 'By the time Bagong finishes, Arjuna is not in the story and all seven nymphs wanted Bagong. Petruk laughs so hard he falls over. In Astina, nobody is laughing.',
     pusaka: 'kendhi',
+    setting: 'village',
   },
   {
     lakon: W2,
@@ -179,6 +195,7 @@ export const STORY: Spec[] = [
     decoys: ['yudhistira', 'cakil'],
     tale: 'Duryudana fears what Arjuna will bring down from the mountain. Sengkuni has a plan, as always. But the gods have their own: the giant king Niwatakawaca threatens heaven, and only a man can kill him. Someone is already hunting on Indrakila.',
     pusaka: 'gada-inten',
+    setting: 'palace',
   },
   {
     lakon: W2,
@@ -189,6 +206,7 @@ export const STORY: Spec[] = [
     decoys: ['bima', 'duryudana'],
     tale: "Arjuna and the hunter shoot the same boar, quarrel and fight, until the hunter shows his true face: Batara Guru, who gives him the arrow Pasopati. With Supraba's help Arjuna learns the giant king's secret and shoots him through the tip of his tongue. Next week, across the sea, a prince has lost everything.",
     pusaka: 'pasopati',
+    setting: 'heaven',
   },
   {
     lakon: W3,
@@ -199,6 +217,7 @@ export const STORY: Spec[] = [
     decoys: ['arjuna'],
     tale: 'The dying bird Jatayu told him: the giant king of Alengka took her. Now Rama waits in his camp at Maliawan with the monkey king Sugriwa and his army. One white monkey steps forward and bows.',
     pusaka: 'guwawijaya',
+    setting: 'forest',
   },
   {
     lakon: W3,
@@ -208,6 +227,7 @@ export const STORY: Spec[] = [
     decoys: ['bima', 'buta'],
     tale: "Rama puts his ring in Hanoman's hand: show her this, and she will know you come from me. Hanoman climbs a mountain by the shore. Between him and Alengka lies the whole sea.",
     pusaka: 'ampal',
+    setting: 'camp',
   },
   {
     lakon: W3,
@@ -218,6 +238,7 @@ export const STORY: Spec[] = [
     decoys: ['cakil', 'rahwana'],
     tale: 'The sea giant opens its mouth; Hanoman flies in and out again. On the far shore the lovely Sayempraba feeds him, and her food blinds him, until the old bird Sempati gives him back his sight. Ahead, Alengka glows. Somewhere inside is a garden.',
     pusaka: 'poleng',
+    setting: 'sea',
   },
   {
     lakon: W3,
@@ -228,6 +249,7 @@ export const STORY: Spec[] = [
     decoys: ['arjuna', 'bagong'],
     tale: 'Sinta weeps, then laughs, then takes a jewel from her hair: give him this, and tell him I wait. Hanoman could carry her home, but she says Rama himself must come. Then Hanoman lets the giants see him.',
     pusaka: 'konde',
+    setting: 'garden',
   },
   {
     lakon: W3,
@@ -238,6 +260,7 @@ export const STORY: Spec[] = [
     decoys: ['cakil', 'rahwana', 'bima'],
     tale: 'Hanoman slips his bonds and leaps from roof to roof with his burning tail, and Alengka burns. The dalang calls this night Hanoman Obong. From his throne, the giant king watches his city glow.',
     pusaka: 'obor',
+    setting: 'city',
   },
   {
     lakon: W3,
@@ -248,6 +271,7 @@ export const STORY: Spec[] = [
     decoys: ['duryudana', 'guru'],
     tale: 'Rahwana swears that no monkey and no prince will take what he has taken. His brother Wibisana begs him to give Sinta back, and is driven out. But the monkey is already over the sea.',
     pusaka: 'mahkota',
+    setting: 'palace',
   },
   {
     lakon: W3,
@@ -257,6 +281,7 @@ export const STORY: Spec[] = [
     decoys: ['bima', 'arjuna'],
     tale: "Rama holds Sinta's jewel and, for the first time in many nights, weeps and smiles. The monkeys begin a causeway across the sea, and the war for Alengka can begin. Next week the dalang lights the lamp again, and Semar steps out to greet the night.",
     pusaka: 'astagina',
+    setting: 'camp',
   },
 ];
 
@@ -355,11 +380,17 @@ const MIN_HIDDEN = 0.15;
 const NEAR_MISS_FROM = 3;
 const NEAR_MISS = 0.86;
 
+/** yesterday's answer, by puppet, for the same lakon */
+type Carry = Map<string, Pose>;
+
+const ATTEMPTS = 100000;
+
 const build = (
   spec: Spec,
   index: number,
   weekday: number,
-  seed: number
+  seed: number,
+  carry: Carry = new Map()
 ): PuzzleDef => {
   const r = rng(seed);
   const pick = <T>(xs: T[]): T => xs[Math.floor(r() * xs.length)]!;
@@ -372,7 +403,7 @@ const build = (
   const [lo, hi] = PAR[weekday]!;
   const lamps = lampsFor(weekday);
   const level = JOINTS[weekday]!;
-  for (let attempt = 0; attempt < 100000; attempt++) {
+  for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
     const goal: Pose[] = spec.cast.map(() => ({
       x: Math.floor(r() * SLOTS),
       d: Math.floor(r() * DEPTHS),
@@ -394,7 +425,12 @@ const build = (
       const k = spec.cast.indexOf(id);
       return k >= 0 ? goal[k]! : null;
     });
+    // most attempts keep yesterday's puppets where they stood; if no puzzle
+    // fits that way, later attempts fall back to a fresh opening scene
+    const continuing = attempt < ATTEMPTS * 0.7;
     const start: Slot[] = offered.map((id): Slot => {
+      const kept = carry.get(id);
+      if (continuing && kept) return { ...kept };
       const onStage = spec.cast.includes(id) ? r() < 0.7 : r() < 0.5;
       if (!onStage) return null;
       return {
@@ -437,6 +473,11 @@ const build = (
       par,
       lamps,
       joints: level,
+      setting: spec.setting,
+      continues: offered.filter((id, k) => {
+        const kept = carry.get(id);
+        return !!kept && !!start[k] && samePose(kept, start[k]!);
+      }),
       target: encodeMask(target),
       solution,
       cards: [spec.pusaka],
@@ -466,6 +507,8 @@ const warmup = (): PuzzleDef => {
     par: parOf(start, solution),
     lamps: 1,
     joints: 0,
+    setting: 'palace',
+    continues: [],
     target: encodeMask(target),
     solution,
     cards: ['blencong'],
@@ -477,8 +520,20 @@ const warmup = (): PuzzleDef => {
 const main = () => {
   const bank = {
     warmup: warmup(),
-    puzzles: STORY.map((s, k) => build(s, k, k % 7, 1000 + k * 7919)),
+    puzzles: [] as PuzzleDef[],
   };
+  // scenes in order; each one inherits the poses yesterday's scene ended in
+  let carry: Carry = new Map();
+  STORY.forEach((s, k) => {
+    if (k % 7 === 0) carry = new Map();
+    const def = build(s, k, k % 7, 1000 + k * 7919, carry);
+    bank.puzzles.push(def);
+    carry = new Map();
+    def.offered.forEach((id, n) => {
+      const pose = def.solution[n];
+      if (pose) carry.set(id, pose);
+    });
+  });
   const out = fileURLToPath(
     new URL('../src/shared/bank.json', import.meta.url)
   );

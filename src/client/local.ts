@@ -11,6 +11,7 @@ import {
   loadProfile,
   loadPuzzle,
   markPlayer,
+  practiceOf,
   recordSolve,
   revealHint,
   savePostInfo,
@@ -48,6 +49,10 @@ const info: PostInfo = {
   day,
   index: BANK.puzzles.indexOf(puzzleForDay(day)),
 };
+if (params.get('demo') === '1') {
+  info.index = 0;
+  info.demo = true;
+}
 const UGC_KEY = 'dalang:ugc:';
 const ugcId = params.get('ugc');
 if (ugcId) {
@@ -130,14 +135,18 @@ export const local = {
     hints: await revealHint(kv, POST, USER, await loadPuzzle(kv, info)),
   }),
   solve: async (req: SolveRequest): Promise<SolveResponse> => {
+    const practice = practiceOf(info, req.puzzleId);
     const def =
-      req.puzzleId === WARMUP.id ? WARMUP : await loadPuzzle(kv, info);
+      req.puzzleId === WARMUP.id
+        ? WARMUP
+        : (practice ?? (await loadPuzzle(kv, info)));
     const played = replay(def, req.actions);
     if (!played.ok) throw new Error(`Bad moves: ${played.reason}`);
     return recordSolve(kv, {
-      postId: POST,
+      postId: practice ? `${POST}:practice:${def.id}` : POST,
+      practice: !!practice,
       user: USER,
-      info,
+      info: practice ? { day: def.index, index: def.index } : info,
       def,
       slots: played.slots,
       moves: played.moves,

@@ -77,6 +77,12 @@ const Splash = () => {
               ? ` · your streak ${data.profile.streak}`
               : ''}
           </p>
+          {data.practice.length > 0 && (
+            <p className="splash-leader">
+              Start here: a 30-second warm-up, today&apos;s shadow, then try any
+              weekday up to the two-lamp Sunday.
+            </p>
+          )}
           {data.board[0] && (
             <p className="splash-leader">
               Best today: u/{data.board[0].name} in {data.board[0].moves} moves

@@ -17,6 +17,7 @@ import {
   loadProfile,
   loadPuzzle,
   postInfo,
+  practiceOf,
   recordSolve,
   revealHint,
   saveUgc,
@@ -96,10 +97,17 @@ api.post('/solve', async (c) => {
   const body = await readBody<SolveRequest>(c);
   if (!body || typeof body.puzzleId !== 'string')
     return c.json(fail('Bad request'), 400);
-  const info = await postInfo(kv, postId, today());
-  const def = body.puzzleId === WARMUP.id ? WARMUP : await loadPuzzle(kv, info);
+  const posted = await postInfo(kv, postId, today());
+  const practice = practiceOf(posted, body.puzzleId);
+  const def =
+    body.puzzleId === WARMUP.id
+      ? WARMUP
+      : (practice ?? (await loadPuzzle(kv, posted)));
   if (body.puzzleId !== def.id)
     return c.json(fail('This post shows a different puzzle'), 400);
+  // a practice day keeps its own record and its own day, for the book
+  const info = practice ? { day: def.index, index: def.index } : posted;
+  const recordKey = practice ? `${postId}:practice:${def.id}` : postId;
   // never trust the post's count: replay its taps from the opening scene
   const played = replay(def, body.actions);
   if (!played.ok) return c.json(fail(`Bad moves: ${played.reason}`), 400);
@@ -107,7 +115,8 @@ api.post('/solve', async (c) => {
   // logged-out players still see their result, nothing is kept
   const store = username ? kv : memoryKV();
   const res = await recordSolve(store, {
-    postId,
+    postId: recordKey,
+    practice: !!practice,
     user: username ?? 'guest',
     info,
     def,

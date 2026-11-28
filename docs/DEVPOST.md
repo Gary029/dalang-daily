@@ -187,6 +187,32 @@ tailwindcss, three.js, webgl, webaudio, canvas, github-actions, node.js
 - Browser demo (same game, server logic in the page): https://gary029.github.io/dalang-daily/
 - Video (optional, under 1 minute): `[youtube link]`
 
+## For judges: what to try (put this in "Testing instructions")
+
+The demo post is a start-here post: it has everything a daily player sees
+over a week and a month, in one place.
+
+1. **Open the post** and play the 30-second warm-up with Semar.
+2. **Solve today's shadow.** When it matches, watch the screen turn round in
+   3D; then read the story chapter and the result card.
+3. **Use the day buttons above the screen** (Mon to Sun) to try each
+   weekday's rules on the past practice week: Monday moves one shoulder;
+   the elbow, the back arm and the head arrive through the week; from
+   Thursday there is no match meter; at the weekend no red overflow; and
+   **Sunday has two lamps** (each puppet casts two shadows; the gap shows
+   its depth) and ends with the **finale** button on the result card.
+   Practice days fill your book but never touch streaks or leaderboards.
+4. **Open the book** (top left): the pusaka you earned, the wayang you met,
+   the chapters you unlocked, and **Films** (your scenes played back with
+   the gamelan; "Save as video" where the browser can record).
+5. **Make a shadow** (in the book, or on a result card) from the wayang you
+   have met; the solver checks it has one answer before it can be posted.
+6. **Comment** posts a spoiler-free result under your name; your flair
+   shows your rank.
+
+The story runs for a whole year from December, one lakon a month
+(`docs/YEAR.md`); the browser demo can jump to any day with `?day=N`.
+
 ## Checklist before submitting
 
 - [ ] `npm run deploy` (or the Deploy workflow) uploaded the app; it stays

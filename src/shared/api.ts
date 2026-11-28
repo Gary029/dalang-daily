@@ -74,6 +74,8 @@ export type TodayResponse = {
   myRank: number | null;
   /** who made this shadow, on a player-made post */
   author: string | null;
+  /** on the start-here post: a week of past days to try, Monday to Sunday */
+  practice: PuzzlePublic[];
 };
 
 export type HintResponse = { type: 'hint'; hints: string[] };

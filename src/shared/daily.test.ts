@@ -270,3 +270,59 @@ test('the month ends where the calendar says', async () => {
   assert.equal(isMonthEnd(6), false);
   assert.equal(monthOf(8).label, 'December 2026');
 });
+
+test('practice days exist only on the start-here post', async () => {
+  const { isDemoPost, practiceOf, PRACTICE } = await import('./game.ts');
+  assert.equal(PRACTICE.length, 7);
+  assert.deepEqual(
+    PRACTICE.map((p) => p.weekday),
+    [0, 1, 2, 3, 4, 5, 6]
+  );
+  assert.equal(PRACTICE[6]!.lamps, 2, 'the practice Sunday has two lamps');
+  assert.equal(isDemoPost({ day: 6, index: 0 }), true, 'old demo posts');
+  assert.equal(isDemoPost({ day: 9, index: 9, demo: true }), true);
+  assert.equal(isDemoPost({ day: 0, index: 0 }), false, "day 0's own post");
+  assert.equal(isDemoPost({ day: 9, index: 9 }), false);
+  assert.equal(isDemoPost({ day: 9, index: -2, ugc: 'u-x' }), false);
+  assert.equal(practiceOf({ day: 9, index: 9 }, PRACTICE[3]!.id), null);
+  assert.equal(
+    practiceOf({ day: 9, index: 0 }, PRACTICE[3]!.id)?.id,
+    PRACTICE[3]!.id
+  );
+  assert.equal(
+    practiceOf({ day: 9, index: 0 }, '2027-01-01'),
+    null,
+    'no future days'
+  );
+});
+
+test('a practice solve fills the book but not the streak or the board', async () => {
+  const { PRACTICE } = await import('./game.ts');
+  const kv = memoryKV();
+  const def = PRACTICE[6]!;
+  const r = await recordSolve(kv, {
+    postId: 't3_demo:practice:' + def.id,
+    practice: true,
+    user: 'judge',
+    info: { day: def.index, index: def.index },
+    def,
+    slots: def.solution,
+    moves: def.par,
+  });
+  assert.equal(r.ok, true);
+  assert.equal(r.streak, 0);
+  assert.deepEqual(r.board, []);
+  assert.deepEqual(r.newCards, def.cards);
+  assert.ok(r.read.includes(def.id));
+  assert.equal(r.scenes.length, 1);
+  const again = await recordSolve(kv, {
+    postId: 't3_demo:practice:' + def.id,
+    practice: true,
+    user: 'judge',
+    info: { day: def.index, index: def.index },
+    def,
+    slots: def.solution,
+    moves: def.par,
+  });
+  assert.deepEqual(again.newCards, [], 'solving it twice changes nothing');
+});

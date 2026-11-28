@@ -189,6 +189,8 @@ const App = () => {
     scenes: SceneShot[];
   }>({ met: {}, read: [], scenes: [] });
   const [finale, setFinale] = useState(false);
+  /** on the start-here post: which practice day is on the screen (null = today) */
+  const [practice, setPractice] = useState<number | null>(null);
   const [film, setFilm] = useState<{
     title: string;
     scenes: SceneShot[];
@@ -257,10 +259,12 @@ const App = () => {
       );
   }, []);
 
+  const practicePuzzle =
+    data && practice !== null ? (data.practice[practice] ?? null) : null;
   const puzzle: PuzzlePublic | null = data
     ? mode === 'warmup'
       ? data.warmup
-      : data.puzzle
+      : (practicePuzzle ?? data.puzzle)
     : null;
   const target = useMemo(
     () => (puzzle ? decodeMask(puzzle.target) : null),
@@ -417,9 +421,13 @@ const App = () => {
     }
   };
 
-  const startDaily = () => {
+  /** switch the screen to today's shadow (null) or a practice day */
+  const chooseDay = (k: number | null) => {
     if (!data) return;
+    setPractice(k);
     setMode('daily');
+    setReveal(null);
+    setFinale(false);
     setResult(null);
     setGlow(0);
     setMoves(0);
@@ -428,7 +436,11 @@ const App = () => {
     actions.current = [];
     setSide('front');
     setSel(null);
-    if (data.solved) {
+    const day = k === null ? null : (data.practice[k] ?? null);
+    if (day) {
+      setSlots(day.start);
+      setTip(firstTip(day));
+    } else if (data.solved) {
       setSlots(data.solved.slots);
       setMoves(data.solved.moves);
       setGlow(1);
@@ -437,6 +449,7 @@ const App = () => {
       setTip(firstTip(data.puzzle));
     }
   };
+  const startDaily = () => chooseDay(null);
 
   if (error) {
     return (
@@ -487,14 +500,16 @@ const App = () => {
           <div className="sub">
             {mode === 'warmup'
               ? 'Warm-up'
-              : `${data.dateLabel} · ${puzzle.title}`}
+              : practice !== null
+                ? `Practice · ${WEEKDAYS[puzzle.weekday]} · ${puzzle.title}`
+                : `${data.dateLabel} · ${puzzle.title}`}
           </div>
         </div>
         <div className="moves" aria-label={`${moves} moves, par ${puzzle.par}`}>
           <span className={moves > puzzle.par ? 'over' : ''}>{moves}</span>
           <small>par {puzzle.par}</small>
         </div>
-        {mode === 'daily' && (
+        {mode === 'daily' && practice === null && (
           <button
             className="icon-btn"
             onClick={() => void askHint()}
@@ -517,6 +532,29 @@ const App = () => {
           <Icon name={muted ? 'mute' : 'sound'} />
         </button>
       </header>
+
+      {mode === 'daily' && data.practice.length > 0 && (
+        <nav className="day-picker" aria-label="Try any day of the week">
+          <span>Try a day:</span>
+          {data.practice.map((p, k) => (
+            <button
+              key={p.id}
+              className={practice === k ? 'on' : ''}
+              aria-pressed={practice === k}
+              onClick={() => chooseDay(k)}
+            >
+              {WEEKDAYS[p.weekday]!.slice(0, 3)}
+            </button>
+          ))}
+          <button
+            className={practice === null ? 'on' : ''}
+            aria-pressed={practice === null}
+            onClick={() => chooseDay(null)}
+          >
+            Today
+          </button>
+        </nav>
+      )}
 
       <Kelir
         shadow={shapes}
@@ -700,6 +738,13 @@ const App = () => {
             {WEEKDAYS[data.puzzle.weekday]}'s puzzle, par {data.puzzle.par}.
             Some puppets in the chest will not belong.
           </p>
+          {data.practice.length > 0 && (
+            <p className="muted small">
+              This is the start-here post: the day buttons above the screen let
+              you try every weekday, from gentle Monday to the two-lamp Sunday.
+              Practice days fill your book but not your streak.
+            </p>
+          )}
           <div className="row">
             <button className="btn" onClick={startDaily}>
               Play today's shadow
@@ -718,6 +763,7 @@ const App = () => {
           onClose={() => setResult(null)}
           onCard={setCard}
           onBehind={() => setReplay(true)}
+          practice={practice !== null}
           hints={hints.length}
           trail={sentTrail}
           canMake={!!data.username && Object.keys(book.met).length >= 2}
@@ -815,6 +861,8 @@ const ResultCard = (props: {
   canMake: boolean;
   onMake: () => void;
   onCopy: (text: string) => void;
+  /** a practice day on the start-here post */
+  practice: boolean;
   onFinale: (() => void) | null;
   onMonthFilm: (() => void) | null;
   monthLabel: string;
@@ -828,8 +876,8 @@ const ResultCard = (props: {
       par: result.par,
       gold: result.gold,
       slots: [],
-      trail: data.solved?.trail ?? props.trail,
-      hints: data.solved?.hints ?? props.hints,
+      trail: (props.practice ? null : data.solved)?.trail ?? props.trail,
+      hints: (props.practice ? null : data.solved)?.hints ?? props.hints,
     },
     result.streak
   ).replace(/\*\*/g, '');
@@ -843,7 +891,9 @@ const ResultCard = (props: {
       <p className="eyebrow">
         {data.author
           ? `Player shadow by u/${data.author}`
-          : `${data.dateLabel} · ${puzzle.lakon}`}
+          : props.practice
+            ? `Practice · ${WEEKDAYS[puzzle.weekday]} · ${puzzle.lakon}`
+            : `${data.dateLabel} · ${puzzle.lakon}`}
       </p>
       <h2 className="display">
         {result.gold ? 'Gold at par' : 'The shadow is true'}
@@ -923,7 +973,7 @@ const ResultCard = (props: {
           ? `Your lamp burned ${result.oilUsed} oil through the nights you missed. Streak kept.`
           : 'Lamp oil: each gold solve adds one. It keeps your streak if you miss a day.'}
       </p>
-      {!data.author && (
+      {!data.author && !props.practice && (
         <div className="tomorrow">
           <PuppetArt
             id={data.tomorrow.figure}

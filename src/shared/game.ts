@@ -11,7 +11,13 @@ import {
   type TodayResponse,
   type TodaySolve,
 } from './api.ts';
-import { WARMUP, puzzleById, puzzleForDay, BANK } from './bank.ts';
+import {
+  WARMUP,
+  PRELUDE_DAYS,
+  puzzleById,
+  puzzleForDay,
+  BANK,
+} from './bank.ts';
 import {
   LEVELS,
   dateLabel,
@@ -44,7 +50,13 @@ export type KV = {
 };
 
 /** which puzzle a post shows: a bank day, or a player-made shadow (`ugc`) */
-export type PostInfo = { day: number; index: number; ugc?: string };
+export type PostInfo = {
+  day: number;
+  index: number;
+  ugc?: string;
+  /** the start-here post: it also offers the practice week */
+  demo?: boolean;
+};
 
 const k = {
   ugc: (id: string) => `ugc:${id}`,
@@ -73,13 +85,32 @@ export const postInfo = async (
       if (typeof v.day === 'number' && typeof v.index === 'number')
         return typeof v.ugc === 'string'
           ? { day: v.day, index: v.index, ugc: v.ugc }
-          : { day: v.day, index: v.index };
+          : v.demo === true
+            ? { day: v.day, index: v.index, demo: true }
+            : { day: v.day, index: v.index };
     } catch {
       /* fall through */
     }
   }
   return { day: today, index: BANK.puzzles.indexOf(puzzleForDay(today)) };
 };
+
+/**
+ * The start-here post. Posts made before the flag existed are recognised by
+ * showing Monday's puzzle (index 0) on a later day.
+ */
+export const isDemoPost = (info: PostInfo): boolean =>
+  info.demo === true || (!info.ugc && info.index === 0 && info.day !== 0);
+
+/**
+ * The practice week on the start-here post: the prelude week, Monday to
+ * Sunday, already past, so judges and new players can try every weekday's
+ * rules without spoiling a future puzzle.
+ */
+export const PRACTICE: PuzzleDef[] = BANK.puzzles.slice(0, PRELUDE_DAYS);
+
+export const practiceOf = (info: PostInfo, id: string): PuzzleDef | null =>
+  isDemoPost(info) ? (PRACTICE.find((p) => p.id === id) ?? null) : null;
 
 export const puzzleOfPost = (info: PostInfo): PuzzleDef =>
   BANK.puzzles[info.index] ?? puzzleForDay(info.day);
@@ -274,6 +305,8 @@ export const recordSolve = async (
     slots: Slot[];
     moves: number;
     trail?: number[] | undefined;
+    /** a practice day on the start-here post: the book fills, nothing else */
+    practice?: boolean;
   }
 ): Promise<SolveResponse> => {
   const { postId, user, info, def, slots } = args;
@@ -343,6 +376,11 @@ export const recordSolve = async (
     }
     if (isWarmup) {
       profile.warmupDone = true;
+    } else if (args.practice) {
+      // remembered so it can't be solved twice, but no streak, oil or board
+      await kv.hSet(k.solvers(postId), {
+        [user]: JSON.stringify({ moves, par: def.par, gold, slots }),
+      });
     } else if (isUgc(def)) {
       // a player-made shadow: on its board, but no cards, streak or oil
       await recordOnBoard(kv, postId, user, {
@@ -397,7 +435,9 @@ export const recordSolve = async (
     met: profile.met,
     read: profile.read,
     scenes: profile.scenes,
-    ...(isWarmup ? { board: [], myRank: null } : await board(kv, postId, user)),
+    ...(isWarmup || args.practice
+      ? { board: [], myRank: null }
+      : await board(kv, postId, user)),
     ...c,
   };
 };
@@ -446,6 +486,7 @@ export const todayFor = async (
     board: b.board,
     myRank: b.myRank,
     author: ugc?.author ?? null,
+    practice: isDemoPost(info) ? PRACTICE.map(toPublic) : [],
   };
 };
 

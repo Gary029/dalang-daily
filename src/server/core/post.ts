@@ -36,7 +36,11 @@ export const createDalangPost = async (opts: { index?: number } = {}) => {
       text: `Today's shadow puzzle: ${def.title}. Open this post on new Reddit or the app to play.`,
     },
   });
-  await savePostInfo(redis, post.id, { day, index });
+  await savePostInfo(
+    redis,
+    post.id,
+    demo ? { day, index, demo: true } : { day, index }
+  );
   return post;
 };
 

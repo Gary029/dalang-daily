@@ -6,7 +6,7 @@ import type {
   SolveResponse,
   TodayResponse,
 } from '../shared/api.ts';
-import { WARMUP, BANK } from '../shared/bank.ts';
+import { WARMUP, BANK, puzzleForDay } from '../shared/bank.ts';
 import {
   loadProfile,
   loadPuzzle,
@@ -45,8 +45,7 @@ const day = params.has('day')
   : dayNumber(Date.now());
 const info: PostInfo = {
   day,
-  index:
-    ((day % BANK.puzzles.length) + BANK.puzzles.length) % BANK.puzzles.length,
+  index: BANK.puzzles.indexOf(puzzleForDay(day)),
 };
 const UGC_KEY = 'dalang:ugc:';
 const ugcId = params.get('ugc');

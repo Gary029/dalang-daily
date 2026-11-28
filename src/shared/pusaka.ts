@@ -1,3 +1,5 @@
+import year from './pusaka-year.json' with { type: 'json' };
+
 /**
  * Pusaka: the heirlooms and objects of the stories. Each solved scene gives
  * one; solved at par with no hints, it turns to gold leaf. Art lives in
@@ -200,6 +202,10 @@ export const PUSAKA: Pusaka[] = [
     source: 'cwa-web.org, "Cupu Manik Asthagina"; Wayang Networks (Sugriwa)',
   },
 ];
+
+/** the year calendar's own heirlooms, written by npm run bank */
+for (const q of year as Pusaka[])
+  if (!PUSAKA.some((p) => p.id === q.id)) PUSAKA.push(q);
 
 export const pusaka = (id: string): Pusaka => {
   const p = PUSAKA.find((q) => q.id === id);

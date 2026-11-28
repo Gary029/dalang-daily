@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BANK } from './bank.ts';
+import { BANK, puzzleForDay } from './bank.ts';
 import {
   loadPuzzle,
   recordSolve,
@@ -101,7 +101,7 @@ test('the story chapter is only sent once the shadow is solved', async () => {
 test("tomorrow's newcomer is a wayang from the next scene", () => {
   for (let day = 0; day < BANK.puzzles.length; day++) {
     const t = tomorrowOf({ day, index: day });
-    const next = BANK.puzzles[(day + 1) % BANK.puzzles.length]!;
+    const next = puzzleForDay(day + 1);
     assert.ok(next.cast.includes(t.figure));
   }
 });
@@ -222,12 +222,18 @@ test('a solve fills the book: the pusaka, the wayang met and the chapter', async
 test('a puppet carried over starts exactly where yesterday ended', () => {
   let carried = 0;
   BANK.puzzles.forEach((p, k) => {
-    if (k % 7 === 0) assert.deepEqual(p.continues, [], `${p.id} opens a lakon`);
+    // a new month opens a new lakon: nobody carries over into it
+    // (1 December follows its own 30 November prologue)
+    if (/-01$/.test(p.id) && p.id !== '2026-12-01')
+      assert.deepEqual(p.continues, [], `${p.id} opens a lakon`);
     for (const id of p.continues) {
       const prev = BANK.puzzles[k - 1]!;
       const was = prev.solution[prev.offered.indexOf(id)];
       const now = p.start[p.offered.indexOf(id)];
-      assert.deepEqual(now, was, `${p.id}: ${id}`);
+      // same place, depth, tilt and facing; joints today's level can't move rest
+      const place = (q: typeof now) =>
+        q && { x: q.x, d: q.d, a: q.a, flip: q.flip };
+      assert.deepEqual(place(now), place(was), `${p.id}: ${id}`);
       carried++;
     }
   });

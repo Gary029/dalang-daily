@@ -3,6 +3,7 @@ import type { CardGrade, SceneShot } from '../shared/api.ts';
 import { RANKS, rankFor } from '../shared/api.ts';
 import { FIGURES, SETS, figure } from '../shared/figures.ts';
 import { PUSAKA, pusaka } from '../shared/pusaka.ts';
+import { dayNumber } from '../shared/puzzle.ts';
 import tales from '../shared/tales.json';
 import { lakonScenes, monthFilms } from './films.ts';
 import { Icon, KAWUNG, PuppetArt, PusakaArt } from './ui.tsx';
@@ -18,12 +19,24 @@ type Tale = {
   title: string;
   weekday: number;
   tale: string;
-  pusaka: string;
+  pusaka?: string;
 };
 const TALES = tales as Tale[];
 const LAKONS = [
   ...new Set(TALES.filter((t) => t.id !== 'warmup').map((t) => t.lakon)),
 ];
+
+/** the puzzle day a chapter plays on (ids are dates, or w1-1.. for the prelude) */
+const dayOfTale = (id: string): number =>
+  /^\d{4}-\d{2}-\d{2}$/.test(id)
+    ? dayNumber(Date.parse(`${id}T00:00:00Z`))
+    : Number(id.split('-')[1] ?? 1) - 1;
+const lakonStart = (l: string) =>
+  Math.min(...TALES.filter((t) => t.lakon === l).map((t) => dayOfTale(t.id)));
+const lakonPusaka = (l: string) =>
+  TALES.filter((t) => t.lakon === l).flatMap((t) =>
+    t.pusaka ? [t.pusaka] : []
+  );
 
 type Tab = 'pusaka' | 'wayang' | 'lakon';
 
@@ -46,7 +59,16 @@ export const Book = (props: {
   const next = RANKS.find((r) => r.min > owned);
   const metCount = FIGURES.filter((f) => props.met[f.id]).length;
   const lakonDone = (l: string) =>
-    TALES.filter((t) => t.lakon === l).every((t) => props.cards[t.pusaka]);
+    lakonPusaka(l).every((id) => props.cards[id]);
+  // the stories so far, and the next one as a teaser; later ones stay hidden
+  const started = LAKONS.filter((l) => lakonStart(l) <= props.today);
+  const shown = [
+    ...started,
+    ...LAKONS.filter((l) => lakonStart(l) > props.today).slice(0, 1),
+  ];
+  const told = TALES.filter(
+    (t) => t.id !== 'warmup' && dayOfTale(t.id) <= props.today
+  ).length;
 
   return (
     <div className="album book" style={{ backgroundImage: KAWUNG }}>
@@ -74,7 +96,7 @@ export const Book = (props: {
             ['wayang', `Wayang ${metCount}/${FIGURES.length}`],
             [
               'lakon',
-              `Lakon ${props.read.filter((id) => id !== 'warmup').length}/${TALES.length - 1}`,
+              `Lakon ${props.read.filter((id) => id !== 'warmup').length}/${told}`,
             ],
           ] as const
         ).map(([id, label]) => (
@@ -100,9 +122,9 @@ export const Book = (props: {
         <div className="sets">
           {[
             { lakon: 'The dalang', ids: ['blencong'] },
-            ...LAKONS.map((l) => ({
+            ...shown.map((l) => ({
               lakon: l,
-              ids: TALES.filter((t) => t.lakon === l).map((t) => t.pusaka),
+              ids: lakonPusaka(l),
             })),
           ].map((group) => (
             <section key={group.lakon} className="set">
@@ -195,7 +217,7 @@ export const Book = (props: {
               )}
             </div>
           </section>
-          {LAKONS.map((l) => (
+          {started.map((l) => (
             <section key={l} className="set">
               <h3>
                 {l}
@@ -211,7 +233,9 @@ export const Book = (props: {
                 )}
               </h3>
               <ol className="chapters">
-                {TALES.filter((t) => t.lakon === l).map((t, n) =>
+                {TALES.filter(
+                  (t) => t.lakon === l && dayOfTale(t.id) <= props.today
+                ).map((t, n) =>
                   props.read.includes(t.id) ? (
                     <li key={t.id}>
                       <p className="eyebrow">

@@ -64,10 +64,12 @@ Dalang, keeps the pusaka you have found (the rest show as silhouettes), the
 wayang you have met and the story chapters you have unlocked. Collect every
 pusaka of a story and you earn its gunungan. Your rank shows as user flair.
 
-Each week tells one lakon, a scene a day: _Bima Suci_ (Bima looks for the
-water of life), _Arjuna Wiwaha_ (Arjuna meditates on Mount Indrakila and the
-gods test him) and _Hanoman Duta_ (Hanoman carries Rama's ring to Sinta, from
-the Ramayana). Monday is gentle. From Wednesday the puppets overlap and hide
+Each month tells one lakon, a scene a day, for a whole year: the house of
+lac, Gatotkaca's birth, the founding of Amarta, the dice game, Arjuna
+Wiwaha, Kresna Duta, Dewaruci, Sinta's abduction, Hanoman Duta, Rama's
+bridge, and the Baratayuda in two parts. Every story was checked against
+sources, and a puppet on stage yesterday starts where yesterday's scene
+ended. Monday is gentle. From Wednesday the puppets overlap and hide
 each other's holes. From Thursday there is no match meter and one decoy
 nearly fits. At the weekend, shadow outside the outline is no longer marked
 in red. Sunday has a second lamp, so every puppet throws two faint shadows,

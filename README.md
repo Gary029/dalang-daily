@@ -54,10 +54,16 @@ turns to gold leaf. Everything goes into your book, _Serat Dalang_.
 - A 30-second warm-up with Semar's step-by-step tips, then one-time
   contextual tips; Semar's three hints per puzzle (a hint costs the gold card,
   never the solve).
-- Three story weeks (21 puzzles), Monday gentle to Sunday fiendish:
-  _Bima Suci_, _Arjuna Wiwaha_ and _Hanoman Duta_ (from the Ramayana). After
-  the third week the calendar starts again. Each solve unlocks that day's chapter of the story, which
-  ends on tomorrow's hook.
+- A year of stories: one lakon a month, a scene a day, from December 2026
+  to November 2027, after a Bima Suci prelude week (373 puzzles; then the
+  year repeats). Bale Sigala-gala, Gatotkaca's birth, the founding of
+  Amarta, the dice game, Arjuna Wiwaha, Kresna Duta, Dewaruci, Sinta's
+  abduction, Hanoman Duta, Rama's bridge and Kumbakarna's fall, and the
+  Baratayuda in two parts. Every story was checked against sources
+  (`docs/YEAR.md`). Each day's difficulty still follows the weekday, each
+  solve unlocks that day's chapter, which ends on tomorrow's hook, and each
+  month's film is that month's lakon. The scenes live in `scripts/year/`,
+  checked by `scripts/year/check-year.ts`.
 - Each weekday adds a rule as well as raising par: from Wednesday puppets
   overlap and hide each other's carved holes; from Thursday the match meter
   is gone and one decoy almost fits; at the weekend shadow that spills
@@ -68,7 +74,8 @@ turns to gold leaf. Everything goes into your book, _Serat Dalang_.
   both shadows meet the screen is darkest. The second shadow follows the
   same projection as the 3D reveal, which lights the scene with two real
   lamps.
-- 22 pusaka to collect (one per scene, gold at par), 19 wayang to meet in
+- 69 pusaka to collect (one every Sunday and at each month's end, gold at
+  par), 31 wayang to meet in
   six sets (Punakawan, Pandawa, Kurawa, Dewa, Raksasa, Ramayana), and the
   story chapters, all in the book _Serat Dalang_ (Pusaka, Wayang and Lakon
   tabs; unfound pusaka show as silhouettes). Finishing a lakon's pusaka
@@ -107,7 +114,7 @@ turns to gold leaf. Everything goes into your book, _Serat Dalang_.
 
 ```
 src/shared/    the game itself, shared by the post and the server
-  figures.ts     the 19 wayang as polygons, carved holes, two posable arms,
+  figures.ts     the 31 wayang as polygons, carved holes, two posable arms,
                  a turning head, rods
   pusaka.ts      the 22 heirlooms you collect
   tales.json     the story chapters (generated, no answers in it)

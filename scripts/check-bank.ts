@@ -49,8 +49,7 @@ for (const p of all) {
   );
 }
 
-if (BANK.puzzles.length % 7 !== 0)
-  problems.push(`bank has ${BANK.puzzles.length} puzzles, want whole weeks`);
+// the calendar: one puzzle per day from Mon 23 Nov 2026, weekday from the date
 BANK.puzzles.forEach((p, k) => {
   if (p.weekday !== k % 7) fail(p, `weekday ${p.weekday}, expected ${k % 7}`);
   if (p.index !== k) fail(p, `index ${p.index}, expected ${k}`);

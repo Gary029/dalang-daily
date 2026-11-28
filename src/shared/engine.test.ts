@@ -13,7 +13,6 @@ import {
   matchRatio,
 } from './grid.ts';
 import {
-  bankIndexForDay,
   dayNumber,
   hintsFor,
   isSolved,
@@ -105,12 +104,17 @@ test('the warm-up has one answer and is solved by its solution only', () => {
   assert.ok(!isSolved(WARMUP, WARMUP.start));
 });
 
-test('the calendar starts on Monday 23 Nov 2026 and cycles the bank', () => {
+test('the calendar runs by date from Monday 23 Nov 2026, then repeats the year', () => {
   assert.equal(new Date(ANCHOR_UTC).getUTCDay(), 1);
   assert.equal(dayNumber(ANCHOR_UTC + 3600_000), 0);
-  assert.equal(bankIndexForDay(-1, 14), 13);
-  assert.equal(puzzleForDay(BANK.puzzles.length).id, BANK.puzzles[0]!.id);
   assert.equal(puzzleForDay(6).weekday, 6);
+  // after the prelude week every puzzle is named by its date
+  const dec1 = dayNumber(Date.UTC(2026, 11, 1));
+  assert.equal(puzzleForDay(dec1).id, '2026-12-01');
+  assert.equal(puzzleForDay(dec1 - 1).id, '2026-11-30');
+  // the year repeats from the 30 Nov prologue, never from the prelude
+  assert.equal(puzzleForDay(BANK.puzzles.length).id, '2026-11-30');
+  assert.equal(puzzleForDay(-3).id, BANK.puzzles[0]!.id);
 });
 
 test('hints never give away more than three things', () => {

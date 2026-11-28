@@ -4,8 +4,9 @@
  * from a fixed seed until the solver proves exactly one answer and the par
  * fits the weekday. Run: npm run bank
  */
-import { writeFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { readdirSync, writeFileSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import type { MonthSpec } from './year/types.ts';
 import {
   GH,
   GW,
@@ -16,6 +17,7 @@ import {
 } from '../src/shared/grid.ts';
 import {
   type Setting,
+  dayNumber,
   parOf,
   shadowOf,
   solve,
@@ -33,7 +35,6 @@ import {
   partMask,
   poseFromIndex,
   puppetMask,
-  samePose,
   type Pose,
 } from '../src/shared/shadow.ts';
 import { andNotInto, emptyMask, orInto } from '../src/shared/grid.ts';
@@ -46,8 +47,8 @@ type Spec = {
   decoys: string[];
   /** the chapter told after the solve; it ends on tomorrow's hook */
   tale: string;
-  /** the heirloom this scene gives */
-  pusaka: string;
+  /** the heirloom this scene gives (Sundays and month ends) */
+  pusaka?: string | undefined;
   /** where the scene happens, drawn faintly on the kelir */
   setting: Setting;
 };
@@ -380,6 +381,24 @@ const MIN_HIDDEN = 0.15;
 const NEAR_MISS_FROM = 3;
 const NEAR_MISS = 0.86;
 
+/**
+ * A puppet carried over keeps where it stood (slot, depth, tilt, facing);
+ * any joint today's level does not let you move goes back to rest, so a
+ * Monday after a Sunday never starts with a head or back arm stuck.
+ */
+const carried = (p: Pose, level: number): Pose => {
+  const c = jointChoices(level);
+  return {
+    ...p,
+    elbow: c.elbow.includes(p.elbow) ? p.elbow : 0,
+    back: c.back.includes(p.back) ? p.back : 0,
+    backElbow: c.backElbow.includes(p.backElbow) ? p.backElbow : 0,
+    head: c.head.includes(p.head) ? p.head : 0,
+  };
+};
+const samePlace = (a: Pose, b: Pose) =>
+  a.x === b.x && a.d === b.d && a.a === b.a && a.flip === b.flip;
+
 /** yesterday's answer, by puppet, for the same lakon */
 type Carry = Map<string, Pose>;
 
@@ -390,7 +409,8 @@ const build = (
   index: number,
   weekday: number,
   seed: number,
-  carry: Carry = new Map()
+  carry: Carry = new Map(),
+  fixedId?: string
 ): PuzzleDef => {
   const r = rng(seed);
   const pick = <T>(xs: T[]): T => xs[Math.floor(r() * xs.length)]!;
@@ -430,7 +450,7 @@ const build = (
     const continuing = attempt < ATTEMPTS * 0.7;
     const start: Slot[] = offered.map((id): Slot => {
       const kept = carry.get(id);
-      if (continuing && kept) return { ...kept };
+      if (continuing && kept) return carried(kept, level);
       const onStage = spec.cast.includes(id) ? r() < 0.7 : r() < 0.5;
       if (!onStage) return null;
       return {
@@ -455,9 +475,10 @@ const build = (
     const { solutions } = solve(offered, target, 2, lamps, level);
     if (solutions.length !== 1) continue;
     const id =
-      index < 0
+      fixedId ??
+      (index < 0
         ? 'warmup'
-        : `${spec.lakon === W1 ? 'w1' : spec.lakon === W2 ? 'w2' : 'w3'}-${weekday + 1}`;
+        : `${spec.lakon === W1 ? 'w1' : spec.lakon === W2 ? 'w2' : 'w3'}-${weekday + 1}`);
     console.log(
       `${id.padEnd(7)} ${spec.title.padEnd(32)} par ${par}  (attempt ${attempt})`
     );
@@ -476,11 +497,11 @@ const build = (
       setting: spec.setting,
       continues: offered.filter((id, k) => {
         const kept = carry.get(id);
-        return !!kept && !!start[k] && samePose(kept, start[k]!);
+        return !!kept && !!start[k] && samePlace(kept, start[k]!);
       }),
       target: encodeMask(target),
       solution,
-      cards: [spec.pusaka],
+      cards: spec.pusaka ? [spec.pusaka] : [],
       cast: [...spec.cast],
       tale: spec.tale,
     };
@@ -517,23 +538,70 @@ const warmup = (): PuzzleDef => {
   };
 };
 
-const main = () => {
+/** day number (0 = Mon 23 Nov 2026) of a YYYY-MM-DD date */
+const dayOf = (date: string) => dayNumber(Date.parse(`${date}T00:00:00Z`));
+
+const loadYear = async (): Promise<MonthSpec[]> => {
+  const dir = fileURLToPath(new URL('./year/', import.meta.url));
+  const files = readdirSync(dir)
+    .filter((f) => /^\d{4}-\d{2}\.ts$/.test(f))
+    .sort();
+  const out: MonthSpec[] = [];
+  for (const f of files)
+    out.push((await import(pathToFileURL(dir + f).href)).default as MonthSpec);
+  return out;
+};
+
+const main = async () => {
   const bank = {
     warmup: warmup(),
     puzzles: [] as PuzzleDef[],
   };
-  // scenes in order; each one inherits the poses yesterday's scene ended in
-  let carry: Carry = new Map();
-  STORY.forEach((s, k) => {
-    if (k % 7 === 0) carry = new Map();
-    const def = build(s, k, k % 7, 1000 + k * 7919, carry);
+  const keep = (def: PuzzleDef, carry: Carry) => {
     bank.puzzles.push(def);
-    carry = new Map();
+    carry.clear();
     def.offered.forEach((id, n) => {
       const pose = def.solution[n];
       if (pose) carry.set(id, pose);
     });
-  });
+  };
+  // the prelude: the original Bima Suci week, 23-29 November 2026
+  const prelude: Carry = new Map();
+  STORY.slice(0, 7).forEach((s, k) =>
+    keep(build(s, k, k, 1000 + k * 7919, prelude), prelude)
+  );
+  // then the year, a scene a day; within a month each scene inherits the
+  // poses yesterday's ended in
+  const year = await loadYear();
+  const newPusaka: MonthSpec['newPusaka'] = [];
+  for (const month of year) {
+    newPusaka.push(...month.newPusaka);
+    const carry: Carry = new Map();
+    for (const scene of month.scenes) {
+      const day = dayOf(scene.date);
+      if (day !== bank.puzzles.length)
+        throw new Error(
+          `${scene.date} is day ${day}, expected ${bank.puzzles.length}`
+        );
+      const weekday = (new Date(`${scene.date}T00:00:00Z`).getUTCDay() + 6) % 7;
+      const spec: Spec = {
+        lakon: month.lakon,
+        title: scene.title,
+        scene: scene.scene,
+        cast: [...scene.cast],
+        decoys: [...scene.decoys],
+        tale: scene.tale,
+        pusaka: scene.pusaka,
+        setting: scene.setting,
+      };
+      const t0 = Date.now();
+      keep(
+        build(spec, day, weekday, 1000 + day * 7919, carry, scene.date),
+        carry
+      );
+      if (Date.now() - t0 > 20000) console.log(`  (slow: ${scene.date})`);
+    }
+  }
   const out = fileURLToPath(
     new URL('../src/shared/bank.json', import.meta.url)
   );
@@ -545,13 +613,18 @@ const main = () => {
     title: p.title,
     weekday: p.weekday,
     tale: p.tale,
-    pusaka: p.cards[0]!,
+    ...(p.cards[0] ? { pusaka: p.cards[0] } : {}),
   }));
   writeFileSync(
     fileURLToPath(new URL('../src/shared/tales.json', import.meta.url)),
     JSON.stringify(tales, null, 1) + '\n'
   );
-  console.log(`wrote ${out}`);
+  // the year's new heirlooms, for the book
+  writeFileSync(
+    fileURLToPath(new URL('../src/shared/pusaka-year.json', import.meta.url)),
+    JSON.stringify(newPusaka, null, 1) + '\n'
+  );
+  console.log(`wrote ${out}: ${bank.puzzles.length} days`);
 };
 
-main();
+await main();

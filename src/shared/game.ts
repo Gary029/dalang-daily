@@ -244,8 +244,7 @@ const recordOnBoard = async (
 /** tomorrow's newcomer, as a silhouette to wonder about */
 export const tomorrowOf = (info: PostInfo): Tomorrow => {
   const today = info.ugc ? puzzleForDay(info.day) : puzzleOfPost(info);
-  const at = Math.max(0, BANK.puzzles.indexOf(today));
-  const next = BANK.puzzles[(at + 1) % BANK.puzzles.length]!;
+  const next = puzzleForDay(info.day + 1);
   return {
     figure: next.cast.find((c) => !today.cast.includes(c)) ?? next.cast[0]!,
     lakon: next.lakon,

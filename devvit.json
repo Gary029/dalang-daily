@@ -1,6 +1,6 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "dalang-daily",
+  "name": "dalang-wayang",
   "post": {
     "dir": "dist/client",
     "entrypoints": {
@@ -22,7 +22,10 @@
     "reddit": {
       "enable": true,
       "scope": "user",
-      "asUser": ["SUBMIT_COMMENT", "SUBMIT_POST"]
+      "asUser": [
+        "SUBMIT_COMMENT",
+        "SUBMIT_POST"
+      ]
     }
   },
   "menu": {
@@ -57,5 +60,8 @@
   "scripts": {
     "dev": "vite build --watch",
     "build": "vite build"
+  },
+  "dev": {
+    "subreddit": "dalang_wayang_dev"
   }
 }

@@ -181,7 +181,7 @@ tailwindcss, three.js, webgl, webaudio, canvas, github-actions, node.js
 
 ## Links ("Try it out")
 
-- App listing: `[https://developers.reddit.com/apps/dalang-daily]`
+- App listing: `[https://developers.reddit.com/apps/dalang-wayang]`
 - Demo post (judges start here): `[https://www.reddit.com/r/<your_test_subreddit>/comments/...]`
 - Source code: https://github.com/Gary029/dalang-daily
 - Browser demo (same game, server logic in the page): https://gary029.github.io/dalang-daily/

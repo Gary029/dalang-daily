@@ -78,11 +78,10 @@ export type TodayResponse = {
 
 export type HintResponse = { type: 'hint'; hints: string[] };
 
+/** the taps you made, replayed by the server (see src/shared/moves.ts) */
 export type SolveRequest = {
   puzzleId: string;
-  slots: Slot[];
-  moves: number;
-  trail?: number[];
+  actions: string[];
 };
 
 export type SolveResponse = {

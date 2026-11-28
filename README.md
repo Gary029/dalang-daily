@@ -160,6 +160,14 @@ After installing the app in a subreddit, use the subreddit menu
 **Dalang: post today's shadow** to post the day's puzzle by hand. The
 scheduler posts a new one every day at 00:00 UTC.
 
+## Security
+
+The post never gets the answers and the server never trusts its move
+count: it replays your taps from the opening scene. Player-made scene names
+are reduced to plain words, and requests are size- and rate-limited. See
+`docs/SECURITY.md` (mapped to the OWASP Top 10) and the edge-case tests in
+`src/shared/security.test.ts`.
+
 ## Continuous integration and deployment
 
 - **CI** (`.github/workflows/ci.yml`), on every push and pull request:

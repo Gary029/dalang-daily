@@ -173,6 +173,8 @@ const App = () => {
   const [make, setMake] = useState(false);
   /** how close each move came, for the share card */
   const trail = useRef<number[]>([]);
+  /** every tap, in order, for the server to replay */
+  const actions = useRef<string[]>([]);
   const [sentTrail, setSentTrail] = useState<number[]>([]);
   const [hints, setHints] = useState<string[]>([]);
   const [showHints, setShowHints] = useState(false);
@@ -289,7 +291,7 @@ const App = () => {
     };
     raf = requestAnimationFrame(step);
     api
-      .solve({ puzzleId: puzzle.id, slots, moves, trail: trail.current })
+      .solve({ puzzleId: puzzle.id, actions: actions.current })
       .then((r) => {
         if (!r.ok) {
           wrongPhrase();
@@ -311,10 +313,11 @@ const App = () => {
     return () => cancelAnimationFrame(raf);
   }, [solvedNow, puzzle, result, reveal, slots, moves, mode, say]);
 
-  const act = (fn: (s: Slot[]) => Slot[] | null) => {
+  const act = (fn: (s: Slot[]) => Slot[] | null, action: string) => {
     if (result || solvedNow) return;
     const next = fn(slots);
     if (!next) return;
+    actions.current.push(action);
     if (puzzle && target)
       trail.current.push(
         closeness(
@@ -333,6 +336,7 @@ const App = () => {
     if (result || solvedNow || !puzzle || !target) return;
     const prev = history[history.length - 1];
     if (!prev) return;
+    actions.current.push('undo');
     setHistory(history.slice(0, -1));
     trail.current.push(
       closeness(
@@ -345,14 +349,17 @@ const App = () => {
   };
 
   const runTool = (t: Tool) =>
-    act((s) => {
-      if (sel === null || !s[sel]) return null;
-      const p = applyTool(s[sel]!, t, side);
-      if (!p) return null;
-      const out = [...s];
-      out[sel] = p;
-      return out;
-    });
+    act(
+      (s) => {
+        if (sel === null || !s[sel]) return null;
+        const p = applyTool(s[sel]!, t, side);
+        if (!p) return null;
+        const out = [...s];
+        out[sel] = p;
+        return out;
+      },
+      `${sel}:${t}${side === 'back' && (t === 'shoulder' || t === 'elbow') ? ':back' : ''}`
+    );
 
   const toChest = () =>
     act((s) => {
@@ -360,7 +367,7 @@ const App = () => {
       const out = [...s];
       out[sel] = null;
       return out;
-    });
+    }, `${sel}:chest`);
 
   const tapChestCard = (k: number) => {
     setSel(k);
@@ -369,12 +376,13 @@ const App = () => {
         const out = [...s];
         out[k] = { ...DEFAULT_POSE };
         return out;
-      });
+      }, `${k}:place`);
     }
   };
 
   const reset = () => {
     if (!puzzle || result) return;
+    actions.current.push('reset');
     setHistory((h) => [...h, slots]);
     setSlots(puzzle.start);
     setSel(null);
@@ -417,6 +425,7 @@ const App = () => {
     setMoves(0);
     trail.current = [];
     setHistory([]);
+    actions.current = [];
     setSide('front');
     setSel(null);
     if (data.solved) {

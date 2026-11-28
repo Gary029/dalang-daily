@@ -18,14 +18,24 @@ export type CreateCheck =
 export const MAX_OFFERED = 4;
 export const MAX_CAST = 3;
 
+/**
+ * A scene name as plain words. It ends up in post titles and in comments
+ * posted under other players' names, so it keeps only letters, numbers,
+ * spaces and simple punctuation: no markdown, no mentions, no links.
+ */
 export const cleanTitle = (t: unknown): string =>
   typeof t === 'string'
     ? t
-        .replace(/[\r\n\t]+/g, ' ')
+        .normalize('NFKC')
+        .replace(/[^\p{L}\p{N} .,!?'’:-]+/gu, ' ')
         .replace(/\s+/g, ' ')
         .trim()
         .slice(0, 60)
     : '';
+
+/** looks like a link or a mention even with the symbols gone */
+const LINKISH =
+  /(https?|www\b|\.(com|net|org|io|gg|ly|co)\b|\b[ur]\s*[/:]\s*\w)/i;
 
 /** difficulty label from par, on the same Monday..Sunday scale */
 export const levelForPar = (par: number): number =>
@@ -51,6 +61,11 @@ export const checkShadow = (
   const title = cleanTitle(req.title);
   if (title.length < 3)
     return { ok: false, message: 'Give your scene a name.' };
+  if (LINKISH.test(String(req.title)))
+    return {
+      ok: false,
+      message: 'Scene names cannot hold links or usernames.',
+    };
   const ids = req.offered;
   if (!Array.isArray(ids) || ids.length < 2 || ids.length > MAX_OFFERED)
     return {

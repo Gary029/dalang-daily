@@ -1,331 +1,331 @@
 [
- {
-  "id": "cempala",
-  "name": "Cempala",
-  "owner": "",
-  "story": "The dalang's knocker. The large one is wooden and held in the hand to rap on the puppet chest; the small one, of iron, is gripped between the toes of the right foot to strike the keprak, metal plates hung on the side of the chest. Its knocks cue the gamelan players, set the tempo and mark the mood of a scene. Like the blencong it belongs to the dalang, not to any puppet.",
-  "source": "Wikipedia (en), \"Kepyak\"; Resital: Jurnal Seni Pertunjukan (ISI Yogyakarta), on keprak and dhodhogan"
- },
- {
-  "id": "bambu-sigala",
-  "name": "Bambu Bale Sigala-gala",
-  "owner": "",
-  "story": "The great bamboo of the Bale Sigala-gala. On Sengkuni's orders the builder Purocana raised the hall at Waranawata from big bamboo so that it would burn quickly, then the Kurawa set it alight while the Pandawa slept. In the Sanskrit Mahabharata the house is made of lac, hemp and resin, and the builder is Purochana. No famous heirloom: the link to this game is the hall itself.",
-  "source": "Wikipedia (id), \"Bale Sigala-gala\"; Wikipedia (en), \"Lakshagriha\""
- },
- {
-  "id": "kawastrawan",
-  "name": "Aji Kawastrawan",
-  "owner": "",
-  "story": "The magic of Sang Hyang Antaboga, the naga god who rules beneath the earth, which lets him take any shape he wants. With it he became a white garangan, a small civet-like animal, and led the Pandawa and Kunti out of the burning Bale Sigala-gala to his realm Saptapratala. Some tellings give the guide as his son Nagatatmala instead. The power is sometimes called Aji Kemayan.",
-  "source": "Wikipedia (id), \"Antaboga\"; Wayang Indonesia (wayang.wordpress.com), \"Antaboga\"; Wayang Networks (Nagagini)"
- },
- {
-  "id": "tirta-amerta",
-  "name": "Tirta Amerta",
-  "owner": "",
-  "story": "The water of life kept by Antaboga in Saptapratala, which can revive those who die before their fated time. The wayang says Antaboga, then called Nagasesa, helped the gods win it when they churned the sea. He later gives it to his grandson Antareja, son of Bima and Nagagini, who uses it to bring Dewi Sumbadra back to life in the lakon Sumbadra Larung.",
-  "source": "Wikipedia (id), \"Antaboga\"; Wayang Indonesia (wayang.wordpress.com), \"Antaboga\""
- },
- {
-  "id": "adityaherdaya",
-  "name": "Aji Adityaherdaya",
-  "owner": "kunti",
-  "story": "Kunti's magic, listed under that name in the Javanese wayang encyclopedias. In the Mahabharata a sage gives the young Kunti a mantra that can call down any god; with it she bears Karna to the sun god Surya before her marriage, and later her sons by Darma, Bayu and Indra. In the wayang her word has power of its own: it turns the giantess Arimbi into a beautiful woman so that Bima will marry her.",
-  "source": "Wayang Networks (Kunti), from Ensiklopedi Wayang Purwa (1991); Wayang Networks (Werkudara); Wikipedia (id), \"Arimbi\""
- },
- {
-  "id": "konta",
-  "name": "Kuntawijaya",
-  "owner": "karna",
-  "story": "The divine weapon Konta, in full Kunta Wijayandanu, which Batara Guru sends down with Narada for Arjuna. Karna, son of Kunti and the sun god, looks so like Arjuna that Narada hands it to him instead; Arjuna wins only the sheath. Karna keeps it for his greatest enemy, but in the Baratayuda he has to throw it at Gatotkaca, who carries its sheath in his body and so can be killed by it.",
-  "source": "Wikipedia (id), \"Gatotkaca\"; Wayang Networks, lakon \"Gatotkaca Lahir\"; Mahabharata, Drona Parva"
- },
- {
-  "id": "warangka-konta",
-  "name": "Warangka Konta",
-  "owner": "gatotkaca",
-  "story": "The sheath of the Konta, the only part of the weapon Arjuna wins from Karna. Narada tells him it can still cut the cord of Bima’s newborn son, and it does, but then it vanishes into the baby’s navel. Kresna says it will make the child stronger and that the owner of the Konta will one day kill him. Sources name its wood as mastaba; one gives the sheath the name Kastuba Manik.",
-  "source": "Wikipedia (id), \"Gatotkaca\"; Wayang Networks, lakon \"Gatotkaca Lahir\"; Good News From Indonesia, \"Satria Gatotkaca\""
- },
- {
-  "id": "caping-basunanda",
-  "name": "Caping Basunanda",
-  "owner": "gatotkaca",
-  "story": "One of the three pieces of heavenly dress that Batara Guru gives Tetuka after he comes out of the crater Candradimuka, when he is named Gatotkaca. A caping is a wide hat; this one is worn on the head and keeps him from feeling the heat of the sun or getting wet in the rain, even as he flies. The set is described in Hardjowirogo’s history of wayang purwa.",
-  "source": "Wikipedia (id), \"Gatotkaca\"; E-Journal of Cultural Studies (Udayana), \"Character education values as reflected by Gatotkaca dress properties in Surakarta puppetry style\""
- },
- {
-  "id": "kotang-antakusuma",
-  "name": "Kotang Antakusuma",
-  "owner": "gatotkaca",
-  "story": "Gatotkaca's vest, also spelled Antrakusuma, from the same gift of Batara Guru. With it he flies without wings, and it shines with a bright light. That light is why, in the Baratayuda, the Pandawa send him out against the Kurawa when they attack at night, the battle in which Karna's Konta finally finds him.",
-  "source": "Wikipedia (id), \"Gatotkaca\"; Good News From Indonesia, \"Satria Gatotkaca\"; Wayang Networks (Gatotkaca)"
- },
- {
-  "id": "terompah-padakacarma",
-  "name": "Terompah Padakacarma",
-  "owner": "gatotkaca",
-  "story": "The sandals in Batara Guru's gift of dress to Gatotkaca, with the Caping Basunanda and the Kotang Antakusuma. Wearing the three together, he flies to Trabelasuket and kills the giant king Kalapracona. Accounts of what the sandals do differ: one study of the Surakarta puppet says they are made from the bones of the naga god Antaboga, and popular retellings say they let him walk on water.",
-  "source": "Wikipedia (id), \"Gatotkaca\"; E-Journal of Cultural Studies (Udayana), on Gatotkaca's dress in the Surakarta style"
- },
- {
-  "id": "wuluh-gading",
-  "name": "Panah Kyai Wuluh Gading",
-  "owner": "",
-  "story": "The arrow of the jinn of Wanamarta. When Bima begins to clear the forest, the jinn Suparta and Dandunwacana, angry that humans are cutting into their hidden city, shoot him with it and drain his strength. He lies helpless until Arimbi, helped by the wind god Bayu, cures him. The Kurawa had been sent to help with the clearing, and meant to use it as a chance to kill him.",
-  "source": "Wayang Networks (Digital Wayang Encyclopedia), lakon \"Babad Wanamarta\""
- },
- {
-  "id": "jayengkaton",
-  "name": "Minyak Jayengkaton",
-  "owner": "arjuna",
-  "story": "An oil, also called Lenga Jayengkaton, that the hermit Begawan Wilawuk gives Arjuna in the lakon Babad Wanamarta. Wilawuk is a demon sage who can take the shape of a winged snake, and his daughter becomes Arjuna’s wife. Arjuna passes the cup of oil to his brothers so that they can see the invisible jinn of the forest. Another telling gives Arjuna a similar eye oil, Lisah Pranawa, from the god Citrarata.",
-  "source": "Wayang Networks (Wilawuk), from Ensiklopedi Wayang Purwa (1991) and Rupa dan Karakter Wayang Purwa (2010); Album Kisah Wayang, \"Babad Wanamarta\""
- },
- {
-  "id": "kalung-mutiara",
-  "name": "Kalung Mutiara",
-  "owner": "yudhistira",
-  "story": "The first stake of the dice game. In P. Lal's English telling of the Mahabharata, Yudhistira opens with pearls and a gold necklace from the sea, and Duryudana answers with a heap of jewels. Sengkuni wins the throw, and Yudhistira raises the stakes from there: treasure, chariots, villages, the kingdom, his brothers, himself and Drupadi. A Javanese telling has Yudhistira win the first small stakes before his luck turns.",
-  "source": "Triyogo, \"Martabat Manusia dalam Mahabarata Episode Pandhawa Dhadhu\", Lakon 20/2 (ISI Surakarta 2023), citing Lal (1992) and Karsono (1993)"
- },
- {
-  "id": "rikma-drupadi",
-  "name": "Rikma Drupadi",
-  "owner": "drupadi",
-  "story": "The hair of Drupadi (rikma is the polite Javanese word for hair). Dursasana drags her into the dice hall by it until it falls loose, udhar in Javanese. She swears not to tie it up again until it has been washed in his blood. The blood-washing is not in the Sanskrit Mahabharata; it first appears in the play Venisamhara by Bhatta Narayana, and the Javanese Baratayuda keeps it: after Bima kills Dursasana, Drupadi’s hair is washed in his blood.",
-  "source": "Wikipedia (id), \"Drupadi\" and \"Dursasana\"; Triyogo, Lakon 20/2 (2023)"
- },
- {
-  "id": "kain-drupadi",
-  "name": "Kain Drupadi",
-  "owner": "drupadi",
-  "story": "The single cloth Drupadi is wearing when Dursasana tries to strip her before the court of Astina. She calls on Kresna, avatar of Wisnu, and the cloth never comes to an end; Dursasana pulls until he collapses, and she is still covered. In another telling the god Darma also hears her and turns the endless cloth into many colours.",
-  "source": "Triyogo, Lakon 20/2 (2023), citing Karsono (1993), Siswoharsojo (1960) and Lal (1992); Wikipedia (id), \"Dursasana\""
- },
- {
-  "id": "kereta-kencana",
-  "name": "Kereta Kencana Amarta",
-  "owner": "yudhistira",
-  "story": "The royal chariot of the Pandawa, one of the stakes Yudhistira loses at dice. In Lal's telling it is covered in tiger skin, hung with banners and bells, and drawn by horses white as the moon. Drupadi wins the chariots back with her second wish to Destarastra, but after the last game the Pandawa leave them behind and go into the forest on foot.",
-  "source": "Triyogo, Lakon 20/2 (2023), citing Lal (1992) and Apriastuti (2006); Wikipedia (en), \"Sabha Parva\""
- },
- {
-  "id": "akshaya-patra",
-  "name": "Akshaya Patra",
-  "owner": "drupadi",
-  "story": "The inexhaustible pot of the Mahabharata. At the start of the forest exile, when the Pandawa have many guests and no food, Yudhistira prays to the sun god Surya, who gives him a copper vessel that fills each day and stops only when Drupadi has eaten. Later the sage Durwasa arrives hungry after she has finished, and Kresna saves her by eating one grain of rice left in it.",
-  "source": "Wikipedia (en), \"Akshaya Patra\"; Mahabharata, Vana Parva (Aranyaka Parva) 3"
- },
- {
-  "id": "danurdara",
-  "name": "Aji Danurdara",
-  "owner": "arjuna",
-  "story": "A spell rather than a thing: the magic Arjuna works to keep Supraba safe in the giant king's palace. In Ki Timbul Hadiprayitno's lakon Mintaraga, Supraba asks Arjuna what they will do in Himantaka; she is to flatter Niwatakawaca, and Arjuna guards her by calling up Aji Danurdara. Mpu Kanwa's kakawin tells the same moment more simply: Arjuna goes beside her, hidden.",
-  "source": "Budiarti, \"Lakon Mintaraga ke Sang Indrakila Resi\", Wayang Nusantara 4/1 (2020); Wikipedia (id), \"Arjunawiwaha\""
- },
- {
-  "id": "kiriti",
-  "name": "Makutha Kiriti",
-  "owner": "arjuna",
-  "story": "Kiriti, \"the one with the diadem\", is one of Arjuna's ten names. In the Mahabharata he explains it himself: Indra set a diadem bright as the sun on his head when he fought the enemies of the gods. In the Javanese lakon Mintaraga, as Ki Timbul Hadiprayitno performed it, Batara Guru makes Arjuna king of Indra's heaven with the title Prabu Karithi after he kills Niwatakawaca. Mpu Kanwa's kakawin seats him on Indra's throne for seven days, seven months on earth.",
-  "source": "Mahabharata, Virata Parva 44 (Ganguli trans.); Budiarti, \"Lakon Mintaraga ke Sang Indrakila Resi\", Wayang Nusantara 4/1 (2020); Wikipedia (id), \"Arjunawiwaha\""
- },
- {
-  "id": "kereta-matali",
-  "name": "Kereta Matali",
-  "owner": "",
-  "story": "The flying chariot of Indra's heaven, driven by Indra's charioteer Matali. At the end of Mpu Kanwa's Arjunawiwaha, after seven months in heaven, Arjuna longs for his brothers and takes leave of Indra. Matali carries him back to earth in the celestial chariot while the seven nymphs he married mourn him. The poem closes there, with Kanwa's own colophon.",
-  "source": "Wikipedia (id), \"Arjunawiwaha\" (Zoetmulder 1983; Wiryamartana 1990); Robson, Arjunawiwaha (KITLV 2008)"
- },
- {
-  "id": "jaladara",
-  "name": "Kereta Jaladara",
-  "owner": "kresna",
-  "story": "Kresna's chariot. In the wayang telling of Kresna Duta he rides it to Astina with the young knight Setyaki at the reins, and it carries him home when the talks fail. The dalang Ki Sigit Manggolo Seputro gives it four horses of different colours as a code for Setyaki: the colour of the leading horse would show whether Astina had chosen peace or war. Red meant war.",
-  "source": "Kompasiana, \"Kresna Duta\" (2025); Satoto, \"Character Education Values of Kresna ... Lakon Kresna Duta by Ki Sigit Manggolo Seputro\", Mudra 39/2 (2024)"
- },
- {
-  "id": "wesikuning",
-  "name": "Gada Wesikuning",
-  "owner": "",
-  "story": "The iron club of Setyaki, the fiery knight who drives Kresna's chariot; it is the heirloom the wayang encyclopedias list for him. In Kresna Duta the Kurawa send Burisrawa, Setyaki's sworn enemy, to beat him at the gate of Astina, and Setyaki wins. Kresna parts them, saying they will meet again in the Baratayuda. There Setyaki kills Burisrawa with Arjuna's help.",
-  "source": "Wayang Networks (Setyaki), from Ensiklopedi Wayang Purwa (1991); Kompasiana, \"Kresna Duta\"; ceritawayangkulit.wordpress.com, \"Kresna Duta Jebelen\""
- },
- {
-  "id": "brahala",
-  "name": "Wayang Brahala",
-  "owner": "kresna",
-  "story": "Brahala is the giant form of a hero who carries Wisnu, taken when his anger boils over; the change is called triwikrama. The dalang has a separate huge, fearsome puppet for it, and Kresna's giant is sometimes called Balasrewu. In Kresna Duta, Kresna becomes the Brahala when the Kurawa fall on him, and the hall of Astina bursts. Batara Narada embraces the giant and calms him.",
-  "source": "Wikipedia (en/id), \"Brahala\"; Museum of International Folk Art, \"Brahala Putih\" (puppet by Enthus Susmono); Kompasiana, \"Kresna Duta\""
- },
- {
-  "id": "cakra",
-  "name": "Senjata Cakra",
-  "owner": "kresna",
-  "story": "Kresna's discus, a flying, spinning wheel that he had from the gods; the wayang encyclopedias name it Cakra Sudarsana or Cakra Baskara. The dalang moves it as a small puppet of its own. In the Baratayuda Kresna uses it to cover the sun and make a false sunset, so that Jayadrata comes out of hiding and Arjuna can kill him.",
-  "source": "Asian Civilisations Museum, Singapore, \"Shadow puppet, Kresna's cakra\" (1994-03820); Wayang Networks (Kresna)"
- },
- {
-  "id": "pancajanya",
-  "name": "Sangka Pancajanya",
-  "owner": "kresna",
-  "story": "Kresna's conch shell, Pancajahnya in the Javanese lists of his heirlooms. In the Mahabharata it is named for the demon Pancajana, who lived inside the shell until Kresna killed him. On the morning the great war begins, Kresna blows it on the field of Kurusetra beside Arjuna's conch Dewadatta, and the battle starts.",
-  "source": "Wikipedia (en), \"Panchajanya\"; Mahabharata, Bhishma Parva 25 (Bhagavad Gita 1.15); Wikipedia (id), \"Kresna\""
- },
- {
-  "id": "susuhing-angin",
-  "name": "Kayu Gung Susuhing Angin",
-  "owner": "",
-  "story": "The \"great tree where the wind makes its nest\", which Durna names with the water of life as the goal of Bima's search. No such tree grows on Mount Candramuka, and Bima tears the mountain apart looking for it. Javanese readers of the Dewaruci take the phrase as a riddle for the breath, which a person can only find within.",
-  "source": "Mustana, Sunardi & Sudarsono, \"Learning from Bima: A Myth Perspective\", AJHSSR 3/10 (2019); cwa-web.org, \"Dewa Ruci\" (translator's notes)"
- },
- {
-  "id": "ringin",
-  "name": "Wit Ringin",
-  "owner": "",
-  "story": "The banyan, ringin or waringin in Javanese, a sacred tree in Java; a pair of them stands in the square before every royal palace. In one telling of the Dewaruci, Bima rests under a banyan after beating the giants of Candramuka. There he hears the voices of Indra and Bayu telling him the water of life is not on the mountain and he must go back to Astina.",
-  "source": "Wikipedia (id), \"Dewa Ruci\" (Sucipta 2010; Yudhi A.W. 2012); Wikipedia (en), \"Alun-alun\""
- },
- {
-  "id": "jalasegara",
-  "name": "Aji Jalasegara",
-  "owner": "bima",
-  "story": "A spell rather than a thing: a gift to Bima from the wind god Bayu, his father. When Durna sends him into the ocean, Bima uses it to part the water, walk on the sea floor and breathe there as easily as on land. The wayang encyclopedias list several such aji among Bima's heirlooms.",
-  "source": "Wikipedia (id), \"Dewa Ruci\" (Sucipta 2010); Wayang Networks (Werkudara)"
- },
- {
-  "id": "pancamaya",
-  "name": "Cahya Pancamaya",
-  "owner": "dewaruci",
-  "story": "The lights Bima sees inside Dewaruci. The Pancamaya are said to live in the human heart; around them circle four colours, black for anger, red for desire, yellow for the urge to destroy and white for a calm, pure heart. Then comes a light like a rainbow, which Dewaruci calls Pramana, the watchfulness in every person. The teaching is one of the best-known passages of Javanese mysticism.",
-  "source": "Wikipedia (id), \"Dewa Ruci\" (Magnis-Suseno 1991; Amir 1994)"
- },
- {
-  "id": "candrakirana",
-  "name": "Gelang Candrakirana",
-  "owner": "bima",
-  "story": "Bima's bracelet; candra means moon and kirana means rays. A study from ISI Surakarta tells how the goddess Uma dressed the newborn Bima in clothes from heaven: the checked cloth poleng bang bintulu, the Candrakirana bracelet, the naga necklace and the hair knot called pudhak sinumpet. Popular Javanese commentaries on the Dewaruci read the bracelet's moonlight as the clear inner light Bima is shown in the sea.",
-  "source": "Mustana, Sunardi & Sudarsono, \"Learning from Bima: A Myth Perspective\", AJHSSR 3/10 (2019); adityastuti.blogspot.com, \"Busana Raden Werkudara\" (secondary)"
- },
- {
-  "id": "keris-lesmana",
-  "name": "Keris Lesmana",
-  "owner": "lesmana",
-  "story": "The keris of Lesmana, Rama's younger brother. In the Javanese telling staged as Sinta Ilang, before leaving Sinta alone he draws a circle round her with its tip, and nothing evil can cross it until she reaches out of it herself. Valmiki's Ramayana has no such line; it belongs to later tellings. In Valmiki it is Lakshmana's blade that cuts off the nose of Surpanakha, the Sarpakenaka of the wayang.",
-  "source": "Indonesia Kaya, \"Wayang Orang Bharata Mempersembahkan Lakon Sinto Ilang\"; Wikipedia (id), \"Sinta\" and \"Surpanaka\""
- },
- {
-  "id": "nupura",
-  "name": "Gelang Kaki Sinta",
-  "owner": "sinta",
-  "story": "Sinta's anklets. In Valmiki's Ramayana, carried through the sky by Rahwana, she ties her jewels in her shawl and drops them to five monkeys on a mountain, and Sugriwa keeps them. When he shows them to Rama, Lakshmana says he does not know the bracelets or the earrings, only the anklets: he bowed at her feet every day and never looked higher.",
-  "source": "Valmiki Ramayana, Kishkindha Kanda 6 (4.6.22); Wikipedia (id), \"Sinta\""
- },
- {
-  "id": "candrahasa",
-  "name": "Pedang Candrahasa",
-  "owner": "rahwana",
-  "story": "The sword of Rahwana; its name means \"moon's laughter\". In the Uttara Kanda of the Ramayana, Siwa gives it to him after Rahwana tries to lift Mount Kailasa and is pinned beneath it until he sings the god's praises. When the old bird Jatayu attacks him to save Sinta, Rahwana cuts off his wings with his sword.",
-  "source": "Wikipedia (en), \"Chandrahasa (Hinduism)\" (Uttara Kanda 16); Wikipedia (id), \"Jatayu\""
- },
- {
-  "id": "kijang-kencana",
-  "name": "Kijang Kencana",
-  "owner": "",
-  "story": "The golden deer. Marica, the giant who serves Rahwana, takes its shape to lure Rama away from Sinta; Valmiki describes it golden and dappled with silver, its antlers tipped like sapphires. When Rama's arrow strikes, Marica dies in his own form and cries out in Rama's voice, which sends Lesmana away from Sinta. The scene is among the best known in every Javanese Ramayana.",
-  "source": "Valmiki Ramayana, Aranya Kanda 42-44; Wikipedia (id), \"Marica\"; Indonesia Kaya, \"Sinto Ilang\""
- },
- {
-  "id": "elar-sempati",
-  "name": "Elar Sempati",
-  "owner": "",
-  "story": "A wing feather (elar) of Sempati, the old eagle who is Jatayu's elder brother; in Sanskrit he is Sampati. In Valmiki's Ramayana he lost his wings shielding Jatayu from the sun, and they grow back when he tells the monkeys that Sita is held in Lanka. In the Javanese telling he lives in a cave by the southern sea, heals Hanoman's blinded eyes and shows him the way to Alengka, and Hanoman helps him fly again. He has no puppet in our chest, so the feather has no owner.",
-  "source": "Valmiki Ramayana, Kishkindha Kanda 58–63; Wikipedia (id), \"Anoman\""
- },
- {
-  "id": "nagapasa",
-  "name": "Panah Nagapasa",
-  "owner": "",
-  "story": "The snake-noose of Indrajit, Rahwana's eldest son: arrows that turn into serpents and bind whoever they strike. In Valmiki's Ramayana Indrajit shoots them unseen from the clouds and binds Rama and Lakshmana until Garuda frees them. In the Javanese telling the Nagapasa binds Rama's army, and Hanoman flies for a healing herb but, unable to tell the plants apart, brings back a piece of the mountain. Indrajit has no puppet in our chest, so the noose has no owner.",
-  "source": "Valmiki Ramayana, Yuddha Kanda 44–50; Wikipedia (id), \"Anoman\""
- },
- {
-  "id": "serat-tripama",
-  "name": "Serat Tripama",
-  "owner": "",
-  "story": "Serat Tripama, \"three examples\", is a poem of seven stanzas in dhandhanggula verse by Mangkunagara IV, ruler of the Mangkunegaran court in Surakarta in the 19th century. It holds up three wayang heroes as models for soldiers: Patih Suwanda (Sumantri), Kumbakarna and Karna. Kumbakarna is the one who opposed his king's wrong and still died for the land he was born in. Javanese readers still tie his last stand in Kumbakarna Gugur to this poem.",
-  "source": "IISTE, \"The Figure of Kumbakarna in Wayang Performance: A True Knight Model in Serat Tripama by Mangkunegara IV\"; Wikipedia (jv), \"Kumbakarna\""
- },
- {
-  "id": "hastabrata",
-  "name": "Wejangan Hastabrata",
-  "owner": "rama",
-  "story": "Hastabrata, \"the eight ways\", is the teaching on kingship Rama gives Wibisana when the war is over and Wibisana becomes king of Alengka, which is then called Singgelapura. It asks a ruler to act like eight gods of nature. Wibisana later hands the throne to his son Dentawilukrama and becomes the hermit Begawan Kunta Wibisana. It is the one pusaka in the chest made only of words.",
-  "source": "Wayang Networks (Wibisana), from Ensiklopedi Wayang Purwa; Wikipedia (id), \"Wibisana\""
- },
- {
-  "id": "sarpatala",
-  "name": "Kasur Panah Bisma",
-  "owner": "",
-  "story": "The bed of arrows of Bisma, the grandsire of both the Pandawa and the Kurawa, called sarpatala. Struck down by Arjuna's arrows from behind Srikandi, in whom the spirit of Dewi Amba lives, Bisma falls with his body held off the ground by the shafts. He refuses the soft bed the Kurawa offer, and the Pandawa lay him on arrow points instead. He stays alive on it to see the end of the war.",
-  "source": "Wikipedia (id), \"Bisma\""
- },
- {
-  "id": "cakraningrat",
-  "name": "Wahyu Cakraningrat",
-  "owner": "abimanyu",
-  "story": "A wahyu is a divine boon that comes down as light, and the Wahyu Cakraningrat makes whoever holds it the father of kings. In the lakon Wahyu Cakraningrat, Kresna hopes his son Samba will win it, and in some tellings Samba holds it for a moment before he is tempted and loses it; the sources agree that it is Abimanyu who keeps it. So Abimanyu dies young in the Baratayuda, yet his son Parikesit, born to Utari after the war, becomes king of Astina.",
-  "source": "Wayang Networks, lakon \"Wahyu Cakraningrat\" and character Abimanyu"
- },
- {
-  "id": "glinggang",
-  "name": "Gada Kyai Glinggang",
-  "owner": "",
-  "story": "The club of Jayadrata, king of Sindhu, given to him by the hermit Sempani, who raised him in the Javanese version; some tellings call it Galih Asem. In the wayang Baratayuda it strikes the death blow on Abimanyu, already pierced by countless weapons inside the Cakrabyuha. Two days later Arjuna keeps his vow and Jayadrata dies by the arrow Pasopati. Jayadrata has no puppet in our chest, so the club has no owner.",
-  "source": "Wikipedia (id), \"Abimanyu\" and \"Jayadrata\""
- },
- {
-  "id": "brajamusti",
-  "name": "Aji Brajamusti",
-  "owner": "gatotkaca",
-  "story": "The power in Gatotkaca's hands. His uncle Brajadenta, patih of Pringgandani, was talked by Sengkuni into rebelling against his young nephew; another uncle, Brajamusti, fought for Gatotkaca, and the two brothers killed each other. Their spirits entered Gatotkaca's two palms and made him stronger still. He carries them into the Baratayuda night battle, where Karna's Konta finds him.",
-  "source": "Wikipedia (id), \"Gatotkaca\""
- },
- {
-  "id": "cundamanik",
-  "name": "Keris Cundamanik",
-  "owner": "durna",
-  "story": "A keris named among the heirlooms of Durna, the Brahmin teacher of both the Pandawa and the Kurawa, together with the arrow Sangkali that he gave to Arjuna. Durna commands the Kurawa after Bisma falls and lays out the Cakrabyuha that traps Abimanyu. He lays down his arms only when told that his son Aswatama is dead, and Drestajumena kills him. The sources name the keris but tell no story of its own.",
-  "source": "Wikipedia (id), \"Durna\""
- },
- {
-  "id": "kawaca",
-  "name": "Kawaca lan Kundala",
-  "owner": "karna",
-  "story": "The armour and earrings Karna was born with, the gift of his father, the sun god Surya, that kept his body from harm. In the Mahabharata, Indra comes to him before the war disguised as a Brahmin and asks for them, and Karna, who never refuses a gift, cuts them from his own body; Indra gives him a spear that can be thrown once. The Javanese wayang tells the Konta's origin differently, as a gift of Batara Guru. Either way Karna goes to his last battle unarmoured.",
-  "source": "Wikipedia (id), \"Karna\"; Mahabharata, Vana Parva (Kundalaharana)"
- },
- {
-  "id": "candabirawa",
-  "name": "Aji Candabirawa",
-  "owner": "",
-  "story": "Salya's terrible power: from his fingers come small, fierce giants that multiply each time they are wounded. As the young prince Narasoma he received it from the giant-brahmin Bagaspati, his wife Setyawati's father, before killing him. Pandu once beat it by stillness on Semar's advice. In the Baratayuda Yudhistira does the same, and in the Javanese telling the power then serves him, for he is Bagaspati reborn. Salya has no puppet here, so the power has no owner.",
-  "source": "Wikipedia (id), \"Salya\""
- },
- {
-  "id": "kaladite",
-  "name": "Keris Kaladite",
-  "owner": "karna",
-  "story": "The keris of Karna, called Kyai Jalak in the Surakarta style. In the Javanese Karna Tanding the arrow Pasopati strikes Karna, and he draws Kaladite to take Arjuna with him in death. Kresna has Arjuna draw Kalanadah, the keris that had belonged to Gatotkaca, and the two blades meet and vanish together. Then Karna's head falls.",
-  "source": "Wikipedia (jv), \"Karna\"; Wikipedia (id), \"Karna\""
- },
- {
-  "id": "kothak",
-  "name": "Kothak Wayang",
-  "owner": "",
-  "story": "The big wooden chest the puppets travel and sleep in. During the show it stands at the dalang's left, and he knocks on its side with his wooden cempala to cue the gamelan; the metal keprak plates hang on it too. At the end of the night, after the kayon is planted, the puppets go back inside. It belongs to no puppet: it holds them all.",
-  "source": "Resital: Jurnal Seni Pertunjukan (ISI Yogyakarta), on keprakan and dhodhogan; Darmoko (BASA 2018), the structure ending in tancep kayon"
- }
+  {
+    "id": "cempala",
+    "name": "Cempala",
+    "owner": "",
+    "story": "The dalang's knocker. The large one is wooden and held in the hand to rap on the puppet chest; the small one, of iron, is gripped between the toes of the right foot to strike the keprak, metal plates hung on the side of the chest. Its knocks cue the gamelan players, set the tempo and mark the mood of a scene. Like the blencong it belongs to the dalang, not to any puppet.",
+    "source": "Wikipedia (en), \"Kepyak\"; Resital: Jurnal Seni Pertunjukan (ISI Yogyakarta), on keprak and dhodhogan"
+  },
+  {
+    "id": "bambu-sigala",
+    "name": "Bambu Bale Sigala-gala",
+    "owner": "",
+    "story": "The great bamboo of the Bale Sigala-gala. On Sengkuni's orders the builder Purocana raised the hall at Waranawata from big bamboo so that it would burn quickly, then the Kurawa set it alight while the Pandawa slept. In the Sanskrit Mahabharata the house is made of lac, hemp and resin, and the builder is Purochana. No famous heirloom: the link to this game is the hall itself.",
+    "source": "Wikipedia (id), \"Bale Sigala-gala\"; Wikipedia (en), \"Lakshagriha\""
+  },
+  {
+    "id": "kawastrawan",
+    "name": "Aji Kawastrawan",
+    "owner": "",
+    "story": "The magic of Sang Hyang Antaboga, the naga god who rules beneath the earth, which lets him take any shape he wants. With it he became a white garangan, a small civet-like animal, and led the Pandawa and Kunti out of the burning Bale Sigala-gala to his realm Saptapratala. Some tellings give the guide as his son Nagatatmala instead. The power is sometimes called Aji Kemayan.",
+    "source": "Wikipedia (id), \"Antaboga\"; Wayang Indonesia (wayang.wordpress.com), \"Antaboga\"; Wayang Networks (Nagagini)"
+  },
+  {
+    "id": "tirta-amerta",
+    "name": "Tirta Amerta",
+    "owner": "",
+    "story": "The water of life kept by Antaboga in Saptapratala, which can revive those who die before their fated time. The wayang says Antaboga, then called Nagasesa, helped the gods win it when they churned the sea. He later gives it to his grandson Antareja, son of Bima and Nagagini, who uses it to bring Dewi Sumbadra back to life in the lakon Sumbadra Larung.",
+    "source": "Wikipedia (id), \"Antaboga\"; Wayang Indonesia (wayang.wordpress.com), \"Antaboga\""
+  },
+  {
+    "id": "adityaherdaya",
+    "name": "Aji Adityaherdaya",
+    "owner": "kunti",
+    "story": "Kunti's magic, listed under that name in the Javanese wayang encyclopedias. In the Mahabharata a sage gives the young Kunti a mantra that can call down any god; with it she bears Karna to the sun god Surya before her marriage, and later her sons by Darma, Bayu and Indra. In the wayang her word has power of its own: it turns the giantess Arimbi into a beautiful woman so that Bima will marry her.",
+    "source": "Wayang Networks (Kunti), from Ensiklopedi Wayang Purwa (1991); Wayang Networks (Werkudara); Wikipedia (id), \"Arimbi\""
+  },
+  {
+    "id": "konta",
+    "name": "Kuntawijaya",
+    "owner": "karna",
+    "story": "The divine weapon Konta, in full Kunta Wijayandanu, which Batara Guru sends down with Narada for Arjuna. Karna, son of Kunti and the sun god, looks so like Arjuna that Narada hands it to him instead; Arjuna wins only the sheath. Karna keeps it for his greatest enemy, but in the Baratayuda he has to throw it at Gatotkaca, who carries its sheath in his body and so can be killed by it.",
+    "source": "Wikipedia (id), \"Gatotkaca\"; Wayang Networks, lakon \"Gatotkaca Lahir\"; Mahabharata, Drona Parva"
+  },
+  {
+    "id": "warangka-konta",
+    "name": "Warangka Konta",
+    "owner": "gatotkaca",
+    "story": "The sheath of the Konta, the only part of the weapon Arjuna wins from Karna. Narada tells him it can still cut the cord of Bima’s newborn son, and it does, but then it vanishes into the baby’s navel. Kresna says it will make the child stronger and that the owner of the Konta will one day kill him. Sources name its wood as mastaba; one gives the sheath the name Kastuba Manik.",
+    "source": "Wikipedia (id), \"Gatotkaca\"; Wayang Networks, lakon \"Gatotkaca Lahir\"; Good News From Indonesia, \"Satria Gatotkaca\""
+  },
+  {
+    "id": "caping-basunanda",
+    "name": "Caping Basunanda",
+    "owner": "gatotkaca",
+    "story": "One of the three pieces of heavenly dress that Batara Guru gives Tetuka after he comes out of the crater Candradimuka, when he is named Gatotkaca. A caping is a wide hat; this one is worn on the head and keeps him from feeling the heat of the sun or getting wet in the rain, even as he flies. The set is described in Hardjowirogo’s history of wayang purwa.",
+    "source": "Wikipedia (id), \"Gatotkaca\"; E-Journal of Cultural Studies (Udayana), \"Character education values as reflected by Gatotkaca dress properties in Surakarta puppetry style\""
+  },
+  {
+    "id": "kotang-antakusuma",
+    "name": "Kotang Antakusuma",
+    "owner": "gatotkaca",
+    "story": "Gatotkaca's vest, also spelled Antrakusuma, from the same gift of Batara Guru. With it he flies without wings, and it shines with a bright light. That light is why, in the Baratayuda, the Pandawa send him out against the Kurawa when they attack at night, the battle in which Karna's Konta finally finds him.",
+    "source": "Wikipedia (id), \"Gatotkaca\"; Good News From Indonesia, \"Satria Gatotkaca\"; Wayang Networks (Gatotkaca)"
+  },
+  {
+    "id": "terompah-padakacarma",
+    "name": "Terompah Padakacarma",
+    "owner": "gatotkaca",
+    "story": "The sandals in Batara Guru's gift of dress to Gatotkaca, with the Caping Basunanda and the Kotang Antakusuma. Wearing the three together, he flies to Trabelasuket and kills the giant king Kalapracona. Accounts of what the sandals do differ: one study of the Surakarta puppet says they are made from the bones of the naga god Antaboga, and popular retellings say they let him walk on water.",
+    "source": "Wikipedia (id), \"Gatotkaca\"; E-Journal of Cultural Studies (Udayana), on Gatotkaca's dress in the Surakarta style"
+  },
+  {
+    "id": "wuluh-gading",
+    "name": "Panah Kyai Wuluh Gading",
+    "owner": "",
+    "story": "The arrow of the jinn of Wanamarta. When Bima begins to clear the forest, the jinn Suparta and Dandunwacana, angry that humans are cutting into their hidden city, shoot him with it and drain his strength. He lies helpless until Arimbi, helped by the wind god Bayu, cures him. The Kurawa had been sent to help with the clearing, and meant to use it as a chance to kill him.",
+    "source": "Wayang Networks (Digital Wayang Encyclopedia), lakon \"Babad Wanamarta\""
+  },
+  {
+    "id": "jayengkaton",
+    "name": "Minyak Jayengkaton",
+    "owner": "arjuna",
+    "story": "An oil, also called Lenga Jayengkaton, that the hermit Begawan Wilawuk gives Arjuna in the lakon Babad Wanamarta. Wilawuk is a demon sage who can take the shape of a winged snake, and his daughter becomes Arjuna’s wife. Arjuna passes the cup of oil to his brothers so that they can see the invisible jinn of the forest. Another telling gives Arjuna a similar eye oil, Lisah Pranawa, from the god Citrarata.",
+    "source": "Wayang Networks (Wilawuk), from Ensiklopedi Wayang Purwa (1991) and Rupa dan Karakter Wayang Purwa (2010); Album Kisah Wayang, \"Babad Wanamarta\""
+  },
+  {
+    "id": "kalung-mutiara",
+    "name": "Kalung Mutiara",
+    "owner": "yudhistira",
+    "story": "The first stake of the dice game. In P. Lal's English telling of the Mahabharata, Yudhistira opens with pearls and a gold necklace from the sea, and Duryudana answers with a heap of jewels. Sengkuni wins the throw, and Yudhistira raises the stakes from there: treasure, chariots, villages, the kingdom, his brothers, himself and Drupadi. A Javanese telling has Yudhistira win the first small stakes before his luck turns.",
+    "source": "Triyogo, \"Martabat Manusia dalam Mahabarata Episode Pandhawa Dhadhu\", Lakon 20/2 (ISI Surakarta 2023), citing Lal (1992) and Karsono (1993)"
+  },
+  {
+    "id": "rikma-drupadi",
+    "name": "Rikma Drupadi",
+    "owner": "drupadi",
+    "story": "The hair of Drupadi (rikma is the polite Javanese word for hair). Dursasana drags her into the dice hall by it until it falls loose, udhar in Javanese. She swears not to tie it up again until it has been washed in his blood. The blood-washing is not in the Sanskrit Mahabharata; it first appears in the play Venisamhara by Bhatta Narayana, and the Javanese Baratayuda keeps it: after Bima kills Dursasana, Drupadi’s hair is washed in his blood.",
+    "source": "Wikipedia (id), \"Drupadi\" and \"Dursasana\"; Triyogo, Lakon 20/2 (2023)"
+  },
+  {
+    "id": "kain-drupadi",
+    "name": "Kain Drupadi",
+    "owner": "drupadi",
+    "story": "The single cloth Drupadi is wearing when Dursasana tries to strip her before the court of Astina. She calls on Kresna, avatar of Wisnu, and the cloth never comes to an end; Dursasana pulls until he collapses, and she is still covered. In another telling the god Darma also hears her and turns the endless cloth into many colours.",
+    "source": "Triyogo, Lakon 20/2 (2023), citing Karsono (1993), Siswoharsojo (1960) and Lal (1992); Wikipedia (id), \"Dursasana\""
+  },
+  {
+    "id": "kereta-kencana",
+    "name": "Kereta Kencana Amarta",
+    "owner": "yudhistira",
+    "story": "The royal chariot of the Pandawa, one of the stakes Yudhistira loses at dice. In Lal's telling it is covered in tiger skin, hung with banners and bells, and drawn by horses white as the moon. Drupadi wins the chariots back with her second wish to Destarastra, but after the last game the Pandawa leave them behind and go into the forest on foot.",
+    "source": "Triyogo, Lakon 20/2 (2023), citing Lal (1992) and Apriastuti (2006); Wikipedia (en), \"Sabha Parva\""
+  },
+  {
+    "id": "akshaya-patra",
+    "name": "Akshaya Patra",
+    "owner": "drupadi",
+    "story": "The inexhaustible pot of the Mahabharata. At the start of the forest exile, when the Pandawa have many guests and no food, Yudhistira prays to the sun god Surya, who gives him a copper vessel that fills each day and stops only when Drupadi has eaten. Later the sage Durwasa arrives hungry after she has finished, and Kresna saves her by eating one grain of rice left in it.",
+    "source": "Wikipedia (en), \"Akshaya Patra\"; Mahabharata, Vana Parva (Aranyaka Parva) 3"
+  },
+  {
+    "id": "danurdara",
+    "name": "Aji Danurdara",
+    "owner": "arjuna",
+    "story": "A spell rather than a thing: the magic Arjuna works to keep Supraba safe in the giant king's palace. In Ki Timbul Hadiprayitno's lakon Mintaraga, Supraba asks Arjuna what they will do in Himantaka; she is to flatter Niwatakawaca, and Arjuna guards her by calling up Aji Danurdara. Mpu Kanwa's kakawin tells the same moment more simply: Arjuna goes beside her, hidden.",
+    "source": "Budiarti, \"Lakon Mintaraga ke Sang Indrakila Resi\", Wayang Nusantara 4/1 (2020); Wikipedia (id), \"Arjunawiwaha\""
+  },
+  {
+    "id": "kiriti",
+    "name": "Makutha Kiriti",
+    "owner": "arjuna",
+    "story": "Kiriti, \"the one with the diadem\", is one of Arjuna's ten names. In the Mahabharata he explains it himself: Indra set a diadem bright as the sun on his head when he fought the enemies of the gods. In the Javanese lakon Mintaraga, as Ki Timbul Hadiprayitno performed it, Batara Guru makes Arjuna king of Indra's heaven with the title Prabu Karithi after he kills Niwatakawaca. Mpu Kanwa's kakawin seats him on Indra's throne for seven days, seven months on earth.",
+    "source": "Mahabharata, Virata Parva 44 (Ganguli trans.); Budiarti, \"Lakon Mintaraga ke Sang Indrakila Resi\", Wayang Nusantara 4/1 (2020); Wikipedia (id), \"Arjunawiwaha\""
+  },
+  {
+    "id": "kereta-matali",
+    "name": "Kereta Matali",
+    "owner": "",
+    "story": "The flying chariot of Indra's heaven, driven by Indra's charioteer Matali. At the end of Mpu Kanwa's Arjunawiwaha, after seven months in heaven, Arjuna longs for his brothers and takes leave of Indra. Matali carries him back to earth in the celestial chariot while the seven nymphs he married mourn him. The poem closes there, with Kanwa's own colophon.",
+    "source": "Wikipedia (id), \"Arjunawiwaha\" (Zoetmulder 1983; Wiryamartana 1990); Robson, Arjunawiwaha (KITLV 2008)"
+  },
+  {
+    "id": "jaladara",
+    "name": "Kereta Jaladara",
+    "owner": "kresna",
+    "story": "Kresna's chariot. In the wayang telling of Kresna Duta he rides it to Astina with the young knight Setyaki at the reins, and it carries him home when the talks fail. The dalang Ki Sigit Manggolo Seputro gives it four horses of different colours as a code for Setyaki: the colour of the leading horse would show whether Astina had chosen peace or war. Red meant war.",
+    "source": "Kompasiana, \"Kresna Duta\" (2025); Satoto, \"Character Education Values of Kresna ... Lakon Kresna Duta by Ki Sigit Manggolo Seputro\", Mudra 39/2 (2024)"
+  },
+  {
+    "id": "wesikuning",
+    "name": "Gada Wesikuning",
+    "owner": "",
+    "story": "The iron club of Setyaki, the fiery knight who drives Kresna's chariot; it is the heirloom the wayang encyclopedias list for him. In Kresna Duta the Kurawa send Burisrawa, Setyaki's sworn enemy, to beat him at the gate of Astina, and Setyaki wins. Kresna parts them, saying they will meet again in the Baratayuda. There Setyaki kills Burisrawa with Arjuna's help.",
+    "source": "Wayang Networks (Setyaki), from Ensiklopedi Wayang Purwa (1991); Kompasiana, \"Kresna Duta\"; ceritawayangkulit.wordpress.com, \"Kresna Duta Jebelen\""
+  },
+  {
+    "id": "brahala",
+    "name": "Wayang Brahala",
+    "owner": "kresna",
+    "story": "Brahala is the giant form of a hero who carries Wisnu, taken when his anger boils over; the change is called triwikrama. The dalang has a separate huge, fearsome puppet for it, and Kresna's giant is sometimes called Balasrewu. In Kresna Duta, Kresna becomes the Brahala when the Kurawa fall on him, and the hall of Astina bursts. Batara Narada embraces the giant and calms him.",
+    "source": "Wikipedia (en/id), \"Brahala\"; Museum of International Folk Art, \"Brahala Putih\" (puppet by Enthus Susmono); Kompasiana, \"Kresna Duta\""
+  },
+  {
+    "id": "cakra",
+    "name": "Senjata Cakra",
+    "owner": "kresna",
+    "story": "Kresna's discus, a flying, spinning wheel that he had from the gods; the wayang encyclopedias name it Cakra Sudarsana or Cakra Baskara. The dalang moves it as a small puppet of its own. In the Baratayuda Kresna uses it to cover the sun and make a false sunset, so that Jayadrata comes out of hiding and Arjuna can kill him.",
+    "source": "Asian Civilisations Museum, Singapore, \"Shadow puppet, Kresna's cakra\" (1994-03820); Wayang Networks (Kresna)"
+  },
+  {
+    "id": "pancajanya",
+    "name": "Sangka Pancajanya",
+    "owner": "kresna",
+    "story": "Kresna's conch shell, Pancajahnya in the Javanese lists of his heirlooms. In the Mahabharata it is named for the demon Pancajana, who lived inside the shell until Kresna killed him. On the morning the great war begins, Kresna blows it on the field of Kurusetra beside Arjuna's conch Dewadatta, and the battle starts.",
+    "source": "Wikipedia (en), \"Panchajanya\"; Mahabharata, Bhishma Parva 25 (Bhagavad Gita 1.15); Wikipedia (id), \"Kresna\""
+  },
+  {
+    "id": "susuhing-angin",
+    "name": "Kayu Gung Susuhing Angin",
+    "owner": "",
+    "story": "The \"great tree where the wind makes its nest\", which Durna names with the water of life as the goal of Bima's search. No such tree grows on Mount Candramuka, and Bima tears the mountain apart looking for it. Javanese readers of the Dewaruci take the phrase as a riddle for the breath, which a person can only find within.",
+    "source": "Mustana, Sunardi & Sudarsono, \"Learning from Bima: A Myth Perspective\", AJHSSR 3/10 (2019); cwa-web.org, \"Dewa Ruci\" (translator's notes)"
+  },
+  {
+    "id": "ringin",
+    "name": "Wit Ringin",
+    "owner": "",
+    "story": "The banyan, ringin or waringin in Javanese, a sacred tree in Java; a pair of them stands in the square before every royal palace. In one telling of the Dewaruci, Bima rests under a banyan after beating the giants of Candramuka. There he hears the voices of Indra and Bayu telling him the water of life is not on the mountain and he must go back to Astina.",
+    "source": "Wikipedia (id), \"Dewa Ruci\" (Sucipta 2010; Yudhi A.W. 2012); Wikipedia (en), \"Alun-alun\""
+  },
+  {
+    "id": "jalasegara",
+    "name": "Aji Jalasegara",
+    "owner": "bima",
+    "story": "A spell rather than a thing: a gift to Bima from the wind god Bayu, his father. When Durna sends him into the ocean, Bima uses it to part the water, walk on the sea floor and breathe there as easily as on land. The wayang encyclopedias list several such aji among Bima's heirlooms.",
+    "source": "Wikipedia (id), \"Dewa Ruci\" (Sucipta 2010); Wayang Networks (Werkudara)"
+  },
+  {
+    "id": "pancamaya",
+    "name": "Cahya Pancamaya",
+    "owner": "dewaruci",
+    "story": "The lights Bima sees inside Dewaruci. The Pancamaya are said to live in the human heart; around them circle four colours, black for anger, red for desire, yellow for the urge to destroy and white for a calm, pure heart. Then comes a light like a rainbow, which Dewaruci calls Pramana, the watchfulness in every person. The teaching is one of the best-known passages of Javanese mysticism.",
+    "source": "Wikipedia (id), \"Dewa Ruci\" (Magnis-Suseno 1991; Amir 1994)"
+  },
+  {
+    "id": "candrakirana",
+    "name": "Gelang Candrakirana",
+    "owner": "bima",
+    "story": "Bima's bracelet; candra means moon and kirana means rays. A study from ISI Surakarta tells how the goddess Uma dressed the newborn Bima in clothes from heaven: the checked cloth poleng bang bintulu, the Candrakirana bracelet, the naga necklace and the hair knot called pudhak sinumpet. Popular Javanese commentaries on the Dewaruci read the bracelet's moonlight as the clear inner light Bima is shown in the sea.",
+    "source": "Mustana, Sunardi & Sudarsono, \"Learning from Bima: A Myth Perspective\", AJHSSR 3/10 (2019); adityastuti.blogspot.com, \"Busana Raden Werkudara\" (secondary)"
+  },
+  {
+    "id": "keris-lesmana",
+    "name": "Keris Lesmana",
+    "owner": "lesmana",
+    "story": "The keris of Lesmana, Rama's younger brother. In the Javanese telling staged as Sinta Ilang, before leaving Sinta alone he draws a circle round her with its tip, and nothing evil can cross it until she reaches out of it herself. Valmiki's Ramayana has no such line; it belongs to later tellings. In Valmiki it is Lakshmana's blade that cuts off the nose of Surpanakha, the Sarpakenaka of the wayang.",
+    "source": "Indonesia Kaya, \"Wayang Orang Bharata Mempersembahkan Lakon Sinto Ilang\"; Wikipedia (id), \"Sinta\" and \"Surpanaka\""
+  },
+  {
+    "id": "nupura",
+    "name": "Gelang Kaki Sinta",
+    "owner": "sinta",
+    "story": "Sinta's anklets. In Valmiki's Ramayana, carried through the sky by Rahwana, she ties her jewels in her shawl and drops them to five monkeys on a mountain, and Sugriwa keeps them. When he shows them to Rama, Lakshmana says he does not know the bracelets or the earrings, only the anklets: he bowed at her feet every day and never looked higher.",
+    "source": "Valmiki Ramayana, Kishkindha Kanda 6 (4.6.22); Wikipedia (id), \"Sinta\""
+  },
+  {
+    "id": "candrahasa",
+    "name": "Pedang Candrahasa",
+    "owner": "rahwana",
+    "story": "The sword of Rahwana; its name means \"moon's laughter\". In the Uttara Kanda of the Ramayana, Siwa gives it to him after Rahwana tries to lift Mount Kailasa and is pinned beneath it until he sings the god's praises. When the old bird Jatayu attacks him to save Sinta, Rahwana cuts off his wings with his sword.",
+    "source": "Wikipedia (en), \"Chandrahasa (Hinduism)\" (Uttara Kanda 16); Wikipedia (id), \"Jatayu\""
+  },
+  {
+    "id": "kijang-kencana",
+    "name": "Kijang Kencana",
+    "owner": "",
+    "story": "The golden deer. Marica, the giant who serves Rahwana, takes its shape to lure Rama away from Sinta; Valmiki describes it golden and dappled with silver, its antlers tipped like sapphires. When Rama's arrow strikes, Marica dies in his own form and cries out in Rama's voice, which sends Lesmana away from Sinta. The scene is among the best known in every Javanese Ramayana.",
+    "source": "Valmiki Ramayana, Aranya Kanda 42-44; Wikipedia (id), \"Marica\"; Indonesia Kaya, \"Sinto Ilang\""
+  },
+  {
+    "id": "elar-sempati",
+    "name": "Elar Sempati",
+    "owner": "",
+    "story": "A wing feather (elar) of Sempati, the old eagle who is Jatayu's elder brother; in Sanskrit he is Sampati. In Valmiki's Ramayana he lost his wings shielding Jatayu from the sun, and they grow back when he tells the monkeys that Sita is held in Lanka. In the Javanese telling he lives in a cave by the southern sea, heals Hanoman's blinded eyes and shows him the way to Alengka, and Hanoman helps him fly again. He has no puppet in our chest, so the feather has no owner.",
+    "source": "Valmiki Ramayana, Kishkindha Kanda 58–63; Wikipedia (id), \"Anoman\""
+  },
+  {
+    "id": "nagapasa",
+    "name": "Panah Nagapasa",
+    "owner": "",
+    "story": "The snake-noose of Indrajit, Rahwana's eldest son: arrows that turn into serpents and bind whoever they strike. In Valmiki's Ramayana Indrajit shoots them unseen from the clouds and binds Rama and Lakshmana until Garuda frees them. In the Javanese telling the Nagapasa binds Rama's army, and Hanoman flies for a healing herb but, unable to tell the plants apart, brings back a piece of the mountain. Indrajit has no puppet in our chest, so the noose has no owner.",
+    "source": "Valmiki Ramayana, Yuddha Kanda 44–50; Wikipedia (id), \"Anoman\""
+  },
+  {
+    "id": "serat-tripama",
+    "name": "Serat Tripama",
+    "owner": "",
+    "story": "Serat Tripama, \"three examples\", is a poem of seven stanzas in dhandhanggula verse by Mangkunagara IV, ruler of the Mangkunegaran court in Surakarta in the 19th century. It holds up three wayang heroes as models for soldiers: Patih Suwanda (Sumantri), Kumbakarna and Karna. Kumbakarna is the one who opposed his king's wrong and still died for the land he was born in. Javanese readers still tie his last stand in Kumbakarna Gugur to this poem.",
+    "source": "IISTE, \"The Figure of Kumbakarna in Wayang Performance: A True Knight Model in Serat Tripama by Mangkunegara IV\"; Wikipedia (jv), \"Kumbakarna\""
+  },
+  {
+    "id": "hastabrata",
+    "name": "Wejangan Hastabrata",
+    "owner": "rama",
+    "story": "Hastabrata, \"the eight ways\", is the teaching on kingship Rama gives Wibisana when the war is over and Wibisana becomes king of Alengka, which is then called Singgelapura. It asks a ruler to act like eight gods of nature. Wibisana later hands the throne to his son Dentawilukrama and becomes the hermit Begawan Kunta Wibisana. It is the one pusaka in the chest made only of words.",
+    "source": "Wayang Networks (Wibisana), from Ensiklopedi Wayang Purwa; Wikipedia (id), \"Wibisana\""
+  },
+  {
+    "id": "sarpatala",
+    "name": "Kasur Panah Bisma",
+    "owner": "",
+    "story": "The bed of arrows of Bisma, the grandsire of both the Pandawa and the Kurawa, called sarpatala. Struck down by Arjuna's arrows from behind Srikandi, in whom the spirit of Dewi Amba lives, Bisma falls with his body held off the ground by the shafts. He refuses the soft bed the Kurawa offer, and the Pandawa lay him on arrow points instead. He stays alive on it to see the end of the war.",
+    "source": "Wikipedia (id), \"Bisma\""
+  },
+  {
+    "id": "cakraningrat",
+    "name": "Wahyu Cakraningrat",
+    "owner": "abimanyu",
+    "story": "A wahyu is a divine boon that comes down as light, and the Wahyu Cakraningrat makes whoever holds it the father of kings. In the lakon Wahyu Cakraningrat, Kresna hopes his son Samba will win it, and in some tellings Samba holds it for a moment before he is tempted and loses it; the sources agree that it is Abimanyu who keeps it. So Abimanyu dies young in the Baratayuda, yet his son Parikesit, born to Utari after the war, becomes king of Astina.",
+    "source": "Wayang Networks, lakon \"Wahyu Cakraningrat\" and character Abimanyu"
+  },
+  {
+    "id": "glinggang",
+    "name": "Gada Kyai Glinggang",
+    "owner": "",
+    "story": "The club of Jayadrata, king of Sindhu, given to him by the hermit Sempani, who raised him in the Javanese version; some tellings call it Galih Asem. In the wayang Baratayuda it strikes the death blow on Abimanyu, already pierced by countless weapons inside the Cakrabyuha. Two days later Arjuna keeps his vow and Jayadrata dies by the arrow Pasopati. Jayadrata has no puppet in our chest, so the club has no owner.",
+    "source": "Wikipedia (id), \"Abimanyu\" and \"Jayadrata\""
+  },
+  {
+    "id": "brajamusti",
+    "name": "Aji Brajamusti",
+    "owner": "gatotkaca",
+    "story": "The power in Gatotkaca's hands. His uncle Brajadenta, patih of Pringgandani, was talked by Sengkuni into rebelling against his young nephew; another uncle, Brajamusti, fought for Gatotkaca, and the two brothers killed each other. Their spirits entered Gatotkaca's two palms and made him stronger still. He carries them into the Baratayuda night battle, where Karna's Konta finds him.",
+    "source": "Wikipedia (id), \"Gatotkaca\""
+  },
+  {
+    "id": "cundamanik",
+    "name": "Keris Cundamanik",
+    "owner": "durna",
+    "story": "A keris named among the heirlooms of Durna, the Brahmin teacher of both the Pandawa and the Kurawa, together with the arrow Sangkali that he gave to Arjuna. Durna commands the Kurawa after Bisma falls and lays out the Cakrabyuha that traps Abimanyu. He lays down his arms only when told that his son Aswatama is dead, and Drestajumena kills him. The sources name the keris but tell no story of its own.",
+    "source": "Wikipedia (id), \"Durna\""
+  },
+  {
+    "id": "kawaca",
+    "name": "Kawaca lan Kundala",
+    "owner": "karna",
+    "story": "The armour and earrings Karna was born with, the gift of his father, the sun god Surya, that kept his body from harm. In the Mahabharata, Indra comes to him before the war disguised as a Brahmin and asks for them, and Karna, who never refuses a gift, cuts them from his own body; Indra gives him a spear that can be thrown once. The Javanese wayang tells the Konta's origin differently, as a gift of Batara Guru. Either way Karna goes to his last battle unarmoured.",
+    "source": "Wikipedia (id), \"Karna\"; Mahabharata, Vana Parva (Kundalaharana)"
+  },
+  {
+    "id": "candabirawa",
+    "name": "Aji Candabirawa",
+    "owner": "",
+    "story": "Salya's terrible power: from his fingers come small, fierce giants that multiply each time they are wounded. As the young prince Narasoma he received it from the giant-brahmin Bagaspati, his wife Setyawati's father, before killing him. Pandu once beat it by stillness on Semar's advice. In the Baratayuda Yudhistira does the same, and in the Javanese telling the power then serves him, for he is Bagaspati reborn. Salya has no puppet here, so the power has no owner.",
+    "source": "Wikipedia (id), \"Salya\""
+  },
+  {
+    "id": "kaladite",
+    "name": "Keris Kaladite",
+    "owner": "karna",
+    "story": "The keris of Karna, called Kyai Jalak in the Surakarta style. In the Javanese Karna Tanding the arrow Pasopati strikes Karna, and he draws Kaladite to take Arjuna with him in death. Kresna has Arjuna draw Kalanadah, the keris that had belonged to Gatotkaca, and the two blades meet and vanish together. Then Karna's head falls.",
+    "source": "Wikipedia (jv), \"Karna\"; Wikipedia (id), \"Karna\""
+  },
+  {
+    "id": "kothak",
+    "name": "Kothak Wayang",
+    "owner": "",
+    "story": "The big wooden chest the puppets travel and sleep in. During the show it stands at the dalang's left, and he knocks on its side with his wooden cempala to cue the gamelan; the metal keprak plates hang on it too. At the end of the night, after the kayon is planted, the puppets go back inside. It belongs to no puppet: it holds them all.",
+    "source": "Resital: Jurnal Seni Pertunjukan (ISI Yogyakarta), on keprakan and dhodhogan; Darmoko (BASA 2018), the structure ending in tancep kayon"
+  }
 ]

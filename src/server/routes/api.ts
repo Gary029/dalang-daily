@@ -1,4 +1,4 @@
-import { Hono } from 'hono';
+import { Hono, type Context } from 'hono';
 import { context, reddit, redis } from '@devvit/web/server';
 import type {
   CreateResponse,
@@ -23,10 +23,10 @@ import {
   shareText,
   solveOf,
   todayFor,
-  validSlots,
   type KV,
 } from '../../shared/game.ts';
 import { memoryKV } from '../../shared/memkv.ts';
+import { replay } from '../../shared/moves.ts';
 import {
   checkShadow,
   newUgcId,
@@ -42,6 +42,18 @@ const kv: KV = redis;
 const fail = (message: string): ErrorResponse => ({ status: 'error', message });
 
 const today = () => dayNumber(Date.now());
+
+/** a JSON object body, or null when it is missing, too big or not JSON */
+const readBody = async <T>(c: Context): Promise<T | null> => {
+  const len = Number(c.req.header('content-length') ?? 0);
+  if (len > 64_000) return null;
+  try {
+    const v: unknown = await c.req.json();
+    return v && typeof v === 'object' && !Array.isArray(v) ? (v as T) : null;
+  } catch {
+    return null;
+  }
+};
 
 api.get('/today', async (c) => {
   const { postId } = context;
@@ -81,13 +93,16 @@ api.post('/hint', async (c) => {
 api.post('/solve', async (c) => {
   const { postId, subredditName } = context;
   if (!postId) return c.json(fail('postId missing'), 400);
-  const body = await c.req.json<SolveRequest>();
+  const body = await readBody<SolveRequest>(c);
+  if (!body || typeof body.puzzleId !== 'string')
+    return c.json(fail('Bad request'), 400);
   const info = await postInfo(kv, postId, today());
   const def = body.puzzleId === WARMUP.id ? WARMUP : await loadPuzzle(kv, info);
   if (body.puzzleId !== def.id)
     return c.json(fail('This post shows a different puzzle'), 400);
-  if (!validSlots(def, body.slots))
-    return c.json(fail('Bad answer format'), 400);
+  // never trust the post's count: replay its taps from the opening scene
+  const played = replay(def, body.actions);
+  if (!played.ok) return c.json(fail(`Bad moves: ${played.reason}`), 400);
   const username = await reddit.getCurrentUsername();
   // logged-out players still see their result, nothing is kept
   const store = username ? kv : memoryKV();
@@ -96,9 +111,9 @@ api.post('/solve', async (c) => {
     user: username ?? 'guest',
     info,
     def,
-    slots: body.slots,
-    moves: body.moves,
-    trail: body.trail,
+    slots: played.slots,
+    moves: played.moves,
+    trail: played.trail,
   });
   if (res.ok && username && subredditName && res.newCards.length > 0) {
     try {
@@ -133,8 +148,18 @@ api.post('/share', async (c) => {
   }
   const profile = await loadProfile(kv, username);
   const text = shareText(def, info.day, solved, profile.streak);
+  // one result comment per player per post
+  const sharedKey = `shared:${postId}:${username}`;
+  if (await kv.get(sharedKey))
+    return c.json<ShareResponse>({
+      type: 'share',
+      ok: false,
+      message: 'Your result is already in the comments. Copied it instead.',
+      text,
+    });
   try {
     await reddit.submitComment({ id: postId, text, runAs: 'USER' });
+    await kv.set(sharedKey, '1');
     return c.json<ShareResponse>({
       type: 'share',
       ok: true,
@@ -161,15 +186,9 @@ api.post('/create', async (c) => {
       ok: false,
       message: 'Log in to post a shadow.',
     });
-  const body = await c.req.json<CreateRequest>();
-  const profile = await loadProfile(kv, username);
-  const check = checkShadow(body, Object.keys(profile.met));
-  if (!check.ok)
-    return c.json<CreateResponse>({
-      type: 'create',
-      ok: false,
-      message: check.message,
-    });
+  const body = await readBody<CreateRequest>(c);
+  if (!body) return c.json(fail('Bad request'), 400);
+  // the once-a-day limit comes before the solver, which is the costly part
   const day = today();
   const madeKey = `made:${username}:${day}`;
   if (await kv.get(madeKey))
@@ -177,6 +196,14 @@ api.post('/create', async (c) => {
       type: 'create',
       ok: false,
       message: 'You already posted a shadow today. Come back tomorrow.',
+    });
+  const profile = await loadProfile(kv, username);
+  const check = checkShadow(body, Object.keys(profile.met));
+  if (!check.ok)
+    return c.json<CreateResponse>({
+      type: 'create',
+      ok: false,
+      message: check.message,
     });
   try {
     const def = toUgc(body, check, username, newUgcId());

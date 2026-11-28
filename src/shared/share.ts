@@ -3,6 +3,9 @@ import { dateLabel } from './puzzle.ts';
 
 const TRAIL = ['⬛', '🟫', '🟧', '🟨'];
 
+/** a title with every markdown and link character taken out */
+const plain = (t: string) => t.replace(/[^\p{L}\p{N} .,!?'’:-]+/gu, ' ').trim();
+
 /** A spoiler-free result: how it went, never where the puppets stood. */
 export const shareText = (
   def: { title: string },
@@ -17,7 +20,7 @@ export const shareText = (
     streak > 1 ? `🔥${streak}` : '',
   ].filter(Boolean);
   const lines = [
-    `**Dalang #${day + 1} · ${dateLabel(day)} · ${def.title}**`,
+    `**Dalang #${day + 1} · ${dateLabel(day)} · ${plain(def.title)}**`,
     '',
     [`🪔 100% in ${s.moves} moves (par ${s.par})`, ...extras].join(' · '),
   ];

@@ -22,6 +22,7 @@ import {
   type UgcPuzzle,
 } from '../shared/game.ts';
 import { memoryKV } from '../shared/memkv.ts';
+import { replay } from '../shared/moves.ts';
 import { dayNumber } from '../shared/puzzle.ts';
 import {
   checkShadow,
@@ -131,14 +132,16 @@ export const local = {
   solve: async (req: SolveRequest): Promise<SolveResponse> => {
     const def =
       req.puzzleId === WARMUP.id ? WARMUP : await loadPuzzle(kv, info);
+    const played = replay(def, req.actions);
+    if (!played.ok) throw new Error(`Bad moves: ${played.reason}`);
     return recordSolve(kv, {
       postId: POST,
       user: USER,
       info,
       def,
-      slots: req.slots,
-      moves: req.moves,
-      trail: req.trail,
+      slots: played.slots,
+      moves: played.moves,
+      trail: played.trail,
     });
   },
   share: async (): Promise<ShareResponse> => {

@@ -372,7 +372,7 @@ const build = (
   const [lo, hi] = PAR[weekday]!;
   const lamps = lampsFor(weekday);
   const level = JOINTS[weekday]!;
-  for (let attempt = 0; attempt < 20000; attempt++) {
+  for (let attempt = 0; attempt < 100000; attempt++) {
     const goal: Pose[] = spec.cast.map(() => ({
       x: Math.floor(r() * SLOTS),
       d: Math.floor(r() * DEPTHS),

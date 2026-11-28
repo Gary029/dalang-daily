@@ -1036,9 +1036,11 @@ def mahkota():
     cyl((100, 44, -5), (107, 48, -5), 2.6, .3, gold2(), seg=10)
     ball((97.5, 43.5, -1.6), 1.3, mat("#fff8e8"), seg=8)
     # tiers of the makuta, each with a crown of lotus-petal points
-    tiers = [(118, 102, 26, 23, mat(RED, "dots", "#f2c46a", 1.6)), (102, 88, 22.5, 19.5, mat(GOLD, "dots", "#9a6a30", 1.6)),
-             (88, 74, 19, 15.5, mat("#2f8a55", "dots", "#f2c46a", 1.6)), (74, 61, 15, 11.5, mat(GOLD, "dots", "#9a6a30", 1.8)),
-             (61, 51, 11, 8.5, mat(RED))]
+    # each tier flares out past the one above it, so the makuta steps like a
+    # stacked lotus instead of tapering into a cone
+    tiers = [(118, 103, 27, 21, mat(RED, "dots", "#f2c46a", 1.6)), (103, 90, 25, 18.5, mat(GOLD, "dots", "#9a6a30", 1.6)),
+             (90, 77, 22.5, 16, mat("#2f8a55", "dots", "#f2c46a", 1.6)), (77, 64, 19.5, 13, mat(GOLD, "dots", "#9a6a30", 1.8)),
+             (64, 52, 15.5, 9, mat(RED))]
     for yb, yt, rb, rt, m_ in tiers:
         lathe([(rb, yb), (rb + .6, yb - 2), (rt + .6, yt + 1), (rt, yt)], cx, m_, seg=32)
         torus((cx, yb - 1), rb + .4, 1.4, gold(), axis=(0, 1, 0), seg=32, ring=6)

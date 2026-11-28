@@ -1667,7 +1667,7 @@ export type Joints = {
   head: number;
 };
 
-export const SHOULDER = [-95, -15, 65];
+export const SHOULDER = [-78, -15, 65];
 export const ELBOW = [12, 50, 100];
 export const HEAD = [0, -14, 14];
 export const SHOULDER_NAMES = ['down', 'forward', 'up'] as const;

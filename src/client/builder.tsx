@@ -155,6 +155,7 @@ export const Builder = (props: {
         target={null}
         selected={selShape}
         pickable={pickable}
+        picked={sel}
         onPick={(k) => setSel(k)}
         label="Your shadow"
       />

@@ -19,7 +19,13 @@ import { MAX_OIL, rankFor } from '../shared/api.ts';
 import { shareText } from '../shared/share.ts';
 import { SETS, figure } from '../shared/figures.ts';
 import { PUSAKA, pusaka } from '../shared/pusaka.ts';
-import { decodeMask, equal, matchRatio } from '../shared/grid.ts';
+import {
+  count,
+  decodeMask,
+  equal,
+  matchRatio,
+  type Mask,
+} from '../shared/grid.ts';
 import {
   LEVELS,
   WEEKDAYS,
@@ -94,6 +100,60 @@ const warmupCoach = (
   if (slot.a !== 0 || slot.flip || slot.x !== 3)
     return 'Stand him upright in the middle, facing right.';
   return 'Nearly there.';
+};
+
+/** cells of a that fall outside b, and cells of b that a leaves empty */
+const spillAndGap = (a: Mask, b: Mask): [number, number] => {
+  const bits = (x: number) => {
+    let n = 0;
+    for (let v = x >>> 0; v; v &= v - 1) n++;
+    return n;
+  };
+  let spill = 0;
+  let gap = 0;
+  for (let w = 0; w < a.length; w++) {
+    spill += bits(a[w]! & ~b[w]!);
+    gap += bits(b[w]! & ~a[w]!);
+  }
+  return [spill, gap];
+};
+
+/**
+ * What to do next, said plainly, for when the player is stuck. On days with
+ * the meter it looks at the held puppet's shadow against the outline; from
+ * Thursday, when the meter is gone, it only explains the controls, so it
+ * never gives away more than the day allows.
+ */
+const dailyGuide = (args: {
+  puzzle: PuzzlePublic;
+  slots: Slot[];
+  sel: number | null;
+  held: Mask | null;
+  scene: Mask | null;
+  target: Mask;
+  meter: boolean;
+}): string => {
+  const { puzzle, slots, sel, held, scene, target, meter } = args;
+  const onStage = slots.filter(Boolean).length;
+  if (onStage === 0)
+    return 'Tap a card in the chest below to stand a puppet on the screen.';
+  if (sel === null || !slots[sel] || !held)
+    return "Tap a puppet's shadow, or its card below, to hold it. Then the buttons move it.";
+  const name = figure(puzzle.offered[sel]!).name;
+  if (!meter)
+    return `Holding ${name}. Left and Right walk, Closer and Farther change the size, Tilt and Flip turn${puzzle.joints > 0 ? ', the joint buttons pose' : ''}. Make the shadow fill the gold outline exactly.`;
+  const size = count(held);
+  const [spill] = spillAndGap(held, target);
+  const [, gap] = scene ? spillAndGap(scene, target) : [0, count(target)];
+  if (size > 0 && spill / size > 0.6)
+    return `Most of ${name}'s shadow is outside the gold outline. Walk it over, change its size, or send it back to the chest if it doesn't belong.`;
+  if (size > 0 && spill / size > 0.12)
+    return `Part of ${name}'s shadow spills past the outline. Try Closer or Farther, Tilt, Flip${puzzle.joints > 0 ? ', or the joints' : ''}.`;
+  if (gap > 0)
+    return puzzle.offered.length > onStage
+      ? `${name} sits inside the outline. Fill the empty gold: pose the joints, or bring another puppet from the chest.`
+      : `${name} sits inside the outline. Fill the empty gold: change the size or pose the joints.`;
+  return 'Nearly there: look for the last edges that do not match.';
 };
 
 /** the first daily tip this player has not seen yet */
@@ -480,9 +540,23 @@ const App = () => {
       : null;
   const coach =
     mode === 'warmup' ? warmupCoach(sel, slots[0] ?? null, solvedNow) : tip;
+  const meter = mode === 'warmup' || showsMeter(puzzle.weekday);
+  const heldMask =
+    sel !== null ? (pickable.find((p) => p.index === sel)?.mask ?? null) : null;
+  const guide =
+    mode === 'daily' && !solvedNow && !result
+      ? dailyGuide({
+          puzzle,
+          slots,
+          sel,
+          held: heldMask,
+          scene: shadow,
+          target,
+          meter,
+        })
+      : null;
   const disabled = sel === null || !selSlot || solvedNow || !!result;
   const owned = Object.keys(cards).length;
-  const meter = mode === 'warmup' || showsMeter(puzzle.weekday);
 
   return (
     <div className="screen" style={{ backgroundImage: KAWUNG }}>
@@ -565,6 +639,7 @@ const App = () => {
         lamps={puzzle.lamps}
         setting={mode === 'warmup' ? undefined : puzzle.setting}
         pickable={pickable}
+        picked={sel}
         onPick={(k) => setSel(k)}
         label={
           meter
@@ -600,6 +675,7 @@ const App = () => {
       <p className="coach" aria-live="polite">
         {coach ?? (mode === 'daily' ? `${carried(puzzle)}${puzzle.scene}` : '')}
       </p>
+      {guide && <p className="guide">{guide}</p>}
 
       <div className="controls" aria-label="Move the selected puppet">
         <div className="sel-line">

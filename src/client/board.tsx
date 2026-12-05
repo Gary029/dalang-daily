@@ -22,6 +22,8 @@ type Props = {
   /** puppet masks in stage order, for tapping a shadow to pick it */
   pickable?: { index: number; mask: Mask }[];
   onPick?: (index: number | null) => void;
+  /** the puppet being held, so a tap on overlapping shadows keeps it */
+  picked?: number | null;
   label?: string;
   maxWidth?: number;
 };
@@ -72,21 +74,45 @@ export const Kelir = (props: Props) => {
     });
   }, [shadow, target, selected, glow, overflow, setting, size]);
 
+  /** where the last tap landed, to tell a second tap on the same spot */
+  const lastTap = useRef<[number, number] | null>(null);
+
+  /**
+   * A tap picks the puppet whose shadow is under the finger. Where shadows
+   * overlap, the puppet already held stays held; tapping the same spot again
+   * passes to the next one underneath. A near miss (a few cells) still
+   * counts; a tap on empty screen changes nothing.
+   */
   const onPointer = (e: PointerEvent<HTMLCanvasElement>) => {
     if (!props.onPick || !canvas.current) return;
     const cell = cellAt(canvas.current, e.clientX, e.clientY);
     if (!cell) return;
     const [i, j] = cell;
+    const prev = lastTap.current;
+    const again =
+      !!prev && Math.abs(prev[0] - i) <= 4 && Math.abs(prev[1] - j) <= 4;
+    lastTap.current = cell;
     const list = props.pickable ?? [];
-    for (let k = list.length - 1; k >= 0; k--) {
-      if (getBit(list[k]!.mask, i, j)) return props.onPick(list[k]!.index);
+    // topmost first
+    const hits = list
+      .filter((p) => getBit(p.mask, i, j))
+      .map((p) => p.index)
+      .reverse();
+    if (hits.length > 0) {
+      const held = props.picked ?? null;
+      const at = held === null ? -1 : hits.indexOf(held);
+      if (at < 0) return props.onPick(hits[0]!);
+      if (again && hits.length > 1)
+        return props.onPick(hits[(at + 1) % hits.length]!);
+      return props.onPick(held);
     }
-    // forgiving: the nearest shadow within a few cells
+    // forgiving, but only just: the nearest shadow within a few cells
+    const R = 5;
     let best: number | null = null;
-    let bestD = 12 * 12;
+    let bestD = R * R + 1;
     for (const p of list) {
-      for (let dj = -11; dj <= 11; dj++)
-        for (let di = -11; di <= 11; di++) {
+      for (let dj = -R; dj <= R; dj++)
+        for (let di = -R; di <= R; di++) {
           const x = i + di;
           const y = j + dj;
           if (x < 0 || y < 0 || x >= GW || y >= GH) continue;
@@ -96,7 +122,7 @@ export const Kelir = (props: Props) => {
           }
         }
     }
-    props.onPick(best);
+    if (best !== null) props.onPick(best);
   };
 
   return (

@@ -1164,3 +1164,55 @@ button:focus-visible {
   line-height: 1.35;
   color: var(--cream);
 }
+
+/* ---------- seven nights, leaderboards ---------- */
+.nights {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.nights.done {
+  color: var(--gold);
+}
+.nights .dots {
+  display: flex;
+  gap: 4px;
+  flex: none;
+}
+.nights .dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+}
+.nights .dots span.full {
+  background: var(--gold);
+}
+.leaders .tabs {
+  display: flex;
+  gap: 6px;
+  margin: 6px 0 10px;
+}
+.leaders .tabs button {
+  flex: 1;
+  padding: 6px 4px;
+  border-radius: 8px;
+  border: 1px solid #3a2c47;
+  background: var(--night-2);
+  color: var(--cream);
+  font: inherit;
+  font-size: 13px;
+}
+.leaders .tabs button.on {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.btn svg {
+  vertical-align: -3px;
+}
+/* the boards open over the result card */
+.modal-back:has(> .leaders) {
+  z-index: 30;
+}

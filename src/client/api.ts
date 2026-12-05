@@ -1,6 +1,7 @@
 import type {
   CreateResponse,
   HintResponse,
+  LeadersResponse,
   ShareResponse,
   SolveRequest,
   SolveResponse,
@@ -39,6 +40,12 @@ export const api = {
     LOCAL
       ? (await import('./local.ts')).local.solve(req)
       : post('/api/solve', req),
+  leaders: async (): Promise<LeadersResponse> => {
+    if (LOCAL) return (await import('./local.ts')).local.leaders();
+    const res = await fetch('/api/leaders');
+    if (!res.ok) throw new Error(`leaders: HTTP ${res.status}`);
+    return (await res.json()) as LeadersResponse;
+  },
   share: async (): Promise<ShareResponse> =>
     LOCAL ? (await import('./local.ts')).local.share() : post('/api/share', {}),
   create: async (req: CreateRequest): Promise<CreateResponse> =>

@@ -45,6 +45,9 @@ Top 10 (2021) and lists what is enforced, how it is tested, and what is left.
 - **Result comments:** one per player per post; a second tap copies the text
   instead of posting again.
 - **Hints:** at most three per player per post (`revealHint`).
+- **Global boards** (`/api/leaders`) are read-only and keyed by Reddit
+  username; they are written only by a calendar solve the server has
+  replayed. Practice days and player-made shadows never reach them.
 - **Profile size:** saved scenes are capped at 70 (`MAX_SCENES`).
 
 ## Tests

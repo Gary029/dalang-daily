@@ -18,6 +18,9 @@ import type {
 import { MAX_OIL, rankFor } from '../shared/api.ts';
 import { shareText } from '../shared/share.ts';
 import { SETS, figure } from '../shared/figures.ts';
+import { ornamentShapes, ornamentsFor } from '../shared/ornaments.ts';
+import { Leaders } from './leaders.tsx';
+import { saveCard, shadowCard } from './shadowcard.ts';
 import { PUSAKA, pusaka } from '../shared/pusaka.ts';
 import {
   count,
@@ -249,6 +252,7 @@ const App = () => {
     scenes: SceneShot[];
   }>({ met: {}, read: [], scenes: [] });
   const [finale, setFinale] = useState(false);
+  const [leadersOpen, setLeadersOpen] = useState(false);
   /** on the start-here post: which practice day is on the screen (null = today) */
   const [practice, setPractice] = useState<number | null>(null);
   const [film, setFilm] = useState<{
@@ -303,6 +307,11 @@ const App = () => {
             scenes: d.profile.scenes ?? [],
             oil: d.profile.oil,
             oilUsed: 0,
+            weekDone: false,
+            weekNights:
+              d.profile.week?.n === Math.floor(d.day / 7)
+                ? d.profile.week.days.length
+                : 0,
             board: d.board,
             myRank: d.myRank,
           });
@@ -338,6 +347,28 @@ const App = () => {
     () => (puzzle ? shapesOf(puzzle.offered, slots, puzzle.lamps) : []),
     [puzzle, slots]
   );
+  /** the scene before this one: practice days follow each other */
+  const previous: PuzzlePublic | null =
+    !data || mode === 'warmup'
+      ? null
+      : practice !== null
+        ? (data.practice[practice - 1] ?? null)
+        : data.previously;
+  const ornaments = useMemo(
+    () =>
+      puzzle && mode !== 'warmup'
+        ? ornamentShapes(
+            ornamentsFor({
+              ...puzzle,
+              opens: !previous || previous.lakon !== puzzle.lakon,
+            }),
+            puzzle.lamps
+          )
+        : undefined,
+    [puzzle, mode, previous]
+  );
+  /** the "Previously" card, once per scene */
+  const [prevSeen, setPrevSeen] = useState<Record<string, true>>({});
   const solvedNow = !!(shadow && target && equal(shadow, target));
   const match = shadow && target ? matchRatio(shadow, target) : 0;
 
@@ -557,6 +588,19 @@ const App = () => {
       : null;
   const disabled = sel === null || !selSlot || solvedNow || !!result;
   const owned = Object.keys(cards).length;
+  const showPrevious =
+    mode === 'daily' &&
+    !data.author &&
+    !result &&
+    !reveal &&
+    !solvedNow &&
+    moves === 0 &&
+    !prevSeen[puzzle.id] &&
+    !seen(`prev-${puzzle.id}`);
+  const closePrevious = () => {
+    markSeen(`prev-${puzzle.id}`);
+    setPrevSeen((m) => ({ ...m, [puzzle.id]: true }));
+  };
 
   return (
     <div className="screen" style={{ backgroundImage: KAWUNG }}>
@@ -583,6 +627,15 @@ const App = () => {
           <span className={moves > puzzle.par ? 'over' : ''}>{moves}</span>
           <small>par {puzzle.par}</small>
         </div>
+        {mode === 'daily' && (
+          <button
+            className="icon-btn"
+            onClick={() => setLeadersOpen(true)}
+            aria-label="Leaderboards for every dalang"
+          >
+            <Icon name="trophy" />
+          </button>
+        )}
         {mode === 'daily' && practice === null && (
           <button
             className="icon-btn"
@@ -638,6 +691,7 @@ const App = () => {
         overflow={mode === 'warmup' || showsOverflow(puzzle.weekday)}
         lamps={puzzle.lamps}
         setting={mode === 'warmup' ? undefined : puzzle.setting}
+        ornaments={ornaments}
         pickable={pickable}
         picked={sel}
         onPick={(k) => setSel(k)}
@@ -763,6 +817,55 @@ const App = () => {
         )}
       </div>
 
+      {showPrevious && (
+        <Modal onClose={closePrevious}>
+          {previous && previous.lakon === puzzle.lakon ? (
+            <>
+              <p className="eyebrow">Previously</p>
+              <h2>{previous.title}</h2>
+              <Kelir
+                shadow={previous.targetShapes}
+                target={null}
+                selected={null}
+                lamps={previous.lamps}
+                setting={previous.setting}
+                ornaments={ornamentShapes(
+                  ornamentsFor(previous),
+                  previous.lamps
+                )}
+                label={`Yesterday's scene: ${previous.title}`}
+                maxWidth={320}
+              />
+              <p className="muted">{previous.scene}</p>
+            </>
+          ) : (
+            <>
+              <p className="eyebrow">A new lakon begins</p>
+              <h2>{puzzle.lakon}</h2>
+              <p className="muted">
+                The dalang plants the gunungan and the play opens. Each day this
+                month is the next scene of the same story.
+              </p>
+            </>
+          )}
+          <p className="eyebrow">Tonight</p>
+          <h2>{puzzle.title}</h2>
+          <p>{puzzle.scene}</p>
+          <div className="row">
+            <button className="btn" onClick={closePrevious}>
+              Begin
+            </button>
+          </div>
+        </Modal>
+      )}
+
+      {leadersOpen && (
+        <Leaders
+          username={data.username}
+          onClose={() => setLeadersOpen(false)}
+        />
+      )}
+
       {showHints && (
         <Modal onClose={() => setShowHints(false)}>
           <div className="semar-head">
@@ -856,6 +959,27 @@ const App = () => {
             puzzle.weekday === 6 && !data.author ? () => setFinale(true) : null
           }
           onMake={() => setMake(true)}
+          onLeaders={() => setLeadersOpen(true)}
+          onPicture={() => {
+            void (async () => {
+              const blob = await shadowCard({
+                shadow: shapes,
+                ornaments,
+                setting: puzzle.setting,
+                title: puzzle.title,
+                lakon: puzzle.lakon,
+                line: `100% in ${result.moves} moves, par ${result.par}${result.gold ? ' · gold' : ''}${result.streak > 1 ? ` · ${result.streak}-day streak` : ''}`,
+                where: data.subredditName
+                  ? `Play the daily shadow at r/${data.subredditName}`
+                  : 'Dalang: one shadow a day',
+              });
+              say(
+                blob
+                  ? await saveCard(blob, `dalang-${puzzle.id}.png`)
+                  : 'Could not draw the picture.'
+              );
+            })();
+          }}
           onCopy={(text) => {
             void navigator.clipboard
               ?.writeText(text)
@@ -937,6 +1061,8 @@ const ResultCard = (props: {
   canMake: boolean;
   onMake: () => void;
   onCopy: (text: string) => void;
+  onLeaders: () => void;
+  onPicture: () => void;
   /** a practice day on the start-here post */
   practice: boolean;
   onFinale: (() => void) | null;
@@ -944,19 +1070,24 @@ const ResultCard = (props: {
   monthLabel: string;
 }) => {
   const { data, puzzle, result } = props;
-  const copyText = shareText(
-    puzzle,
-    data.day,
-    {
-      moves: result.moves,
-      par: result.par,
-      gold: result.gold,
-      slots: [],
-      trail: (props.practice ? null : data.solved)?.trail ?? props.trail,
-      hints: (props.practice ? null : data.solved)?.hints ?? props.hints,
-    },
-    result.streak
-  ).replace(/\*\*/g, '');
+  const copyText =
+    shareText(
+      puzzle,
+      data.day,
+      {
+        moves: result.moves,
+        par: result.par,
+        gold: result.gold,
+        slots: [],
+        trail: (props.practice ? null : data.solved)?.trail ?? props.trail,
+        hints: (props.practice ? null : data.solved)?.hints ?? props.hints,
+      },
+      result.streak
+    ).replace(/\*\*/g, '') +
+    (data.subredditName && /^\w+$/.test(data.subredditName)
+      ? `\nPlay it: reddit.com/r/${data.subredditName}`
+      : '');
+  const owned = Object.keys(result.cards).length;
   const pct =
     result.players > 0
       ? Math.round((result.solvers / result.players) * 100)
@@ -1039,6 +1170,24 @@ const ResultCard = (props: {
           )}
         </ol>
       )}
+      {!data.author && !props.practice && (
+        <div
+          className={`nights ${result.weekDone ? 'done' : ''}`}
+          aria-label={`${result.weekNights} of 7 nights this week`}
+        >
+          <span className="dots">
+            {Array.from({ length: 7 }, (_, n) => (
+              <span key={n} className={n < result.weekNights ? 'full' : ''} />
+            ))}
+          </span>
+          {result.weekDone
+            ? 'Seven nights: every scene this week. It shows in your flair.'
+            : `${result.weekNights} of 7 nights this week. Solve all seven for the Seven Nights mark.`}
+        </div>
+      )}
+      <p className="muted small collect">
+        Your book: {owned} of {PUSAKA.length} pusaka
+      </p>
       <p className="oil" aria-label={`Lamp oil ${result.oil} of ${MAX_OIL}`}>
         <span className="oil-drops">
           {Array.from({ length: MAX_OIL }, (_, n) => (
@@ -1078,6 +1227,14 @@ const ResultCard = (props: {
         </button>
         <button className="btn ghost" onClick={props.onAlbum}>
           Book
+        </button>
+      </div>
+      <div className="row">
+        <button className="btn ghost" onClick={props.onPicture}>
+          <Icon name="image" size={16} /> Save picture
+        </button>
+        <button className="btn ghost" onClick={props.onLeaders}>
+          <Icon name="trophy" size={16} /> Leaders
         </button>
       </div>
       {props.onMonthFilm && (

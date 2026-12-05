@@ -1,9 +1,12 @@
 import { context, reddit, redis } from '@devvit/web/server';
 import { BANK, puzzleForDay } from '../../shared/bank.ts';
-import { dateLabel, dayNumber } from '../../shared/puzzle.ts';
+import { dateLabel, dayNumber, monthOf } from '../../shared/puzzle.ts';
 import {
+  awardTitle,
+  flairText,
   loadPuzzle,
   postInfo,
+  ugcPostsOfMonth,
   savePostInfo,
   ugcPostsOfWeek,
   type UgcPuzzle,
@@ -71,6 +74,59 @@ export const createUgcPost = async (
     post = await reddit.submitCustomPost(args);
   }
   await savePostInfo(redis, post.id, { day, index: -2, ugc: def.id });
+  return post;
+};
+
+/**
+ * On the last day of a month, the community's vote: the month's most
+ * upvoted player-made shadow. Its maker becomes Dalang of the month, kept as
+ * a title in their profile and shown with a trophy in their flair, and the
+ * winner gets a post of its own. Returns null when nobody made one.
+ */
+export const postMonthChampion = async () => {
+  const day = dayNumber(Date.now());
+  const month = monthOf(day);
+  const ids = await ugcPostsOfMonth(redis, month.key);
+  let best: { id: string; score: number } | null = null;
+  for (const id of ids) {
+    try {
+      const p = await reddit.getPostById(id as `t3_${string}`);
+      if (!best || p.score > best.score) best = { id, score: p.score };
+    } catch {
+      /* removed or deleted */
+    }
+  }
+  if (!best) return null;
+  const def = await loadPuzzle(redis, await postInfo(redis, best.id, day));
+  if (!('author' in def)) return null;
+  const ugc = def as UgcPuzzle;
+  const profile = await awardTitle(
+    redis,
+    ugc.author,
+    `Dalang of the month · ${month.label}`
+  );
+  try {
+    const name = context.subredditName;
+    if (name)
+      await reddit.setUserFlair({
+        subredditName: name,
+        username: ugc.author,
+        text: flairText(profile.cards, profile),
+        backgroundColor: '#7a1f1f',
+        textColor: 'light',
+      });
+  } catch (error) {
+    console.warn('champion flair not set', error);
+  }
+  const post = await reddit.submitCustomPost({
+    subredditName: subreddit(),
+    title: `Dalang · Dalang of the month, ${month.label}: u/${ugc.author} for ${ugc.title}`,
+    entry: 'default',
+    textFallback: {
+      text: `The community's favourite shadow of ${month.label}, by u/${ugc.author}. Open this post on new Reddit or the app to play.`,
+    },
+  });
+  await savePostInfo(redis, post.id, { day, index: -2, ugc: ugc.id });
   return post;
 };
 

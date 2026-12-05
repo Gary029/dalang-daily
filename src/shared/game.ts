@@ -4,6 +4,8 @@ import {
   emptyProfile,
   rankFor,
   type BoardRow,
+  type LeadersResponse,
+  weekPoints,
   type Tomorrow,
   type CardGrade,
   type Profile,
@@ -25,6 +27,7 @@ import {
   isSolved,
   toPublic,
   type PuzzleDef,
+  type PuzzlePublic,
   type Slot,
 } from './puzzle.ts';
 import { isPose } from './shadow.ts';
@@ -67,6 +70,84 @@ const k = {
   solvers: (postId: string) => `solvers:${postId}`,
   hints: (postId: string) => `hints:${postId}`,
   board: (postId: string) => `board:${postId}`,
+  ugcMonth: (month: string) => `ugcmonth:${month}`,
+  leadStreak: 'lead:streak',
+  leadGold: 'lead:gold',
+  leadWeek: (week: number) => `lead:week:${week}`,
+  weekPts: (week: number) => `weekpts:${week}`,
+};
+
+/** the global boards: highest first (scores are stored negative) */
+export const leaders = async (
+  kv: KV,
+  user: string | null,
+  day: number
+): Promise<LeadersResponse> => {
+  const week = Math.floor(day / 7);
+  const top = async (key: string) =>
+    (await kv.zRange(key, 0, 9, { by: 'rank' })).map((r) => ({
+      name: r.member,
+      value: -r.score,
+    }));
+  const mine = async (key: string) => {
+    if (!user) return null;
+    const r = await kv.zRank(key, user);
+    return r === undefined || r === null ? null : r + 1;
+  };
+  const [streak, gold, wk, ms, mg, mw] = await Promise.all([
+    top(k.leadStreak),
+    top(k.leadGold),
+    top(k.leadWeek(week)),
+    mine(k.leadStreak),
+    mine(k.leadGold),
+    mine(k.leadWeek(week)),
+  ]);
+  return {
+    type: 'leaders',
+    streak,
+    gold,
+    week: wk,
+    me: { streak: ms, gold: mg, week: mw },
+  };
+};
+
+const goldCount = (cards: Record<string, CardGrade>) =>
+  Object.values(cards).filter((g) => g === 'gold').length;
+
+/** after a calendar solve: the global boards */
+const updateLeaders = async (
+  kv: KV,
+  user: string,
+  day: number,
+  profile: Profile,
+  points: number
+) => {
+  const week = Math.floor(day / 7);
+  const had = Number((await kv.hGet(k.weekPts(week), user)) ?? 0) || 0;
+  await kv.hSet(k.weekPts(week), { [user]: String(had + points) });
+  await kv.zAdd(k.leadWeek(week), { member: user, score: -(had + points) });
+  await kv.zAdd(k.leadStreak, { member: user, score: -profile.bestStreak });
+  await kv.zAdd(k.leadGold, {
+    member: user,
+    score: -goldCount(profile.cards),
+  });
+};
+
+/** player-made shadows posted in a month, for the month's vote */
+export const addUgcMonthPost = (kv: KV, month: string, postId: string) =>
+  kv.zAdd(k.ugcMonth(month), { member: postId, score: Date.now() });
+
+export const ugcPostsOfMonth = async (kv: KV, month: string) =>
+  (await kv.zRange(k.ugcMonth(month), 0, -1, { by: 'rank' })).map(
+    (m) => m.member
+  );
+
+/** give a player a title (kept in their profile, shown in their flair) */
+export const awardTitle = async (kv: KV, user: string, title: string) => {
+  const p = await loadProfile(kv, user);
+  if (!p.titles.includes(title)) p.titles = [...p.titles, title].slice(-12);
+  await saveProfile(kv, user, p);
+  return p;
 };
 
 export const savePostInfo = async (kv: KV, postId: string, info: PostInfo) => {
@@ -227,10 +308,22 @@ export const completedSets = (cards: Record<string, CardGrade>): string[] => {
   );
 };
 
-export const flairText = (cards: Record<string, CardGrade>): string => {
+export const flairText = (
+  cards: Record<string, CardGrade>,
+  extra: { fullWeeks?: number; titles?: string[] } = {}
+): string => {
   const n = Object.keys(cards).length;
   const sets = completedSets(cards).length;
-  return `${rankFor(n)} · ${n} pusaka${sets > 0 ? ` · ${sets} gunungan` : ''}`;
+  const champ = (extra.titles ?? []).some((t) => t.startsWith('Dalang of'));
+  return [
+    champ ? '🏆' : '',
+    `${rankFor(n)} · ${n} pusaka`,
+    sets > 0 ? ` · ${sets} gunungan` : '',
+    extra.fullWeeks ? ` · ${extra.fullWeeks}×7 nights` : '',
+  ]
+    .join('')
+    .trim()
+    .slice(0, 64);
 };
 
 /** fewest moves first, then whoever solved first */
@@ -334,6 +427,8 @@ export const recordSolve = async (
       met: profile.met,
       read: profile.read,
       scenes: profile.scenes,
+      weekDone: false,
+      weekNights: 0,
       ...c,
     };
   }
@@ -343,6 +438,7 @@ export const recordSolve = async (
   const gold = moves <= def.par && hints === 0;
   const newCards: string[] = [];
   let oilUsed = 0;
+  let weekDone = false;
   if (!prior) {
     for (const id of def.cards) {
       const had = profile.cards[id];
@@ -407,6 +503,24 @@ export const recordSolve = async (
       profile.lastDay = Math.max(last ?? info.day, info.day);
       profile.bestStreak = Math.max(profile.bestStreak, profile.streak);
       profile.solves += 1;
+      // seven nights: every day of this calendar week (Monday to Sunday)
+      const wk = Math.floor(info.day / 7);
+      if (profile.week.n !== wk) profile.week = { n: wk, days: [] };
+      const wd = ((info.day % 7) + 7) % 7;
+      if (!profile.week.days.includes(wd)) {
+        profile.week.days = [...profile.week.days, wd].sort();
+        if (profile.week.days.length === 7) {
+          profile.fullWeeks += 1;
+          weekDone = true;
+        }
+      }
+      await updateLeaders(
+        kv,
+        user,
+        info.day,
+        profile,
+        weekPoints(moves, def.par, gold)
+      );
       await recordOnBoard(kv, postId, user, {
         moves,
         par: def.par,
@@ -435,6 +549,11 @@ export const recordSolve = async (
     met: profile.met,
     read: profile.read,
     scenes: profile.scenes,
+    weekDone,
+    weekNights:
+      profile.week.n === Math.floor(info.day / 7)
+        ? profile.week.days.length
+        : 0,
     ...(isWarmup || args.practice
       ? { board: [], myRank: null }
       : await board(kv, postId, user)),
@@ -487,7 +606,15 @@ export const todayFor = async (
     myRank: b.myRank,
     author: ugc?.author ?? null,
     practice: isDemoPost(info) ? PRACTICE.map(toPublic) : [],
+    previously: previousOf(def),
   };
 };
 
 export { puzzleById };
+
+/** the scene before this one in the calendar (none for player-made shadows) */
+export const previousOf = (def: PuzzleDef): PuzzlePublic | null => {
+  if (isUgc(def) || def.index <= 0) return null;
+  const prev = BANK.puzzles[def.index - 1];
+  return prev ? toPublic(prev) : null;
+};

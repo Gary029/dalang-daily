@@ -1,6 +1,10 @@
 import { Hono } from 'hono';
-import { dayNumber } from '../../shared/puzzle.ts';
-import { createDalangPost, postCommunityPick } from '../core/post.ts';
+import { dayNumber, isMonthEnd } from '../../shared/puzzle.ts';
+import {
+  createDalangPost,
+  postCommunityPick,
+  postMonthChampion,
+} from '../core/post.ts';
 
 export const scheduler = new Hono();
 
@@ -19,6 +23,15 @@ scheduler.post('/daily-post', async (c) => {
         console.log(`community pick ${pick?.id ?? 'none'}`);
       } catch (error) {
         console.error(`community pick failed: ${error}`);
+      }
+    }
+    // the month's last day: the community's vote for Dalang of the month
+    if (isMonthEnd(dayNumber(Date.now()))) {
+      try {
+        const champ = await postMonthChampion();
+        console.log(`month champion ${champ?.id ?? 'none'}`);
+      } catch (error) {
+        console.error(`month champion failed: ${error}`);
       }
     }
     return c.json({ status: 'ok', postId: post.id }, 200);

@@ -19,6 +19,8 @@ type Props = {
   glow?: number;
   overflow?: boolean;
   setting?: Setting | undefined;
+  /** the day's set pieces (see shared/ornaments.ts) */
+  ornaments?: PlacedPolys[] | undefined;
   /** puppet masks in stage order, for tapping a shadow to pick it */
   pickable?: { index: number; mask: Mask }[];
   onPick?: (index: number | null) => void;
@@ -56,7 +58,8 @@ export const Kelir = (props: Props) => {
     return () => ro.disconnect();
   }, [props.maxWidth]);
 
-  const { shadow, target, selected, glow, overflow, setting } = props;
+  const { shadow, target, selected, glow, overflow, setting, ornaments } =
+    props;
   useEffect(() => {
     const c = canvas.current;
     if (!c || size.w === 0) return;
@@ -71,8 +74,9 @@ export const Kelir = (props: Props) => {
       glow: glow ?? 0,
       overflow: overflow ?? true,
       setting,
+      ornaments,
     });
-  }, [shadow, target, selected, glow, overflow, setting, size]);
+  }, [shadow, target, selected, glow, overflow, setting, ornaments, size]);
 
   /** where the last tap landed, to tell a second tap on the same spot */
   const lastTap = useRef<[number, number] | null>(null);

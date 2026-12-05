@@ -192,7 +192,11 @@ tailwindcss, three.js, webgl, webaudio, canvas, github-actions, node.js
 The demo post is a start-here post: it has everything a daily player sees
 over a week and a month, in one place.
 
-1. **Open the post** and play the 30-second warm-up with Semar.
+1. **Open the post** and play the 30-second warm-up with Semar. Each day
+   opens with a **"Previously"** card: yesterday's scene and today's, so the
+   days read as one story. The screen carries the day's **ornaments** (the
+   gunungan when a lakon opens, gates, thrones, trees, boats), real shadows
+   behind the wayang.
 2. **Solve today's shadow.** When it matches, watch the screen turn round in
    3D; then read the story chapter and the result card.
 3. **Use the day buttons above the screen** (Mon to Sun) to try each
@@ -207,8 +211,14 @@ over a week and a month, in one place.
    the gamelan; "Save as video" where the browser can record).
 5. **Make a shadow** (in the book, or on a result card) from the wayang you
    have met; the solver checks it has one answer before it can be posted.
-6. **Comment** posts a spoiler-free result under your name; your flair
-   shows your rank.
+6. **Comment** posts a spoiler-free result under your name that dares the
+   next player to beat your moves; **Save picture** makes an image of your
+   scene to send anywhere; your flair shows your rank.
+7. **Leaderboards** (trophy, top right): every player of the subreddit, by
+   this week's points, best streak and gold pusaka. Solving all seven
+   nights of a week earns the **Seven Nights** mark, and each month the
+   community's most upvoted player-made shadow makes its maker **Dalang of
+   the month**.
 
 The story runs for a whole year from December, one lakon a month
 (`docs/YEAR.md`); the browser demo can jump to any day with `?day=N`.

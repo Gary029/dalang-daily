@@ -88,7 +88,9 @@ export type IconName =
   | 'head'
   | 'swap'
   | 'undo'
-  | 'book';
+  | 'book'
+  | 'trophy'
+  | 'image';
 
 const PATHS: Record<IconName, string> = {
   left: 'M15 5l-7 7 7 7',
@@ -112,6 +114,9 @@ const PATHS: Record<IconName, string> = {
   swap: 'M7 7h11l-3-3M17 17H6l3 3',
   undo: 'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',
   book: 'M4 5c3-1 5-1 8 1c3-2 5-2 8-1v14c-3-1-5-1-8 1c-3-2-5-2-8-1zM12 6v14',
+  trophy:
+    'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M9 17h6',
+  image: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01',
 };
 
 export const Icon = (props: { name: IconName; size?: number }) => (

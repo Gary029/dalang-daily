@@ -11,6 +11,8 @@ import {
 import { createRoot } from 'react-dom/client';
 import type { TodayResponse } from '../shared/api.ts';
 import { LEVELS, shapesOf } from '../shared/puzzle.ts';
+import { ornamentShapes, ornamentsFor } from '../shared/ornaments.ts';
+import { PUSAKA } from '../shared/pusaka.ts';
 import { api } from './api.ts';
 import { Kelir } from './board.tsx';
 import { KAWUNG, PuppetArt } from './ui.tsx';
@@ -66,6 +68,13 @@ const Splash = () => {
               glow={solved ? 1 : 0}
               lamps={p.lamps}
               setting={p.setting}
+              ornaments={ornamentShapes(
+                ornamentsFor({
+                  ...p,
+                  opens: !data.previously || data.previously.lakon !== p.lakon,
+                }),
+                p.lamps
+              )}
               label={`Today's outline: ${p.title}`}
             />
           </div>
@@ -75,6 +84,14 @@ const Splash = () => {
             {data.solvers} solved
             {data.profile.streak > 0
               ? ` · your streak ${data.profile.streak}`
+              : ''}
+          </p>
+          <p className="splash-leader">
+            Your book: {Object.keys(data.profile.cards).length} of{' '}
+            {PUSAKA.length} pusaka
+            {data.profile.week?.n === Math.floor(data.day / 7) &&
+            data.profile.week.days.length > 0
+              ? ` · ${data.profile.week.days.length} of 7 nights this week`
               : ''}
           </p>
           {data.practice.length > 0 && (

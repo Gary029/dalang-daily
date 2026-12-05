@@ -19,6 +19,8 @@ export type KelirLayers = {
   overflow?: boolean;
   /** the scene's place, painted faintly into the cloth (never scored) */
   setting?: Setting | undefined;
+  /** the day's set pieces: real shadows, softer, never scored */
+  ornaments?: PlacedPolys[] | undefined;
 };
 
 let clothCache: { w: number; h: number; c: HTMLCanvasElement } | null = null;
@@ -166,6 +168,15 @@ export const drawKelir = (canvas: HTMLCanvasElement, layers: KelirLayers) => {
     ctx.globalAlpha = 1;
   }
   const px = w / 400; // one "pixel" at a 400 px wide kelir
+  if (layers.ornaments && layers.ornaments.length > 0) {
+    // set pieces stand a little further from the lamp: a softer shadow
+    ctx.save();
+    ctx.shadowColor = 'rgba(29, 20, 17, 0.5)';
+    ctx.shadowBlur = 7 * px;
+    ctx.globalAlpha = 0.55;
+    ctx.drawImage(paintShapes(w, h, layers.ornaments, '#2a1c15'), 0, 0);
+    ctx.restore();
+  }
   let target: HTMLCanvasElement | null = null;
   if (layers.target) {
     target = paintShapes(w, h, layers.target, '#d6963a');

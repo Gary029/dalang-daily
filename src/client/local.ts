@@ -1,6 +1,7 @@
 import type {
   CreateResponse,
   HintResponse,
+  LeadersResponse,
   ShareResponse,
   SolveRequest,
   SolveResponse,
@@ -8,6 +9,7 @@ import type {
 } from '../shared/api.ts';
 import { WARMUP, BANK, puzzleForDay } from '../shared/bank.ts';
 import {
+  leaders,
   loadProfile,
   loadPuzzle,
   markPlayer,
@@ -153,6 +155,7 @@ export const local = {
       trail: played.trail,
     });
   },
+  leaders: async (): Promise<LeadersResponse> => leaders(kv, USER, info.day),
   share: async (): Promise<ShareResponse> => {
     const s = await solveOf(kv, POST, USER);
     if (!s)

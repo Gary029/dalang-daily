@@ -18,6 +18,12 @@ export type Profile = {
   read: string[];
   /** your own solved scenes, newest last, for the lakon and monthly films */
   scenes: SceneShot[];
+  /** this calendar week (day / 7) and which of its days you solved */
+  week: { n: number; days: number[] };
+  /** weeks with all seven nights solved */
+  fullWeeks: number;
+  /** earned titles, e.g. "Dalang of the month · December 2026" */
+  titles: string[];
 };
 
 /** one solved scene as you posed it (only your own answer, never the bank's) */
@@ -76,6 +82,8 @@ export type TodayResponse = {
   author: string | null;
   /** on the start-here post: a week of past days to try, Monday to Sunday */
   practice: PuzzlePublic[];
+  /** yesterday's scene in the same calendar, for the "Previously" card */
+  previously: PuzzlePublic | null;
 };
 
 export type HintResponse = { type: 'hint'; hints: string[] };
@@ -111,6 +119,10 @@ export type SolveResponse = {
   met: Record<string, true>;
   read: string[];
   scenes: SceneShot[];
+  /** this solve finished all seven nights of the week */
+  weekDone: boolean;
+  /** nights of this week solved, 0..7 */
+  weekNights: number;
 };
 
 export type ShareResponse = {
@@ -155,4 +167,25 @@ export const emptyProfile = (): Profile => ({
   met: {},
   read: [],
   scenes: [],
+  week: { n: -1, days: [] },
+  fullWeeks: 0,
+  titles: [],
 });
+
+/** one row of the global boards */
+export type LeaderRow = { name: string; value: number };
+
+export type LeadersResponse = {
+  type: 'leaders';
+  /** best streak ever */
+  streak: LeaderRow[];
+  /** gold pusaka held */
+  gold: LeaderRow[];
+  /** this week's points: 10 a solve, +5 for gold, up to +5 for few moves */
+  week: LeaderRow[];
+  me: { streak: number | null; gold: number | null; week: number | null };
+};
+
+/** points one solve adds to the weekly board */
+export const weekPoints = (moves: number, par: number, gold: boolean): number =>
+  10 + (gold ? 5 : 0) + Math.max(0, 5 - Math.max(0, moves - par));

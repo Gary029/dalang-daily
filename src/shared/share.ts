@@ -25,5 +25,11 @@ export const shareText = (
     [`🪔 100% in ${s.moves} moves (par ${s.par})`, ...extras].join(' · '),
   ];
   if (trail) lines.push('', `${trail}✨`);
+  lines.push(
+    '',
+    s.moves <= s.par
+      ? `Par is the floor. Can you match it? Reply with yours.`
+      : `Can you beat ${s.moves}? Reply with yours.`
+  );
   return lines.join('\n');
 };

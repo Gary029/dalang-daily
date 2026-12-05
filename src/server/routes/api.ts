@@ -4,16 +4,19 @@ import type {
   CreateResponse,
   ErrorResponse,
   HintResponse,
+  LeadersResponse,
   ShareResponse,
   SolveRequest,
   SolveResponse,
   TodayResponse,
 } from '../../shared/api.ts';
 import { WARMUP } from '../../shared/bank.ts';
-import { dayNumber } from '../../shared/puzzle.ts';
+import { dayNumber, monthOf } from '../../shared/puzzle.ts';
 import {
+  addUgcMonthPost,
   addUgcPost,
   flairText,
+  leaders,
   loadProfile,
   loadPuzzle,
   postInfo,
@@ -79,6 +82,19 @@ api.get('/today', async (c) => {
   }
 });
 
+/** the global boards: best streak, gold pusaka, this week's points */
+api.get('/leaders', async (c) => {
+  try {
+    const username = await reddit.getCurrentUsername();
+    return c.json<LeadersResponse>(
+      await leaders(kv, username ?? null, today())
+    );
+  } catch (error) {
+    console.error('leaders failed', error);
+    return c.json(fail('Could not load the boards'), 500);
+  }
+});
+
 api.post('/hint', async (c) => {
   const { postId } = context;
   if (!postId) return c.json(fail('postId missing'), 400);
@@ -124,12 +140,18 @@ api.post('/solve', async (c) => {
     moves: played.moves,
     trail: played.trail,
   });
-  if (res.ok && username && subredditName && res.newCards.length > 0) {
+  if (
+    res.ok &&
+    username &&
+    subredditName &&
+    (res.newCards.length > 0 || res.weekDone)
+  ) {
     try {
+      const profile = await loadProfile(kv, username);
       await reddit.setUserFlair({
         subredditName,
         username,
-        text: flairText(res.cards),
+        text: flairText(res.cards, profile),
         backgroundColor: '#7a1f1f',
         textColor: 'light',
       });
@@ -219,6 +241,7 @@ api.post('/create', async (c) => {
     await saveUgc(kv, def);
     const post = await createUgcPost(def);
     await addUgcPost(kv, Math.floor(day / 7), post.id);
+    await addUgcMonthPost(kv, monthOf(day).key, post.id);
     await kv.set(madeKey, post.id);
     return c.json<CreateResponse>({
       type: 'create',

@@ -194,9 +194,12 @@ over a week and a month, in one place.
 
 1. **Open the post** and play the 30-second warm-up with Semar. Each day
    opens with a **"Previously"** card: yesterday's scene and today's, so the
-   days read as one story. The screen carries the day's **ornaments** (the
-   gunungan when a lakon opens, gates, thrones, trees, boats), real shadows
-   behind the wayang.
+   days read as one story. Each scene is **dressed from its own story**:
+   the words of the day pick the ricikan, the traditional set pieces (a
+   pendopo hall far behind, fire for the burning hall, a chariot on the
+   road, the sea and its naga, ranks of soldiers, the moon at night), and
+   the gunungan stands at the right when a lakon opens. They cast real
+   carved shadows behind the wayang but are never scored.
 2. **Solve today's shadow.** When it matches, watch the screen turn round in
    3D; then read the story chapter and the result card.
 3. **Use the day buttons above the screen** (Mon to Sun) to try each

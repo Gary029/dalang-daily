@@ -8,14 +8,14 @@ import { ornamentShapes, ornamentsFor } from './ornaments.ts';
 import { toPublic } from './puzzle.ts';
 import { shareText } from './share.ts';
 
-test('every day has two or three ornaments, inside the screen', () => {
+test('every day is dressed as a scene, inside the screen', () => {
   for (const def of BANK.puzzles) {
     const p = toPublic(def);
     const orns = ornamentsFor(p);
-    const want = p.weekday >= 5 ? 3 : 2;
+    assert.ok(orns.length >= 3 && orns.length <= 7, `${p.id}: ${orns.length}`);
     assert.ok(
-      orns.length >= 2 && orns.length <= want,
-      `${p.id}: ${orns.length}`
+      orns.some((o) => o.far),
+      `${p.id}: nothing far behind`
     );
     assert.deepEqual(ornamentsFor(p), orns, 'the same day, the same set');
     for (const s of ornamentShapes(orns, p.lamps))
@@ -25,8 +25,18 @@ test('every day has two or three ornaments, inside the screen', () => {
           assert.ok(poly[k + 1]! >= 0 && poly[k + 1]! <= GH, `${p.id} y`);
         }
   }
+  // the kayon is planted at the right when a lakon opens
   const opening = ornamentsFor({ ...toPublic(BANK.puzzles[0]!), opens: true });
-  assert.equal(opening[0]!.kind, 'gunungan');
+  const kayon = opening.find((o) => o.kind === 'gunungan');
+  assert.ok(kayon && kayon.x > 150);
+  // the story picks the pieces: a hall made to burn has a hall and fire
+  const burn = ornamentsFor({
+    ...toPublic(BANK.puzzles[0]!),
+    title: 'A hall made to burn',
+    scene: 'a grand hall that will catch like dry grass, then fire',
+    setting: 'city',
+  }).map((o) => o.kind);
+  assert.ok(burn.includes('hall') && burn.includes('fire'), burn.join());
 });
 
 test('yesterday comes with today, never for the first day', () => {

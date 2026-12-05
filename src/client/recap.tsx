@@ -80,7 +80,7 @@ export const Recap = (props: {
   const shown = useMemo(
     () =>
       opens
-        ? [ornamentPolys({ kind: 'gunungan', x: 100, s: 2.15, flip: false })]
+        ? ornamentPolys({ kind: 'gunungan', x: 100, s: 1.6, flip: false })
         : previous!.targetShapes,
     [opens, previous]
   );

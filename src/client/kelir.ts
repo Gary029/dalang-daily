@@ -169,13 +169,25 @@ export const drawKelir = (canvas: HTMLCanvasElement, layers: KelirLayers) => {
   }
   const px = w / 400; // one "pixel" at a 400 px wide kelir
   if (layers.ornaments && layers.ornaments.length > 0) {
-    // set pieces stand a little further from the lamp: a softer shadow
-    ctx.save();
-    ctx.shadowColor = 'rgba(29, 20, 17, 0.5)';
-    ctx.shadowBlur = 7 * px;
-    ctx.globalAlpha = 0.55;
-    ctx.drawImage(paintShapes(w, h, layers.ornaments, '#2a1c15'), 0, 0);
-    ctx.restore();
+    const far = layers.ornaments.filter((o) => o.far);
+    const near = layers.ornaments.filter((o) => !o.far);
+    if (far.length > 0) {
+      // far behind the wayang: a faint, wide, soft shadow
+      ctx.save();
+      ctx.filter = `blur(${Math.max(1, 2.4 * px)}px)`;
+      ctx.globalAlpha = 0.17;
+      ctx.drawImage(paintShapes(w, h, far, '#3a2418'), 0, 0);
+      ctx.restore();
+    }
+    if (near.length > 0) {
+      // set pieces stand a little further from the lamp than the wayang
+      ctx.save();
+      ctx.shadowColor = 'rgba(29, 20, 17, 0.5)';
+      ctx.shadowBlur = 5 * px;
+      ctx.globalAlpha = 0.62;
+      ctx.drawImage(paintShapes(w, h, near, '#22160f'), 0, 0);
+      ctx.restore();
+    }
   }
   let target: HTMLCanvasElement | null = null;
   if (layers.target) {

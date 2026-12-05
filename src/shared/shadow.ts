@@ -182,7 +182,13 @@ const mapPoly = (
 };
 
 /** `lamp` 1 marks the second lamp's copy of a shadow (two-lamp nights) */
-export type PlacedPolys = { solids: Poly[]; holes: Poly[]; lamp?: number };
+export type PlacedPolys = {
+  solids: Poly[];
+  holes: Poly[];
+  lamp?: number;
+  /** scenery far behind the wayang (ornaments only): drawn faint and soft */
+  far?: boolean;
+};
 
 /**
  * Two-lamp nights: a second blencong hangs LAMP_B_DX cells to the left of

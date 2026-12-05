@@ -1216,3 +1216,335 @@ button:focus-visible {
 .modal-back:has(> .leaders) {
   z-index: 30;
 }
+
+/* ---------- the "Previously" recap: a wayang night opening ---------- */
+.recap {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px 16px;
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    #2a1a12 0%,
+    #120c10 45%,
+    #07050a 100%
+  );
+  color: var(--cream);
+  overflow: hidden;
+  animation: fade 0.4s ease-out;
+}
+.recap::before {
+  /* the lamp's warmth spreading into the dark */
+  content: '';
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(
+    circle at 50% 36%,
+    rgba(255, 190, 90, 0.22),
+    rgba(255, 190, 90, 0) 45%
+  );
+  opacity: 0;
+  transition: opacity 1.2s ease-out;
+  pointer-events: none;
+}
+.recap:not(.s0)::before {
+  opacity: 1;
+  animation: recap-warm 3.2s ease-in-out infinite;
+}
+.recap-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0;
+  animation: recap-rise 0.9s 0.15s ease-out forwards;
+}
+.recap-stage {
+  position: relative;
+  width: min(560px, 100%);
+}
+.recap-stage .kelir-box {
+  min-height: 0;
+}
+.recap-stage .kelir {
+  cursor: default;
+}
+.recap-shadows {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.recap-shadows .kelir-frame {
+  background: none;
+  box-shadow: none;
+  overflow: hidden;
+}
+.recap-shadows .lamp {
+  display: none;
+}
+/* the cloth: dark until the blencong catches, then flickers to life */
+.recap-cloth .kelir {
+  filter: brightness(0.06) saturate(0.6);
+  transition: filter 0.3s;
+}
+.recap:not(.s0) .recap-cloth .kelir {
+  animation: recap-catch 1.1s ease-out forwards;
+}
+.recap-cloth .lamp {
+  opacity: 0;
+  transform: rotate(-45deg) scale(0.2);
+  transition:
+    opacity 0.3s,
+    transform 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+.recap:not(.s0) .recap-cloth .lamp {
+  opacity: 1;
+  transform: rotate(-45deg) scale(1.25);
+  box-shadow:
+    0 0 18px 6px rgba(255, 190, 90, 0.75),
+    0 0 60px 18px rgba(255, 150, 60, 0.3);
+  animation: recap-flame 0.9s ease-in-out infinite alternate;
+}
+/* yesterday's shadows rise out of the blur, the way a puppet comes to the cloth */
+.recap-shadows .kelir {
+  opacity: 0;
+  filter: blur(16px);
+  transform: scale(1.08);
+  transition:
+    opacity 1.3s ease-out,
+    filter 1.5s ease-out,
+    transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.recap.s2 .recap-shadows .kelir {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
+.recap.s3 .recap-shadows .kelir {
+  opacity: 0.18;
+  filter: blur(6px);
+  transform: scale(0.97);
+}
+/* a new lakon: the gunungan is swept aside and the play opens */
+.recap.opens.s3 .recap-shadows .kelir {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateX(-70%) rotate(-28deg) scale(0.8);
+  transition:
+    opacity 1.1s 0.2s ease-in,
+    filter 1.1s,
+    transform 1.3s cubic-bezier(0.6, 0, 0.3, 1);
+}
+.recap-text {
+  position: relative;
+  width: min(560px, 100%);
+  min-height: 190px;
+  text-align: center;
+}
+.recap-then,
+.recap-now {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.recap-then {
+  animation: recap-rise 0.8s ease-out;
+}
+.recap-text p {
+  margin: 0;
+  font-family: 'Lora', serif;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.recap-title {
+  margin: 0;
+  font-family: 'Lora', serif;
+  font-size: clamp(24px, 6vw, 34px);
+  line-height: 1.15;
+  animation: recap-title 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.recap-title.gold {
+  background: linear-gradient(
+    100deg,
+    #a77d33 0%,
+    #ffe3a3 40%,
+    #e0b35a 55%,
+    #a77d33 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    recap-title 1.1s cubic-bezier(0.16, 1, 0.3, 1) both,
+    recap-shine 3.5s 1s ease-in-out infinite;
+}
+.recap-eyebrow.tonight {
+  animation-delay: 0s;
+}
+.recap .word {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  animation: recap-word 0.6s ease-out forwards;
+}
+.recap-begin {
+  margin-top: 8px;
+  min-width: 180px;
+  opacity: 0;
+  animation:
+    recap-rise 0.6s 1.3s ease-out forwards,
+    recap-glow 2.4s 2s ease-in-out infinite;
+}
+.recap-skip {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  color: var(--muted);
+}
+@keyframes recap-catch {
+  0% {
+    filter: brightness(0.06) saturate(0.6);
+  }
+  18% {
+    filter: brightness(0.75);
+  }
+  26% {
+    filter: brightness(0.3);
+  }
+  40% {
+    filter: brightness(0.95);
+  }
+  52% {
+    filter: brightness(0.7);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+@keyframes recap-flame {
+  from {
+    transform: rotate(-45deg) scale(1.15);
+  }
+  to {
+    transform: rotate(-43deg) scale(1.35);
+  }
+}
+@keyframes recap-warm {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes recap-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes recap-word {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes recap-title {
+  from {
+    opacity: 0;
+    letter-spacing: 0.35em;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.01em;
+    filter: none;
+  }
+}
+@keyframes recap-shine {
+  0%,
+  100% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0 0;
+  }
+}
+@keyframes recap-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(224, 179, 90, 0);
+  }
+  50% {
+    box-shadow: 0 0 22px 2px rgba(224, 179, 90, 0.45);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recap,
+  .recap *,
+  .recap::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .recap .word,
+  .recap-eyebrow,
+  .recap-begin {
+    opacity: 1;
+  }
+  .recap-cloth .kelir {
+    filter: none;
+  }
+}
+
+/* tonight's outline glows onto the cloth: the shape to cast */
+.recap-tonight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.recap-tonight .lamp {
+  display: none;
+}
+.recap-tonight .kelir {
+  cursor: default;
+  opacity: 0;
+  animation: recap-outline 1.4s 0.7s ease-out forwards;
+}
+@keyframes recap-outline {
+  from {
+    opacity: 0;
+    filter: brightness(1.6) blur(3px);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recap-tonight .kelir {
+    opacity: 1;
+  }
+}
+.recap-tonight .kelir-frame {
+  background: none;
+  box-shadow: none;
+}

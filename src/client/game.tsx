@@ -20,6 +20,7 @@ import { shareText } from '../shared/share.ts';
 import { SETS, figure } from '../shared/figures.ts';
 import { ornamentShapes, ornamentsFor } from '../shared/ornaments.ts';
 import { Leaders } from './leaders.tsx';
+import { Recap } from './recap.tsx';
 import { saveCard, shadowCard } from './shadowcard.ts';
 import { PUSAKA, pusaka } from '../shared/pusaka.ts';
 import {
@@ -818,45 +819,7 @@ const App = () => {
       </div>
 
       {showPrevious && (
-        <Modal onClose={closePrevious}>
-          {previous && previous.lakon === puzzle.lakon ? (
-            <>
-              <p className="eyebrow">Previously</p>
-              <h2>{previous.title}</h2>
-              <Kelir
-                shadow={previous.targetShapes}
-                target={null}
-                selected={null}
-                lamps={previous.lamps}
-                setting={previous.setting}
-                ornaments={ornamentShapes(
-                  ornamentsFor(previous),
-                  previous.lamps
-                )}
-                label={`Yesterday's scene: ${previous.title}`}
-                maxWidth={320}
-              />
-              <p className="muted">{previous.scene}</p>
-            </>
-          ) : (
-            <>
-              <p className="eyebrow">A new lakon begins</p>
-              <h2>{puzzle.lakon}</h2>
-              <p className="muted">
-                The dalang plants the gunungan and the play opens. Each day this
-                month is the next scene of the same story.
-              </p>
-            </>
-          )}
-          <p className="eyebrow">Tonight</p>
-          <h2>{puzzle.title}</h2>
-          <p>{puzzle.scene}</p>
-          <div className="row">
-            <button className="btn" onClick={closePrevious}>
-              Begin
-            </button>
-          </div>
-        </Modal>
+        <Recap previous={previous} puzzle={puzzle} onDone={closePrevious} />
       )}
 
       {leadersOpen && (

@@ -148,6 +148,8 @@ export const RANKS = [
   { name: 'Penonton', min: 0, note: 'one who watches' },
   { name: 'Dalang Muda', min: 3, note: 'young puppeteer' },
   { name: 'Dalang Agung', min: 10, note: 'great puppeteer' },
+  /** every pusaka of the year (features.test checks it is PUSAKA.length) */
+  { name: 'Dalang Sejati', min: 69, note: 'true dalang, the whole book' },
 ] as const;
 
 export const rankFor = (cards: number): string => {

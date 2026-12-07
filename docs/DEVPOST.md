@@ -72,8 +72,8 @@ sources, and a puppet on stage yesterday starts where yesterday's scene
 ended. Monday is gentle. From Wednesday the puppets overlap and hide
 each other's holes. From Thursday there is no match meter and one decoy
 nearly fits. At the weekend, shadow outside the outline is no longer marked
-in red. Sunday has a second lamp, so every puppet throws two faint shadows,
-and the gap between them gives away how near the lamps it stands. After
+in red. Sunday is the biggest scene: three wayang on stage, two decoys and every
+joint in play. After
 Sunday's puzzle the puppets you posed act out the week's story to the
 gamelan.
 
@@ -166,7 +166,7 @@ the outline in the feed, the result comment, the book and the streak.
 
 ### What's next for Dalang
 
-- **After judging:** a weekend story riddle, two-lamp player shadows, then
+- **After judging:** a weekend story riddle, four wayang at the weekend, then
   App Review and publishing.
 - **Later:** more lakon (Sawerigading, Purbasari), other wayang forms such as
   wayang golek, and subreddit events where a whole community plays one long
@@ -206,12 +206,15 @@ over a week and a month, in one place.
    weekday's rules on the past practice week: Monday moves one shoulder;
    the elbow, the back arm and the head arrive through the week; from
    Thursday there is no match meter; at the weekend no red overflow; and
-   **Sunday has two lamps** (each puppet casts two shadows; the gap shows
-   its depth) and ends with the **finale** button on the result card.
+   **Sunday is the biggest scene** (three wayang, two decoys, every joint)
+   and ends with the **finale** button on the result card.
    Practice days fill your book but never touch streaks or leaderboards.
 4. **Open the book** (top left): the pusaka you earned, the wayang you met,
    the chapters you unlocked, and **Films** (your scenes played back with
    the gamelan; "Save as video" where the browser can record).
+   Open the game with `?album=all` on the local build to fill the book and
+   see **the last scene**: with all 69 pusaka you become Dalang Sejati and
+   the gunungan is planted to close the year.
 5. **Make a shadow** (in the book, or on a result card) from the wayang you
    have met; the solver checks it has one answer before it can be posted.
 6. **Comment** posts a spoiler-free result under your name that dares the

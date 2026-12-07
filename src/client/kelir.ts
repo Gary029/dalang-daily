@@ -189,11 +189,28 @@ export const drawKelir = (canvas: HTMLCanvasElement, layers: KelirLayers) => {
       ctx.restore();
     }
   }
+  // two-lamp nights: the second lamp is the weaker one, so everything it
+  // casts (shadow, outline, held glow) is drawn pale and the stage reads as
+  // one cast with faint echoes, not twice the crowd. Scoring is unchanged.
+  const mainOf = (q: PlacedPolys[]) => q.filter((s) => s.lamp !== 1);
+  const echoOf = (q: PlacedPolys[]) => q.filter((s) => s.lamp === 1);
   let target: HTMLCanvasElement | null = null;
+  let targetMain: HTMLCanvasElement | null = null;
+  let targetEcho: HTMLCanvasElement | null = null;
   if (layers.target) {
     target = paintShapes(w, h, layers.target, '#d6963a');
+    const echo = echoOf(layers.target);
+    targetMain =
+      echo.length > 0
+        ? paintShapes(w, h, mainOf(layers.target), '#d6963a')
+        : target;
+    targetEcho = echo.length > 0 ? paintShapes(w, h, echo, '#d6963a') : null;
     ctx.globalAlpha = 0.2;
-    ctx.drawImage(target, 0, 0);
+    ctx.drawImage(targetMain, 0, 0);
+    if (targetEcho) {
+      ctx.globalAlpha = 0.08;
+      ctx.drawImage(targetEcho, 0, 0);
+    }
     ctx.globalAlpha = 1;
   }
   const shadow = paintShapes(w, h, layers.shadow, '#1d1411');
@@ -207,29 +224,44 @@ export const drawKelir = (canvas: HTMLCanvasElement, layers: KelirLayers) => {
     ctx.drawImage(shadow, 0, 0);
     ctx.restore();
   } else {
-    // two lamps: each lamp's shadow is half dark, where both fall it is deep
-    const first = layers.shadow.filter((s) => s.lamp !== 1);
-    for (const part of [first, second]) {
-      ctx.save();
-      ctx.shadowColor = 'rgba(29, 20, 17, 0.35)';
-      ctx.shadowBlur = 4 * px;
-      ctx.globalAlpha = 0.66;
-      ctx.drawImage(paintShapes(w, h, part, '#1d1411'), 0, 0);
-      ctx.restore();
-    }
+    // two lamps: the near lamp's shadow is crisp, the far lamp's is a pale,
+    // soft echo; where both fall the cloth is darkest
+    ctx.save();
+    ctx.filter = `blur(${Math.max(0.6, 0.9 * px)}px)`;
+    ctx.globalAlpha = 0.3;
+    ctx.drawImage(paintShapes(w, h, second, '#1d1411'), 0, 0);
+    ctx.restore();
+    ctx.save();
+    ctx.shadowColor = 'rgba(29, 20, 17, 0.5)';
+    ctx.shadowBlur = 5 * px;
+    ctx.globalAlpha = 0.9;
+    ctx.drawImage(paintShapes(w, h, mainOf(layers.shadow), '#1d1411'), 0, 0);
+    ctx.restore();
   }
   if (target) {
     if (layers.overflow !== false)
       ctx.drawImage(outside(shadow, target, '#6b1414'), 0, 0);
-    ctx.drawImage(outline(target, '#a8621c', Math.max(1, 1.3 * px)), 0, 0);
+    const line = Math.max(1, 1.3 * px);
+    if (targetEcho) {
+      ctx.globalAlpha = 0.4;
+      ctx.drawImage(outline(targetEcho, '#a8621c', line), 0, 0);
+      ctx.globalAlpha = 1;
+    }
+    ctx.drawImage(outline(targetMain!, '#a8621c', line), 0, 0);
   }
   if (layers.selected) {
-    const sel = paintShapes(
-      w,
-      h,
-      Array.isArray(layers.selected) ? layers.selected : [layers.selected],
-      '#000'
-    );
+    const held = Array.isArray(layers.selected)
+      ? layers.selected
+      : [layers.selected];
+    const heldEcho = echoOf(held);
+    if (heldEcho.length > 0) {
+      const echo = paintShapes(w, h, heldEcho, '#000');
+      ctx.save();
+      ctx.globalAlpha = 0.35;
+      ctx.drawImage(outline(echo, '#ffb347', Math.max(1, 1.2 * px)), 0, 0);
+      ctx.restore();
+    }
+    const sel = paintShapes(w, h, mainOf(held), '#000');
     ctx.save();
     ctx.shadowColor = 'rgba(255, 170, 60, 0.9)';
     ctx.shadowBlur = 6 * px;

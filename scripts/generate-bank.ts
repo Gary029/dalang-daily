@@ -330,7 +330,8 @@ const rng = (seed: number) => () => {
 };
 
 /** Sunday is a two-lamp night */
-const lampsFor = (weekday: number) => (weekday === 6 ? 2 : 1);
+// one lamp every night: Sundays are hard through three wayang and their joints
+const lampsFor = (_weekday: number) => 1;
 
 const touchesEdge = (m: Mask): boolean => {
   for (let j = 0; j < GH; j++)

@@ -1766,3 +1766,65 @@ details.more > summary::after {
 details.more[open] > summary::after {
   transform: translateY(2px) rotate(-135deg);
 }
+
+/* ---------- the full-book ending ---------- */
+.ending-pusaka {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(26px, 1fr));
+  gap: 4px;
+  max-width: 420px;
+  margin: 10px auto 14px;
+}
+.ending-mini {
+  display: block;
+  aspect-ratio: 3 / 4;
+  opacity: 0;
+  animation: ending-in 0.5s ease-out forwards;
+}
+.ending-art {
+  width: 100%;
+  height: 100%;
+}
+@keyframes ending-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ending-mini {
+    animation: none;
+    opacity: 1;
+  }
+}
+.book-end {
+  margin: 4px 16px 10px;
+  text-align: center;
+}
+/* the ending: the panakawan step aside and the gunungan is planted, crisp,
+   in the middle of the screen */
+.recap.ending.s3 .recap-shadows .kelir {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  animation: kayon-planted 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes kayon-planted {
+  from {
+    opacity: 0;
+    transform: translateY(35%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recap.ending.s3 .recap-shadows .kelir {
+    animation: none;
+  }
+}

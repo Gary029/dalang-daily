@@ -66,6 +66,7 @@ import { monthFilms } from './films.ts';
 import { Film } from './film.tsx';
 import { Builder } from './builder.tsx';
 import { Finale } from './finale.tsx';
+import { Ending } from './ending.tsx';
 import { Reveal } from './reveal.tsx';
 import {
   applyTool,
@@ -177,7 +178,7 @@ const firstTip = (puzzle: PuzzlePublic): string | null => {
   const tips: [string, string, boolean][] = [
     [
       'twolamps',
-      'Two lamps tonight: every puppet casts two shadows. The closer it stands to the lamps, the further apart they fall. Where both shadows meet, the screen is darkest.',
+      'Two lamps tonight: every puppet casts a dark shadow and a pale one from the second lamp. Fill both gold outlines. The closer a puppet stands to the lamps, the further apart its two shadows fall.',
       puzzle.lamps === 2,
     ],
     [
@@ -254,6 +255,7 @@ const App = () => {
     scenes: SceneShot[];
   }>({ met: {}, read: [], scenes: [] });
   const [finale, setFinale] = useState(false);
+  const [ending, setEnding] = useState(false);
   const [leadersOpen, setLeadersOpen] = useState(false);
   /** on the start-here post: which practice day is on the screen (null = today) */
   const [practice, setPractice] = useState<number | null>(null);
@@ -947,6 +949,7 @@ const App = () => {
               : null
           }
           monthLabel={monthOf(data.day).label}
+          onEnding={() => setEnding(true)}
           onFinale={
             puzzle.weekday === 6 && !data.author ? () => setFinale(true) : null
           }
@@ -996,6 +999,10 @@ const App = () => {
           scenes={book.scenes}
           today={data.day}
           onFilm={(title, scenes) => setFilm({ title, scenes })}
+          onEnding={() => {
+            setAlbum(false);
+            setEnding(true);
+          }}
           onMake={
             data.username && Object.keys(book.met).length >= 2
               ? () => {
@@ -1021,6 +1028,7 @@ const App = () => {
           onDone={() => setFilm(null)}
         />
       )}
+      {ending && <Ending onDone={() => setEnding(false)} />}
       {finale && result && (
         <Finale
           offered={puzzle.offered}
@@ -1058,6 +1066,7 @@ const ResultCard = (props: {
   /** a practice day on the start-here post */
   practice: boolean;
   onFinale: (() => void) | null;
+  onEnding: () => void;
   onMonthFilm: (() => void) | null;
   monthLabel: string;
 }) => {
@@ -1134,6 +1143,11 @@ const ResultCard = (props: {
             ? 'In your book now. Solve at par with no hints and it turns gold.'
             : 'Gold, in your book now. Tap it to read its story.'}
         </p>
+      )}
+      {result.newCards.length > 0 && owned >= PUSAKA.length && (
+        <button className="btn wide" onClick={props.onEnding}>
+          The book is full: watch the last scene
+        </button>
       )}
       {props.onMonthFilm && (
         <button className="btn wide" onClick={props.onMonthFilm}>

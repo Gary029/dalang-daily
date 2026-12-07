@@ -187,3 +187,13 @@ test('seven nights does not count the same day twice or another week', async () 
   assert.equal(nextWeek.weekNights, 1);
   assert.equal(nextWeek.weekDone, false);
 });
+
+test('the last rank needs every pusaka, and Sundays have one lamp', async () => {
+  const { RANKS, rankFor } = await import('./api.ts');
+  const { PUSAKA } = await import('./pusaka.ts');
+  const top = RANKS[RANKS.length - 1]!;
+  assert.equal(top.min, PUSAKA.length);
+  assert.equal(rankFor(PUSAKA.length - 1), 'Dalang Agung');
+  assert.equal(rankFor(PUSAKA.length), 'Dalang Sejati');
+  for (const p of BANK.puzzles) assert.equal(p.lamps, 1, p.id);
+});

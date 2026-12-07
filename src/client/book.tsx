@@ -53,6 +53,8 @@ export const Book = (props: {
   /** today's puzzle day, to find this month */
   today: number;
   onFilm: (title: string, scenes: SceneShot[]) => void;
+  /** the last scene, once every pusaka is in the book */
+  onEnding: () => void;
 }) => {
   const [tab, setTab] = useState<Tab>('pusaka');
   const owned = Object.keys(props.cards).length;
@@ -88,6 +90,19 @@ export const Book = (props: {
           </div>
         </div>
       </header>
+
+      <div className="book-end">
+        {owned >= PUSAKA.length ? (
+          <button className="btn wide" onClick={props.onEnding}>
+            The book is full: watch the last scene
+          </button>
+        ) : (
+          <p className="muted small">
+            Fill the book with all {PUSAKA.length} pusaka to see the last scene.{' '}
+            {PUSAKA.length - owned} to go.
+          </p>
+        )}
+      </div>
 
       <div className="book-tabs" role="tablist">
         {(

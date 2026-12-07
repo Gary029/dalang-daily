@@ -195,8 +195,11 @@ test('a second lamp splits each shadow, wider the closer the puppet stands', asy
   assert.ok(two > one * 1.2, 'two lamps cast more shadow than one');
 });
 
-test('Sundays are two-lamp nights, the rest of the week one lamp', () => {
-  for (const p of BANK.puzzles) assert.equal(p.lamps, p.weekday === 6 ? 2 : 1);
+test('every night has one lamp; Sunday puts three wayang on stage', () => {
+  for (const p of BANK.puzzles) {
+    assert.equal(p.lamps, 1);
+    if (p.weekday === 6) assert.ok(p.cast.length >= 3, p.id);
+  }
   assert.equal(BANK.warmup.lamps, 1);
 });
 
@@ -278,7 +281,7 @@ test('practice days exist only on the start-here post', async () => {
     PRACTICE.map((p) => p.weekday),
     [0, 1, 2, 3, 4, 5, 6]
   );
-  assert.equal(PRACTICE[6]!.lamps, 2, 'the practice Sunday has two lamps');
+  assert.equal(PRACTICE[6]!.cast.length, 3, 'the practice Sunday has three wayang');
   assert.equal(isDemoPost({ day: 6, index: 0 }), true, 'old demo posts');
   assert.equal(isDemoPost({ day: 9, index: 9, demo: true }), true);
   assert.equal(isDemoPost({ day: 0, index: 0 }), false, "day 0's own post");

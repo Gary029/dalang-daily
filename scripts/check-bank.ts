@@ -36,8 +36,9 @@ for (const p of all) {
   )
     fail(p, 'slot count mismatch');
   if (p.index >= 0 && p.tale.length < 40) fail(p, 'missing story chapter');
-  if (p.weekday === 6 && p.index >= 0 && p.lamps !== 2)
-    fail(p, 'Sunday should be a two-lamp night');
+  if (p.lamps !== 1) fail(p, 'every night has one lamp');
+  if (p.weekday === 6 && p.cast.length < 3)
+    fail(p, 'Sunday should put three wayang on stage');
   for (const slot of [...p.solution, ...p.start])
     if (slot && !jointsAllowed(slot, p.joints))
       fail(p, 'a pose moves a joint this puzzle keeps still');

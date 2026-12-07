@@ -68,20 +68,18 @@ turns to gold leaf. Everything goes into your book, _Serat Dalang_.
   overlap and hide each other's carved holes; from Thursday the match meter
   is gone and one decoy almost fits; at the weekend shadow that spills
   outside the outline is no longer marked red.
-- Sunday is a two-lamp night: a second blencong hangs beside the first, so
-  every puppet casts two half-dark shadows. The closer it stands to the
-  lamps the further apart they fall, so the gap tells you its depth; where
-  both shadows meet the screen is darkest. The second shadow follows the
-  same projection as the 3D reveal, which lights the scene with two real
-  lamps.
+- Sunday is the week's biggest scene: three different wayang on stage, two
+  decoys in the chest and every joint in play, under one lamp. (Two-lamp
+  nights were tried and cut: two shadows per puppet made the stage read as a
+  crowd. The engine still supports them for later.)
 - 69 pusaka to collect (one every Sunday and at each month's end, gold at
   par), 31 wayang to meet in
   six sets (Punakawan, Pandawa, Kurawa, Dewa, Raksasa, Ramayana), and the
   story chapters, all in the book _Serat Dalang_ (Pusaka, Wayang and Lakon
   tabs; unfound pusaka show as silhouettes). Finishing a lakon's pusaka
-  earns its gunungan. Ranks (Penonton → Dalang Muda → Dalang Agung) show as
+  earns its gunungan. Ranks (Penonton → Dalang Muda → Dalang Agung → Dalang Sejati with the full book) show as
   user flair.
-- Sunday's finale: after the two-lamp puzzle, the puppets you posed perform
+- Sunday's finale: after Sunday's puzzle, the puppets you posed perform
   the week's story on the kelir to the gamelan, chapter by chapter.
 - The turn-around: after a solve, a three.js scene swings the camera to the
   dalang's side of the screen. The painted puppets stand in your pose, and

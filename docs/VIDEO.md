@@ -1,30 +1,46 @@
 # Devpost video: shot list (under 60 seconds)
 
-Record on a phone in the Reddit app if you can (it shows the game where it
-lives); otherwise the browser demo at phone size. Use a fresh account or a
-private window so the warm-up plays. Keep the sound on: the gamelan carries
-the edit. Captions in quotes are on-screen text, not voice-over (judges often
-watch muted).
+The video is optional on Devpost and must be under one minute. Record the
+game at phone size with the sound on: the gamelan carries the edit. Captions
+in quotes are on-screen text, not voice-over (judges often watch muted). A
+voice-over is optional; if you record one, say the captions.
 
-| Time      | Shot                              | On screen                                                                                              | Caption                                                                                   |
-| --------- | --------------------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| 0:00–0:04 | The feed                          | Scroll the subreddit; stop on today's Dalang post with its gold outline                                | "One shadow a day. One right answer."                                                     |
-| 0:04–0:10 | Warm-up                           | Tap Play. Semar's tips: Closer, Arm. The shadow fills the outline; the gamelan phrase and gong         | "Pose the puppet until its shadow fits exactly."                                          |
-| 0:10–0:17 | The turn-around                   | The 3D reveal swings to the dalang's side: the vinyl puppet, the lamp, the real shadow                 | "Then the screen turns around."                                                           |
-| 0:17–0:27 | A hard day (Thursday or Saturday) | Hold a puppet; switch to the back arm; Shoulder, Elbow, Head; no meter; a decoy sent back to the chest | "Both arms bend at shoulder and elbow, like real wayang kulit. No meter after Wednesday." |
-| 0:27–0:33 | Sunday: the big scene             | Three wayang and two decoys; pose every joint                                                          | "Sunday: three wayang on stage, and two of the puppets in the chest don't belong."        |
-| 0:33–0:40 | The result                        | The pusaka card turns gold; the story chapter; the leaderboard; tomorrow's silhouette                  | "Earn the pusaka. Read the next chapter. Who comes tomorrow?"                             |
-| 0:40–0:47 | Serat Dalang                      | Open the book: Pusaka (silhouettes and gold), Wayang, Lakon chapters                                   | "Your book keeps the heirlooms, the wayang you met and the story."                        |
-| 0:47–0:53 | Player shadows                    | The builder: pose two wayang, Check with Semar ("One answer only"), Post                               | "Make a shadow for the subreddit. The solver proves it fair."                             |
-| 0:53–0:58 | Finale + end card                 | Sunday's finale on the kelir, then the title                                                           | "Dalang: Bayang Harian. A port of Dalang VR to Reddit."                                   |
+| Time      | Shot                  | On screen                                                                                                  | Caption                                                                 |
+| --------- | --------------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 0:00–0:05 | The opening           | The recap: the screen is dark, the lamp catches, yesterday's shadows rise with the gong, "Tonight" appears | "Every night, the next scene of one story."                             |
+| 0:05–0:12 | Warm-up               | Semar's coach line: Closer, Arm; the shadow fills the gold outline; gamelan phrase and gong                | "Pose the puppet until its shadow fits the outline exactly."            |
+| 0:12–0:22 | A hard day            | Drag a puppet across and up; Shoulder, Elbow, Head; send a decoy back to the chest                         | "Both arms bend at shoulder and elbow, like real wayang kulit."         |
+| 0:22–0:28 | Sunday: the big scene | Three wayang, the palace hall and banners behind them                                                      | "Sunday: three wayang on stage. Two puppets in the chest don't belong." |
+| 0:28–0:35 | The turn-around       | Solve; "See the dalang's side": the 3D reveal swings round to the lamp and the puppets                     | "Then the screen turns around."                                         |
+| 0:35–0:42 | The result            | The pusaka card turns gold; the story chapter; open Leaders (week, streak, gold)                           | "Earn the pusaka. Read the next chapter. Climb the boards."             |
+| 0:42–0:48 | Serat Dalang          | The book: pusaka, wayang met, the story chapters                                                           | "69 pusaka and a whole year of the Mahabharata and Ramayana."           |
+| 0:48–0:56 | The last scene        | "The book is full": the panakawan, then the gunungan planted in the middle; Dalang Sejati                  | "Fill the book and the dalang plants the gunungan."                     |
+| 0:56–0:59 | End card              | Title on the kelir                                                                                         | "Dalang: Bayang Harian. Daily wayang on Reddit."                        |
 
 ## How to get each shot quickly (browser demo)
 
-- Warm-up: `game.html` in a private window.
-- Thursday / Saturday: `game.html?warm=done&day=3` / `day=5`.
-- Sunday (three wayang, finale button on the result card): `game.html?warm=done&day=6`.
-- A full book and the builder: `game.html?warm=done&album=all`.
+Start the local game (`npm.cmd run local` in `C:\Users\marve\dalang-daily`),
+set the browser to phone size (F12, then Ctrl+Shift+M), and open:
 
-Export at 1080×1920 (vertical) for the phone shots, or 1920×1080 with the
-phone recording centred and the kawung pattern behind it. Upload to YouTube
-(unlisted is fine) and paste the link into `docs/DEVPOST.md`.
+- The opening and the warm-up: `http://localhost:5173/game.html` in a private
+  window (a fresh player sees the warm-up; the recap plays from day 2 on).
+- The recap on its own: `game.html?warm=done&day=2`.
+- A hard day: `game.html?warm=done&day=3` (Thursday) or `day=5` (Saturday).
+- Sunday: `game.html?warm=done&day=6`.
+- A result card without solving: add `&solved=1` to any of the above.
+- The full book and the last scene: `game.html?warm=done&album=all`, open
+  the book, press "The book is full: watch the last scene".
+
+Or record the real thing in the Reddit app on your phone (r/dalang_wayang_dev)
+for the opening and one solve; it shows the game where it lives.
+
+## Recording and editing on this PC
+
+- Record the browser: Windows key + Alt + R (Xbox Game Bar) starts and stops
+  a recording with sound; files go to Videos\Captures.
+- Record the phone: the phone's own screen recorder, with media sound on.
+- Edit: Clipchamp (comes with Windows 11). Cut to the times above, add the
+  captions as text, keep the gamelan as the only sound.
+- Export 1080×1920 (vertical) or 1920×1080 with the phone frame centred.
+- Upload to YouTube as Unlisted and paste the link into `docs/DEVPOST.md`
+  (the "Video" line) and the Devpost form.

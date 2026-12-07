@@ -97,7 +97,7 @@ const Splash = () => {
           {data.practice.length > 0 && (
             <p className="splash-leader">
               Start here: a 30-second warm-up, today&apos;s shadow, then try any
-              weekday up to the two-lamp Sunday.
+              weekday up to the big Sunday scene.
             </p>
           )}
           {data.board[0] && (

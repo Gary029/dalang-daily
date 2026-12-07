@@ -914,7 +914,7 @@ const App = () => {
           {data.practice.length > 0 && (
             <p className="muted small">
               This is the start-here post: the day buttons above the screen let
-              you try every weekday, from gentle Monday to the two-lamp Sunday.
+              you try every weekday, from gentle Monday to the big Sunday scene.
               Practice days fill your book but not your streak.
             </p>
           )}

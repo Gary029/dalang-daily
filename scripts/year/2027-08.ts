@@ -10,7 +10,7 @@ export default {
       date: '2027-08-01',
       title: 'The camp at Maliawan',
       scene:
-        'Rama sits in the camp at Maliawan with Sugriwa, king of the monkeys. Behind them stands a white monkey.',
+        'Rama sits in the camp at Maliawan with Sugriwa, king of the monkeys. Behind them stands Hanoman, the white monkey.',
       tale: 'The dying bird Jatayu told Rama that the giant king of Alengka took Sinta. Sugriwa owes Rama his throne, for Rama killed his brother Subali. Now the monkey king offers his whole army, and his nephew Hanoman, son of Anjani and the wind god Bayu, waits for an order.',
       cast: ['rama', 'sugriwa', 'hanoman'],
       decoys: ['lesmana', 'arjuna'],
@@ -20,8 +20,9 @@ export default {
     {
       date: '2027-08-02',
       title: 'The white monkey steps forward',
-      scene: 'Rama asks who can reach Alengka and come back. Hanoman bows.',
-      tale: 'Rama chooses Hanoman: find Sinta, tell her I am coming, and be back before the army moves. The white monkey has never crossed a sea. He bows again and says he will. Among the monkeys, Sugriwa sees one face darken.',
+      scene:
+        'In the camp at Maliawan, the call goes out for someone to cross the sea to Alengka. Hanoman steps forward.',
+      tale: 'Rama chooses him. “Find Sinta, tell her I am coming, and be back before the army moves.” The white monkey has never crossed a sea. He bows and says he will. Among the monkeys watching, one young face goes dark.',
       cast: ['hanoman'],
       decoys: ['sugriwa'],
       setting: 'camp',
@@ -30,8 +31,8 @@ export default {
       date: '2027-08-03',
       title: "Anggada's jealousy",
       scene:
-        "Young Anggada, Subali's son, wanted the errand for himself. He leaps at Hanoman, and Sugriwa steps between them.",
-      tale: "The two monkeys roll in the dust until Sugriwa pulls them apart with both hands. The errand is Rama's gift to give, he says, and Rama has given it. Anggada sulks off to his own camp fire. Rama calls Hanoman back to his side.",
+        "Sugriwa sits by his fire and hears out his nephew Anggada, Subali's son, who wanted the errand to Alengka for himself.",
+      tale: "Anggada has already rolled in the dust with the white monkey once tonight. “The errand is Rama's to give,” Sugriwa tells him, “and Rama has given it.” Anggada sulks off to his own fire. Sugriwa rubs his bruised hands and goes to tell Rama the camp is quiet again.",
       cast: ['sugriwa'],
       decoys: ['hanoman', 'buta'],
       setting: 'camp',
@@ -51,7 +52,7 @@ export default {
       title: 'Semar goes too',
       scene:
         'Semar and Hanoman set out south through the forest, toward the sea.',
-      tale: 'Semar says Rama asked him to keep the monkey out of trouble, and laughs at his own joke. They walk for a day and a night. Behind them, two more servants are running to catch up, quarrelling about who forgot the rice.',
+      tale: 'Semar says Rama asked him to keep the monkey out of trouble, and laughs at his own joke. They walk for a day and a night. Behind them, his three sons are running to catch up, quarrelling about who forgot the rice.',
       cast: ['hanoman', 'semar'],
       decoys: ['bagong', 'sugriwa'],
       setting: 'forest',
@@ -70,8 +71,8 @@ export default {
       date: '2027-08-07',
       title: "Sayempraba's fruit",
       scene:
-        'A beautiful woman named Sayempraba offers Hanoman fruit from her garden. Semar does not like her smile.',
-      tale: 'Sayempraba serves Rahwana, and her fruit is poisoned. Hanoman eats, and the world goes dark: he is blind. Semar takes him by the hand and leads him out of the false garden, with Bagong carrying the bag. They reach the shore, and there is a cave.',
+        'In a lovely garden in the forest, a smiling woman offers Hanoman fruit. Semar and Bagong do not like her smile.',
+      tale: 'She is Sayempraba, she serves Rahwana, and the fruit is poisoned. Hanoman eats, and the world goes dark: he is blind. Semar takes him by the hand and leads him out of the false garden, with Bagong carrying the bag and complaining about the weight. By evening they reach the shore, and a cave.',
       cast: ['hanoman', 'semar', 'bagong'],
       decoys: ['sinta', 'gareng'],
       setting: 'garden',
@@ -80,8 +81,8 @@ export default {
       date: '2027-08-08',
       title: 'The old bird Sempati',
       scene:
-        'In a cave by the southern sea lives Sempati, a great old bird who cannot fly.',
-      tale: "Sempati is the brother of Jatayu, who died trying to save Sinta. He heals Hanoman's eyes, and Hanoman helps the old bird into the air again. From the sky Sempati points across the water: Alengka lies there, and the giant king keeps Sinta in a garden.",
+        'Semar and Petruk lead blind Hanoman into a cave by the southern sea, where an old bird lives who cannot fly.',
+      tale: "The bird is Sempati, brother of Jatayu, who died trying to save Sinta. He heals Hanoman's eyes, and Hanoman helps the old bird into the air again. From the sky Sempati points across the water: Alengka lies there, and the giant king keeps Sinta in a garden.",
       cast: ['hanoman', 'semar', 'petruk'],
       decoys: ['gareng', 'sugriwa'],
       setting: 'sea',
@@ -91,8 +92,8 @@ export default {
       date: '2027-08-09',
       title: 'On the mountain by the shore',
       scene:
-        'Hanoman climbs a mountain by the sea and grows tall. The punakawan stay behind.',
-      tale: 'Semar tells him to come back with the same number of fingers. Hanoman fills his chest with his father the wind, bends his knees until the mountain groans, and jumps. Below him the whole southern sea opens up.',
+        'Hanoman climbs a mountain by the shore and grows taller than the trees.',
+      tale: 'Semar and his sons will wait for him on the beach. “Come back with the same number of fingers,” Semar called after him. Hanoman fills his chest with his father the wind, bends his knees until the mountain groans, and jumps. Below him the whole southern sea opens up.',
       cast: ['hanoman'],
       decoys: ['semar'],
       setting: 'mountain',
@@ -101,8 +102,8 @@ export default {
       date: '2027-08-10',
       title: 'Across the sea',
       scene:
-        'Hanoman flies over the open sea. Something huge moves under the waves.',
-      tale: 'The guardian of the sea border of Alengka is a giant called Wil Kataksini, a crocodile-like monster that swallows whatever crosses its water. Hanoman sees its shadow rising and dives to meet it.',
+        'Hanoman flies over the open sea. A long shadow keeps pace with him under the waves.',
+      tale: "The guardian of Alengka's sea border is Wil Kataksini, a monster like a crocodile that swallows whatever crosses its water. Hanoman sees the shadow rising and dives to meet it.",
       cast: ['hanoman'],
       decoys: ['sugriwa', 'buta'],
       setting: 'sea',
@@ -110,8 +111,9 @@ export default {
     {
       date: '2027-08-11',
       title: 'Wil Kataksini',
-      scene: 'The sea giant opens its jaws. Hanoman fights it in the waves.',
-      tale: 'At last the giant sinks and does not rise. Wet and tired, Hanoman lands on the shore of Alengka. Its walls are higher than any he has seen, and a guard with a jutting jaw paces the gate.',
+      scene:
+        'Wil Kataksini, the sea giant, opens its jaws, and Hanoman fights it in the waves.',
+      tale: 'They fight until the water foams. At last the giant sinks and does not rise. Wet and tired, Hanoman lands on the shore of Alengka. Its walls are higher than any he has seen, and someone at the gate is dancing with a knife.',
       cast: ['hanoman', 'buta'],
       decoys: ['cakil', 'kumbakarna'],
       setting: 'sea',
@@ -120,8 +122,8 @@ export default {
       date: '2027-08-12',
       title: 'Flower battle at the gate',
       scene:
-        'Cakil, the twirling giant, blocks the gate of Alengka. Hanoman stands still and waits.',
-      tale: "This is the perang kembang, the flower battle the dalang stages in almost every lakon. Cakil spins and slashes; the monkey steps aside each time, until Cakil's own keris finds him. Hanoman slips into the city at dusk, small as a cat.",
+        'Cakil, the gate guard with the jutting jaw, bars the way into Alengka. Hanoman stands still and waits.',
+      tale: "Perang kembang, the flower battle: Cakil spins and slashes, and the monkey steps aside each time. When Cakil lunges once too often, Hanoman's tail wraps round his ankles and hangs him upside down from the gate arch. Hanoman slips into the city at dusk, small as a cat.",
       cast: ['hanoman', 'cakil'],
       decoys: ['buta', 'sugriwa'],
       setting: 'city',
@@ -150,8 +152,8 @@ export default {
       date: '2027-08-15',
       title: 'The ring in the branches',
       scene:
-        'A white monkey drops from the branches and holds up a ring. Sinta knows it at once.',
-      tale: "Sinta has learned to fear every stranger in Alengka, but this is Rama's ring. She weeps, then laughs. The giantess guards are asleep. Hanoman sits at her feet and tells her where Rama is camped.",
+        'Hanoman drops from the branches and holds up a ring. Sinta knows it at once, and her giantess guards snore on.',
+      tale: "Sinta has learned to fear every stranger in Alengka, but this is Rama's ring. She weeps, then laughs. “Speak softly,” she says. “They sleep lightly.” Hanoman sits at her feet and tells her where Rama is camped.",
       cast: ['sinta', 'hanoman', 'buta'],
       decoys: ['sugriwa', 'kunti'],
       setting: 'garden',
@@ -160,7 +162,8 @@ export default {
     {
       date: '2027-08-16',
       title: "Sinta's questions",
-      scene: 'Sinta asks about Rama: is he well, does he sleep, does he eat?',
+      scene:
+        'Sinta asks question after question about Rama: is he well, does he sleep, does he eat?',
       tale: 'She listens to every answer twice. Rama is thin, Hanoman says, and talks of her every night at Maliawan. Sinta looks across the garden wall toward the sea. Then Hanoman offers her something she did not expect.',
       cast: ['sinta'],
       decoys: ['drupadi'],
@@ -170,7 +173,7 @@ export default {
       date: '2027-08-17',
       title: "Not on a monkey's back",
       scene:
-        'Hanoman offers to carry Sinta home on his back, tonight, over the sea.',
+        "Hanoman crouches by the garden wall and offers to carry Rama's wife home on his back tonight, over the sea.",
       tale: 'Sinta says no. Rahwana stole her like a thief, and Rama himself must come and take her back. Hanoman bows to her. He will carry a message instead, and he needs a sign that Rama will believe.',
       cast: ['hanoman'],
       decoys: ['sugriwa', 'bima'],
@@ -189,8 +192,8 @@ export default {
       date: '2027-08-19',
       title: 'Wrecking the garden',
       scene:
-        'Hanoman tears up the Argasoka trees and throws them over the wall.',
-      tale: 'If he is caught, he wants to be caught loudly, in front of the king. The giant guards wake to falling trees and a white monkey on the gate roof. They run for their spears, and more come running behind them.',
+        'Hanoman tears up the Argasoka trees, and the giant guards wake to the crash.',
+      tale: 'If he is caught, he wants to be caught loudly, in front of the king. The guards find trees in the fish ponds and a white monkey sitting on the gate roof. They run for their spears, and more come running behind them.',
       cast: ['hanoman', 'buta'],
       decoys: ['cakil', 'kumbakarna'],
       setting: 'garden',
@@ -198,7 +201,7 @@ export default {
     {
       date: '2027-08-20',
       title: 'The guards come running',
-      scene: 'Wave after wave of giants comes into the ruined garden.',
+      scene: 'Wave after wave of giants comes at Hanoman in the ruined garden.',
       tale: 'Hanoman swings a tree trunk like a club and the giants fall back. By morning the garden is a battlefield, and word has reached the throne. Rahwana sends for the one warrior in Alengka who has never lost: his eldest son.',
       cast: ['hanoman', 'buta'],
       decoys: ['cakil', 'sugriwa', 'kumbakarna'],
@@ -208,8 +211,8 @@ export default {
       date: '2027-08-21',
       title: 'Rahwana sends Indrajit',
       scene:
-        'In the palace, Rahwana roars at his giants. A monkey is destroying his garden.',
-      tale: 'His son Indrajit, who once defeated the god Indra and took his name from it, goes out with his bow. The giants follow him in a crowd, Cakil twirling at the front. On the garden wall, Hanoman watches them come and does not run.',
+        'Rahwana roars at his giants: a monkey is wrecking his garden. Cakil twirls at their front, eager to go.',
+      tale: 'His son Indrajit, who once defeated the god Indra and took his name from it, goes out with his bow. The giants follow him in a crowd, Cakil still sore from the gate and twirling in front. On the garden wall, Hanoman watches them come and does not run.',
       cast: ['rahwana', 'buta', 'cakil'],
       decoys: ['kumbakarna', 'duryudana'],
       setting: 'palace',
@@ -218,7 +221,7 @@ export default {
       date: '2027-08-22',
       title: 'The white monkey fights',
       scene:
-        'Hanoman in his black-and-white checked cloth fights the giants among the broken trees.',
+        'Hanoman in his black-and-white checked cloth fights the giants and Cakil among the broken trees.',
       tale: 'He throws giants into the fish ponds and Cakil into a thorn bush. But Indrajit stands back, out of reach, and draws an arrow that hums like a snake. Hanoman could jump away. He decides to let it hit him.',
       cast: ['hanoman', 'buta', 'cakil'],
       decoys: ['sugriwa', 'kumbakarna'],
@@ -228,8 +231,9 @@ export default {
     {
       date: '2027-08-23',
       title: 'Caught by Indrajit',
-      scene: "Indrajit's arrow binds Hanoman tight. The giants drag him away.",
-      tale: 'Hanoman lies still and lets them carry him through the streets. He wants to see the throne room of the giant king with his own eyes. The giants dump him at the foot of the throne, and Rahwana leans down.',
+      scene:
+        "Bound by Indrajit's arrow, Hanoman lets himself be carried through the streets of Alengka.",
+      tale: 'Hanoman could snap the coils of the arrow and does not. He wants to see the throne room of the giant king with his own eyes. The giants dump him at the foot of the throne, and Rahwana leans down.',
       cast: ['hanoman'],
       decoys: ['sugriwa'],
       setting: 'city',
@@ -237,7 +241,8 @@ export default {
     {
       date: '2027-08-24',
       title: 'The king orders his death',
-      scene: 'Rahwana looks at the tied monkey and orders him killed.',
+      scene:
+        'Rahwana looks down at the bound monkey at his feet and orders him killed.',
       tale: "The giants raise their swords. Then the king's youngest brother steps forward, the only one of the four children of Sukesi born with a human face. Wibisana asks to speak.",
       cast: ['rahwana'],
       decoys: ['kumbakarna', 'duryudana'],
@@ -246,7 +251,8 @@ export default {
     {
       date: '2027-08-25',
       title: 'Wibisana speaks',
-      scene: 'Wibisana tells his brother that no king may kill a messenger.',
+      scene:
+        'Wibisana tells his brother Rahwana that no king may kill a messenger.',
       tale: 'An envoy carries words, not war, he says, and killing one shames the king who does it. Rahwana sneers that there is no sin in killing a thief. Still, the court murmurs, and the king looks for another punishment.',
       cast: ['rahwana', 'wibisana'],
       decoys: ['kumbakarna', 'sengkuni'],
@@ -275,7 +281,7 @@ export default {
       title: "Sinta's prayer",
       scene:
         'The giants light the tail and march Hanoman through the streets. In Argasoka, Sinta prays.',
-      tale: 'In the Ramayana she asks the fire god to be cool to the monkey, and the flames do not burn him. Hanoman feels only warmth. He looks at the roofs of Alengka, close together and dry, and smiles.',
+      tale: 'Sinta asks the fire god to be cool to the monkey, and the flames do not burn him. Hanoman feels only a pleasant warmth, like a morning bath. He looks at the roofs of Alengka, close together and dry, and smiles.',
       cast: ['hanoman', 'buta', 'sinta'],
       decoys: ['cakil', 'drupadi'],
       setting: 'city',
@@ -284,8 +290,8 @@ export default {
       date: '2027-08-29',
       title: 'Hanoman Obong',
       scene:
-        'Hanoman slips his bonds and leaps from roof to roof with his burning tail.',
-      tale: 'The palace burns, then the armoury, then street after street. The dalang calls this night Hanoman Obong, Hanoman burns. Rahwana watches his city glow from a high window. The monkey keeps clear of the Argasoka garden, then runs for the shore.',
+        "Hanoman slips his bonds and leaps over the giants' roofs with his burning tail. Rahwana watches from a high window.",
+      tale: 'The palace burns, then the armoury, then street after street, and the giants run with buckets far too small. The people of Alengka will call this night Hanoman Obong, Hanoman burns. The monkey keeps clear of the Argasoka garden, then runs for the shore.',
       cast: ['hanoman', 'rahwana', 'buta'],
       decoys: ['cakil', 'kumbakarna'],
       setting: 'city',
@@ -295,7 +301,7 @@ export default {
       date: '2027-08-30',
       title: 'Fire into the sea',
       scene: 'Hanoman dips his burning tail into the sea and jumps for home.',
-      tale: 'The water hisses. Behind him Alengka smokes under the morning sun. He crosses the sea in one long flight, and the punakawan see him coming from the beach where they have waited. At Maliawan, Rama has not slept.',
+      tale: 'The water hisses. Behind him Alengka smokes under the morning sun. He crosses the sea in one long flight and lands on the beach where Semar and his sons have waited all this time. He carries all four back to Maliawan on his shoulders, Bagong complaining about the height.',
       cast: ['hanoman'],
       decoys: ['sugriwa'],
       setting: 'sea',
@@ -304,7 +310,7 @@ export default {
       date: '2027-08-31',
       title: 'Hanoman returns',
       scene: "Rama holds Sinta's jewel in his hand at Maliawan.",
-      tale: 'Rama weeps over the jewel and then smiles: she lives, and she waits. Sugriwa calls the army together. Across the sea, in the smoke of Alengka, Wibisana goes to his brother once more to beg him to give Sinta back.',
+      tale: "Hanoman puts the hair jewel in Rama's hand and tells him everything. Rama weeps over it, then smiles: she lives, and she waits. Sugriwa calls the monkey army together. Rama walks down to the shore and looks at the water between him and Alengka. “Then we cross it,” he says.",
       cast: ['rama'],
       decoys: ['lesmana', 'arjuna'],
       setting: 'camp',

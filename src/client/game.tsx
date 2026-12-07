@@ -207,17 +207,6 @@ const firstTip = (puzzle: PuzzlePublic): string | null => {
 
 type Toast = { text: string; id: number };
 
-/** "Bima stands where yesterday's scene ended." for puppets carried over */
-const carried = (p: PuzzlePublic): string => {
-  const names = p.continues.map((id) => figure(id).name);
-  if (names.length === 0) return '';
-  const who =
-    names.length === 1
-      ? names[0]
-      : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
-  return `${who} ${names.length === 1 ? 'stands' : 'stand'} where yesterday's scene ended. `;
-};
-
 const App = () => {
   const [data, setData] = useState<TodayResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -728,7 +717,7 @@ const App = () => {
       )}
 
       <p className="coach" aria-live="polite">
-        {coach ?? (mode === 'daily' ? `${carried(puzzle)}${puzzle.scene}` : '')}
+        {coach ?? (mode === 'daily' ? puzzle.scene : '')}
       </p>
       {guide && <p className="guide">{guide}</p>}
 

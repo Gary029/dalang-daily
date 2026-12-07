@@ -10,8 +10,8 @@ export default {
       date: '2027-09-01',
       title: 'Wibisana begs his brother',
       scene:
-        'The smoke of Hanoman Obong still hangs over Alengka. Wibisana kneels before Rahwana.',
-      tale: "Give Sinta back, Wibisana says: a monkey burned your city, and the monkey's master is coming with an army. Rahwana hears only a brother who takes the enemy's side. Across the hall, the giant Kumbakarna has been listening.",
+        'The smoke of the burning still hangs over Alengka. Wibisana kneels before Rahwana on the scorched floor of the hall.',
+      tale: "“Give Sinta back,” Wibisana says. “A monkey burned your city, and the monkey's master is coming with an army.” Rahwana hears only a brother taking the enemy's side. Across the hall, the giant Kumbakarna has been listening, and now he gets to his feet.",
       cast: ['rahwana', 'wibisana'],
       decoys: ['kumbakarna', 'sengkuni'],
       setting: 'palace',
@@ -20,8 +20,8 @@ export default {
       date: '2027-09-02',
       title: 'Kumbakarna says the same',
       scene:
-        'Kumbakarna, the huge brother who sleeps for months, tells Rahwana he was wrong to take Sinta.',
-      tale: "Kumbakarna has always said the abduction shamed Alengka. Now he says it to the king's face, in front of the court. Rahwana rises from his throne, shaking with anger.",
+        'Kumbakarna, the huge brother who sleeps for months, tells Rahwana to his face that taking Sinta has shamed Alengka.',
+      tale: "He has said it in his own hall for a year. Now he says it before the whole court: “You stole another man's wife, and the country will pay for it.” Rahwana rises from his throne, shaking, and points both his brothers to the door.",
       cast: ['kumbakarna', 'rahwana'],
       decoys: ['buta', 'bima'],
       setting: 'palace',
@@ -29,8 +29,9 @@ export default {
     {
       date: '2027-09-03',
       title: 'Both brothers driven out',
-      scene: 'Rahwana drives Wibisana and Kumbakarna out of his court.',
-      tale: 'The dalang calls this scene Wibisana tundhung, Wibisana sent away. Kumbakarna goes back to his own hall and lies down to sleep. Wibisana walks to the shore. He has no army and no ship, only the knowledge of Alengka in his head.',
+      scene:
+        "Wibisana and Kumbakarna walk out of their brother's court together, and the gates close behind them.",
+      tale: 'At the foot of the steps the brothers part. Kumbakarna goes back to his own hall and lies down. “Wake me when Alengka needs me,” he says, “not when he does.” Wibisana walks to the shore with no army and no ship, only the knowledge of Alengka in his head.',
       cast: ['wibisana', 'kumbakarna'],
       decoys: ['rahwana', 'buta'],
       setting: 'palace',
@@ -39,8 +40,8 @@ export default {
       date: '2027-09-04',
       title: 'A giant at Maliawan',
       scene:
-        'Wibisana arrives at the monkey camp. Sugriwa wants him tied up as a spy.',
-      tale: "A brother of Rahwana in the camp, Sugriwa growls, is a knife at Rama's back. Hanoman has seen Wibisana in Rahwana's court and says he stood up for a messenger when no one else did. They bring him to Rama.",
+        'Wibisana arrives at the monkey camp at Maliawan. Sugriwa wants him tied up as a spy, and Hanoman steps between them.',
+      tale: "“A brother of Rahwana in our camp is a knife at Rama's back,” Sugriwa growls. Hanoman saw this giant in Rahwana's court: he was the one who spoke up for a messenger when no one else would. Sugriwa lowers his fist, and they bring Wibisana to Rama's tent.",
       cast: ['wibisana', 'sugriwa', 'hanoman'],
       decoys: ['lesmana', 'arjuna'],
       setting: 'camp',
@@ -50,7 +51,7 @@ export default {
       title: 'Rama takes him in',
       scene:
         'Wibisana kneels before Rama and Lesmana. Rama raises him to his feet.',
-      tale: "In the Ramayana, Rama has sea water brought and anoints Wibisana there and then as the future king of Alengka. The crown Rahwana wears is promised to the brother he threw out. Wibisana becomes Rama's counsellor. Now the sea lies between them and the war.",
+      tale: 'Rama has a bowl of sea water brought and anoints Wibisana there and then. “The crown your brother wears is yours,” he says, “when this is over.” Lesmana looks out at the water. Wibisana has a king again, and the sea still lies between them and Alengka.',
       cast: ['rama', 'wibisana', 'lesmana'],
       decoys: ['arjuna', 'kumbakarna'],
       setting: 'camp',
@@ -60,7 +61,7 @@ export default {
       date: '2027-09-06',
       title: 'Rama at the shore',
       scene: 'Rama stands on the beach and asks the sea for a way across.',
-      tale: 'A monkey can leap the sea, but an army cannot. Rama waits on the shore for an answer, and the waves keep rolling in as before. His patience is running out, and he reaches for his bow.',
+      tale: 'A monkey can leap the sea, but an army cannot. Rama waits on the sand for an answer, day after day, and the waves roll in as they always have. One morning he stops waiting and reaches for his bow.',
       cast: ['rama'],
       decoys: ['arjuna'],
       setting: 'sea',
@@ -68,9 +69,8 @@ export default {
     {
       date: '2027-09-07',
       title: 'Batara Baruna rises',
-      scene:
-        'Rama aims an arrow at the sea. The sea god Baruna rises from the waves.',
-      tale: 'Baruna begs Rama to lower his bow. He cannot dry up the ocean, he says, but he will let the monkeys fill it in. Rama gives the order to Sugriwa: build a road of stone to Alengka.',
+      scene: 'Rama draws his bow at the sea, and the water begins to boil.',
+      tale: 'The sea god Batara Baruna rises from the waves and begs him to lower it. “I cannot dry up the ocean,” he says, “but I will hold up whatever your monkeys throw in.” Rama lowers the bow and sends word to Sugriwa: build a road of stone to Alengka.',
       cast: ['rama'],
       decoys: ['guru', 'arjuna'],
       setting: 'sea',
@@ -80,7 +80,7 @@ export default {
       title: 'Rama Tambak',
       scene:
         'Sugriwa and Hanoman lead the monkeys, carrying rocks and whole hills into the sea.',
-      tale: 'The dalang calls this lakon Rama Tambak, from tambak, to dam or fill the water. The monkeys work day and night, and the causeway creeps out toward Alengka. One morning they come back to find the work of the night gone.',
+      tale: "The monkeys work day and night, singing as they haul, and the causeway creeps out toward Alengka. Hanoman carries hills on his back. Sugriwa counts the stones laid by dusk and goes to sleep pleased. In the morning they come down to the water and find the night's work gone.",
       cast: ['sugriwa', 'hanoman'],
       decoys: ['bima', 'buta'],
       setting: 'sea',
@@ -88,8 +88,9 @@ export default {
     {
       date: '2027-09-09',
       title: 'The causeway falls',
-      scene: 'Each night the stones sink and the causeway breaks apart.',
-      tale: 'Sugriwa says the sea is eating their work. Hanoman says the sea gave its word, so someone else is eating it. He watches the water at dusk and sees claws move beneath the surface.',
+      scene:
+        'At dawn Sugriwa and Hanoman stand on the shore. The stones have sunk again, and the causeway lies broken.',
+      tale: '“The sea is eating our work,” says Sugriwa. “The sea gave its word,” says Hanoman. “Someone else is eating it.” That evening he sits on the last stone and watches the water. Below the surface, something with claws is moving.',
       cast: ['sugriwa', 'hanoman'],
       decoys: ['buta', 'cakil'],
       setting: 'sea',
@@ -98,8 +99,8 @@ export default {
       date: '2027-09-10',
       title: 'Yuyu Rumpung',
       scene:
-        'In Alengka, Rahwana laughs. His crab-giant Yuyu Rumpung and his crabs are tearing the causeway apart.',
-      tale: 'In many tellings Yuyu Rumpung is a giant in the shape of a crab, who can live under the sea. Rahwana sent him to break every stone the monkeys lay. Tonight a white monkey is waiting for him in the water.',
+        'In Alengka, Rahwana laughs. His crab-giant Yuyu Rumpung bows before him, salt water still running off his shell.',
+      tale: 'Yuyu Rumpung can live under the sea, and every night his crabs pull down what the monkeys build. “Break every stone,” Rahwana tells him, “and I will make you a lord.” The crab-giant scuttles back to the water. Tonight a white monkey is waiting there.',
       cast: ['rahwana', 'buta'],
       decoys: ['kumbakarna', 'cakil'],
       setting: 'palace',
@@ -108,8 +109,8 @@ export default {
       date: '2027-09-11',
       title: 'Hanoman under the sea',
       scene:
-        'Hanoman dives after the crab-giant and fights him on the sea floor.',
-      tale: "Yuyu Rumpung pinches and Hanoman tears off his claws. The crab-giant dies and his crabs scatter. In the following days the causeway reaches the shore of Alengka, and Rama's army crosses and camps at Suwelagiri, under the walls.",
+        'Hanoman dives after the crab-giant and fights him on the sea floor. Sugriwa waits on the causeway above.',
+      tale: "Yuyu Rumpung pinches, and Hanoman tears off his claws. The crab-giant dies and his crabs scatter into the deep. Within days the causeway touches the shore of Alengka, and Rama's army crosses and makes camp at Suwelagiri, under the walls.",
       cast: ['hanoman', 'buta', 'sugriwa'],
       decoys: ['cakil', 'kumbakarna'],
       setting: 'sea',
@@ -118,8 +119,8 @@ export default {
       date: '2027-09-12',
       title: 'The snake arrows',
       scene:
-        'Indrajit shoots from the clouds. His arrows become snakes that bind Rama and Lesmana.',
-      tale: 'The Nagapasa wraps the princes and half the monkey army in coils. Sugriwa cannot loosen them. Hanoman says that far to the north, on a mountain, grows a herb that can heal anything, and he leaps into the sky.',
+        'Arrows fall from the clouds over Suwelagiri and turn into snakes. They bind Rama and Lesmana, and Sugriwa tears at the coils.',
+      tale: "It is the Nagapasa of Indrajit, Rahwana's son, who shoots unseen from above. Half the monkey army lies wrapped in snakes, and Sugriwa cannot loosen a single one. Then Hanoman comes running: far to the north, he says, a mountain grows a herb that heals anything. He leaps into the sky.",
       cast: ['rama', 'lesmana', 'sugriwa'],
       decoys: ['arjuna', 'hanoman'],
       setting: 'camp',
@@ -130,7 +131,7 @@ export default {
       title: 'The healing mountain',
       scene:
         'Hanoman reaches the mountain of herbs and cannot tell which plant is the right one.',
-      tale: 'Every leaf looks the same to a monkey in a hurry. So Hanoman pulls up a piece of the mountain itself and flies back with it on his shoulders, herbs and all.',
+      tale: '“Every leaf looks the same,” Hanoman mutters, and the night is half gone. So he puts his shoulder under the peak, pulls up a piece of the mountain itself and flies south with it, herbs, rocks and all.',
       cast: ['hanoman'],
       decoys: ['sugriwa'],
       setting: 'mountain',
@@ -139,7 +140,7 @@ export default {
       date: '2027-09-14',
       title: 'The army rises',
       scene: 'Hanoman sets the mountain down at Suwelagiri.',
-      tale: 'The smell of the herbs is enough: the snakes fall away and Rama and Lesmana open their eyes. The monkeys cheer. In Alengka the giant king hears the noise and calls for his commander, the old patih Prahasta.',
+      tale: 'The smell of the herbs is enough. The snakes slide away, and Rama and Lesmana open their eyes. The monkeys cheer loud enough to be heard on the walls of Alengka, and the giant king sends his old patih, Prahasta, out to silence them.',
       cast: ['hanoman'],
       decoys: ['sugriwa', 'bima'],
       setting: 'camp',
@@ -147,8 +148,9 @@ export default {
     {
       date: '2027-09-15',
       title: 'Prahasta falls',
-      scene: 'News reaches the palace: Patih Prahasta is dead on the field.',
-      tale: 'Rahwana has lost generals, sons and nephews. Now his patih is gone too. He looks for the strongest giant left in Alengka, and remembers his brother asleep in his hall.',
+      scene:
+        'A giant runs into the palace with the news: Patih Prahasta is dead on the field. Rahwana hears it from his throne.',
+      tale: 'Rahwana has lost generals, sons and nephews, and now his patih. He looks down the hall at the giants who are left, and none of them will meet his eye. Then he remembers his brother, asleep in his own hall since the day he was driven out.',
       cast: ['rahwana', 'buta'],
       decoys: ['kumbakarna', 'sengkuni'],
       setting: 'palace',
@@ -158,7 +160,7 @@ export default {
       title: 'Waking Kumbakarna',
       scene:
         "Giants beat drums by Kumbakarna's ears, drive elephants over him and run chariots across his chest.",
-      tale: 'Kumbakarna snores on. His power to sleep was a gift of the gods, and nothing the giants try will break it. Then someone thinks of his hair.',
+      tale: "Kumbakarna snores on. His long sleep was a gift of the gods, and nothing the giants try will break it. They sit down around him, worn out. Then the smallest of them looks at the sleeper's head and thinks of his hair.",
       cast: ['kumbakarna', 'buta'],
       decoys: ['rahwana', 'bima'],
       setting: 'palace',
@@ -167,7 +169,7 @@ export default {
       date: '2027-09-17',
       title: 'Plucked awake',
       scene: 'The giants pull out a tuft of his hair, and Kumbakarna wakes.',
-      tale: 'He sits up roaring. They set mountains of food and jars of drink before him and tell him the king is waiting. Kumbakarna eats everything and walks into the throne room to hear what his brother wants.',
+      tale: 'He sits up roaring. The giants set mountains of rice and jars of drink in front of him. “The king is waiting,” they say. Kumbakarna eats everything, wipes his mouth and walks into the throne room to hear what his brother wants.',
       cast: ['kumbakarna', 'buta'],
       decoys: ['rahwana', 'cakil', 'bima'],
       setting: 'palace',
@@ -177,7 +179,7 @@ export default {
       title: 'Not for you, for Alengka',
       scene:
         'Rahwana asks Kumbakarna to fight. Kumbakarna says the war is the price of Sinta.',
-      tale: "Rahwana calls him ungrateful, and Kumbakarna vomits up every bite he ate in the palace. He will not fight for his brother's crime, he says, but the enemy is on the soil where he was born. He walks out to defend it.",
+      tale: '“You eat my rice and refuse my war,” Rahwana says, so Kumbakarna vomits up every bite he ate in the palace. “I will not fight for your crime,” he says. “But the enemy is standing on the soil where I was born.” He walks out to defend it.',
       cast: ['kumbakarna', 'rahwana', 'buta'],
       decoys: ['bima', 'cakil'],
       setting: 'palace',
@@ -187,7 +189,7 @@ export default {
       title: 'The giant on the field',
       scene:
         'Kumbakarna wades into the monkey army. Sugriwa and Hanoman run to stop him.',
-      tale: "He picks up monkeys by the handful. Sugriwa leaps onto his head and bites his nose and ears. Kumbakarna fights on, bleeding. Watching from Rama's side, Wibisana knows his brother will never stop.",
+      tale: "He scoops up monkeys by the handful. Sugriwa leaps onto his head and bites off his nose and ears, and Kumbakarna fights on, bleeding. Hanoman throws a boulder; the giant catches it and throws it back. At Rama's side, Wibisana knows his brother will not stop until he is dead.",
       cast: ['kumbakarna', 'sugriwa', 'hanoman'],
       decoys: ['bima', 'buta'],
       setting: 'camp',
@@ -196,8 +198,9 @@ export default {
     {
       date: '2027-09-20',
       title: "Wibisana's grief",
-      scene: 'Wibisana tells Rama how his brother can be brought down.',
-      tale: 'It is the hardest thing he has ever said. At court, Kumbakarna stood with him. Rama listens, then takes up his bow and walks toward the giant.',
+      scene:
+        'Wibisana watches his brother wade through the monkeys and makes up his mind.',
+      tale: 'He goes to Rama. “His arms first, then his legs,” he says. “He will not fall while he can still walk toward you.” At court, Kumbakarna stood beside him. Rama listens, then takes up his bow and goes out. Wibisana stays in the tent and does not watch.',
       cast: ['wibisana'],
       decoys: ['kumbakarna'],
       setting: 'camp',
@@ -205,8 +208,9 @@ export default {
     {
       date: '2027-09-21',
       title: "Rama's arrows",
-      scene: "Rama's arrows cut off Kumbakarna's arms.",
-      tale: "Kumbakarna keeps coming, without arms, and the monkeys scatter before him. Then Rama's arrows take both his legs. The giant lies in the dust of his own country, and still he shouts for Alengka. Rama fits one more arrow to the string.",
+      scene:
+        'Rama draws his bow as the armless giant comes on across the field.',
+      tale: "Kumbakarna keeps coming without arms, and the monkeys scatter before him. Rama's next arrows take his legs. The giant lies in the dust of his own country and still shouts for Alengka. Rama fits one more arrow to the string.",
       cast: ['rama'],
       decoys: ['arjuna', 'lesmana'],
       setting: 'camp',
@@ -215,7 +219,7 @@ export default {
       date: '2027-09-22',
       title: 'Kumbakarna Gugur',
       scene: "Rama's last arrow strikes Kumbakarna in the chest.",
-      tale: "The great giant falls, and the field goes quiet. The dalang calls this lakon Kumbakarna Gugur, Kumbakarna falls. From the walls, the king's eldest son Indrajit sees his uncle fall and goes out again with his bow.",
+      tale: "The great giant falls, and the whole field goes quiet. Monkeys and giants alike lower their weapons. On the walls, the king's son Indrajit sees his uncle fall. He takes up his bow and comes down through the gate alone.",
       cast: ['rama', 'kumbakarna'],
       decoys: ['buta', 'arjuna'],
       setting: 'camp',
@@ -223,8 +227,9 @@ export default {
     {
       date: '2027-09-23',
       title: 'Indrajit falls',
-      scene: 'Wibisana faces his nephew Indrajit on the field.',
-      tale: 'In the Javanese telling it is Wibisana, and not Lesmana, who kills Indrajit. Uncle and nephew meet in the dust under the walls. Hanoman carries the news to Rama. Now only the king of Alengka is left.',
+      scene:
+        'Wibisana walks out under the walls to meet his nephew. Hanoman goes beside him.',
+      tale: "Indrajit does not draw. “Uncle, you made me from a cloud. I was never the king's own son, and I have fought for the wrong side. Make me what I was.” Wibisana looses the arrow Dipasanjata. Indrajit's body melts into a white cloud and drifts over Alengka. Hanoman carries the news to Rama.",
       cast: ['wibisana', 'hanoman'],
       decoys: ['lesmana', 'sugriwa'],
       setting: 'camp',
@@ -232,8 +237,9 @@ export default {
     {
       date: '2027-09-24',
       title: 'The king goes out alone',
-      scene: 'Rahwana puts on his armour. There is no one left to send.',
-      tale: 'His sons are dead and his brothers are dead or gone. He still has the magic that raises him whenever his body touches the earth. He climbs into his chariot and rides out of the burned gate.',
+      scene:
+        'Rahwana puts on his armour. His last giants harness the chariot; there is no one left to send.',
+      tale: 'His sons are gone, and his brothers are dead or gone over to Rama. He still has the spell Pancasona, which raises him whenever his body touches the earth. “Let Rama kill me,” he says. “The ground will give me back.” He rides out of the burned gate.',
       cast: ['rahwana', 'buta'],
       decoys: ['kumbakarna', 'duryudana', 'cakil'],
       setting: 'city',
@@ -242,8 +248,8 @@ export default {
       date: '2027-09-25',
       title: 'Goro-goro at Suwelagiri',
       scene:
-        "The night before the last battle, the punakawan sit by Rama's tent and cannot sleep.",
-      tale: 'Petruk says the giant king comes back to life every time he falls, so the war will never end and they will never eat at home again. Gareng says that is the best news he has heard. Semar tells them both to be quiet and watch the dawn.',
+        "The night before the last battle, the punakawan Semar, Gareng and Petruk sit by Rama's tent and cannot sleep.",
+      tale: '“The giant king comes back to life every time he falls,” says Petruk. “This war will never end, and we will never eat at home again.” Gareng says that is the best news he has heard all year, since there is rice in the camp. Semar tells them both to hush and watch the dawn.',
       cast: ['semar', 'gareng', 'petruk'],
       decoys: ['bagong', 'hanoman'],
       setting: 'camp',
@@ -253,7 +259,7 @@ export default {
       title: 'Guwawijaya',
       scene:
         'Rama and Rahwana meet at last. Lesmana and the monkeys hold back the giants.',
-      tale: 'In the Javanese tradition Rama brings Rahwana down with his sacred arrow, Guwawijaya. The giant king falls. Then the ground beneath him stirs, and the body that touched the earth begins to breathe again.',
+      tale: 'Rama draws his sacred arrow, Guwawijaya, and brings the giant king down. The monkeys cheer. Then Lesmana sees the dust beneath Rahwana stir, and the body that touched the earth begins to breathe again. “He is getting up,” Lesmana says.',
       cast: ['rama', 'rahwana', 'lesmana'],
       decoys: ['arjuna', 'kumbakarna'],
       setting: 'city',
@@ -263,8 +269,8 @@ export default {
       date: '2027-09-27',
       title: 'The mountain on the king',
       scene:
-        "At Wibisana's word, Hanoman lifts a mountain and sets it on Rahwana.",
-      tale: 'The earth keeps giving the giant king his life, so Hanoman buries him under Mount Ungrungan, and the king can rise no more. Hanoman dusts off his hands and goes to tell Rama. He does not expect what Rama will say.',
+        "At Wibisana's word, Hanoman tears a mountain from the earth and carries it over the field.",
+      tale: 'The earth keeps giving the giant king his life, so the earth will hold him. Hanoman buries him under Mount Ungrungan, and the king can rise no more. Hanoman dusts off his hands and goes to tell Rama. He does not expect what Rama will say.',
       cast: ['hanoman'],
       decoys: ['sugriwa'],
       setting: 'mountain',
@@ -272,8 +278,9 @@ export default {
     {
       date: '2027-09-28',
       title: 'The guardian of the mountain',
-      scene: 'Rama tells Hanoman to guard the mountain where Rahwana lies.',
-      tale: 'It sounds like a punishment, and in some tellings it is one. Hanoman accepts it gladly, out of love for his master. Rama turns toward the Argasoka garden, where Sinta has been waiting all this time.',
+      scene:
+        'Rama stands at the foot of the new mountain and decides who must guard it.',
+      tale: '“Stay with him, Hanoman,” Rama says. “Watch this mountain as long as the world lasts.” It sounds like a punishment. Hanoman bows and takes it gladly, out of love for his master. Rama turns toward the Argasoka garden, where Sinta has waited all this time.',
       cast: ['rama'],
       decoys: ['lesmana', 'arjuna'],
       setting: 'mountain',
@@ -281,8 +288,9 @@ export default {
     {
       date: '2027-09-29',
       title: 'Rama and Sinta',
-      scene: 'Rama and Sinta meet again in the ruins of Alengka.',
-      tale: 'In the Ramayana Sinta walks into a fire to prove she has been faithful, and the fire god carries her out unhurt. Rama takes her hand. Before they go home to Ayodya, one thing remains: Alengka needs a king.',
+      scene:
+        'In the Argasoka garden, Rama and Sinta stand face to face for the first time since the golden deer.',
+      tale: 'Rama does not take her hand, and Sinta understands why. “Build a fire,” she says. She walks into the flames, and they will not touch her. She steps out with not even the hem of her cloth scorched. Only then does Rama take her hand, and he weeps.',
       cast: ['rama', 'sinta'],
       decoys: ['lesmana', 'drupadi'],
       setting: 'garden',
@@ -291,8 +299,8 @@ export default {
       date: '2027-09-30',
       title: 'Wibisana is king',
       scene:
-        'Wibisana takes the throne. Rama gives him the teaching called Hastabrata.',
-      tale: 'Wibisana builds a new capital and calls the kingdom Singgelapura. Rama goes home. In the wayang both Rama and Kresna are incarnations of the god Wisnu, and ages later Wisnu will drive a chariot at Kurusetra, where the Pandawa face the Kurawa.',
+        "Rama sets the crown of Alengka on Wibisana's head and gives him the teaching called Hastabrata.",
+      tale: "“Be like the sun, which warms everyone,” Rama says, “and like the earth, which carries everyone,” and so through all eight ways. Wibisana names his kingdom Singgelapura. In the morning Rama, Sinta and Lesmana set out for Ayodya with the monkeys singing behind them. Wibisana goes in and sits on his brother's throne.",
       cast: ['wibisana', 'rama'],
       decoys: ['kumbakarna', 'kresna'],
       setting: 'palace',

@@ -38,7 +38,7 @@ import {
  * The server's logic running in the page, for local play only.
  * ?day=N picks a day, ?warm=done skips the warm-up, ?user= names you,
  * ?ugc=<id> plays a shadow you made in this browser, ?album=all gives you
- * every card (to try the builder).
+ * every card (to try the builder), ?solved=1 opens the day already solved.
  */
 const kv = memoryKV();
 const params = new URLSearchParams(location.search);
@@ -95,6 +95,18 @@ if (params.get('warm') === 'done') {
     def: WARMUP,
     slots: WARMUP.solution,
     moves: WARMUP.par,
+  });
+}
+// ?solved=1 opens the day already solved, to look at the result card
+if (params.get('solved') === '1') {
+  await recordSolve(kv, {
+    postId: POST,
+    user: USER,
+    info,
+    def: def0,
+    slots: def0.solution,
+    moves: def0.par + 1,
+    trail: [0, 1, 1, 2, 3],
   });
 }
 if (params.get('album') === 'all') {

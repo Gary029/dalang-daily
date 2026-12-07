@@ -1128,107 +1128,13 @@ const ResultCard = (props: {
           ))}
         </div>
       )}
-      {result.tale && (
-        <div className="tale">
-          <p className="eyebrow">The story so far</p>
-          <p>{result.tale}</p>
-        </div>
-      )}
-      {result.board.length > 0 && (
-        <ol className="board" aria-label="Today's best dalang">
-          {result.board.map((r, n) => (
-            <li key={r.name} className={r.name === data.username ? 'me' : ''}>
-              <span className="place">{n + 1}</span>
-              <span className="who">u/{r.name}</span>
-              <span className="mv">
-                {r.moves}
-                {r.gold ? ' ★' : ''}
-              </span>
-            </li>
-          ))}
-          {result.myRank !== null && result.myRank > result.board.length && (
-            <li className="me">
-              <span className="place">{result.myRank}</span>
-              <span className="who">you</span>
-              <span className="mv">{result.moves}</span>
-            </li>
-          )}
-        </ol>
-      )}
-      {!data.author && !props.practice && (
-        <div
-          className={`nights ${result.weekDone ? 'done' : ''}`}
-          aria-label={`${result.weekNights} of 7 nights this week`}
-        >
-          <span className="dots">
-            {Array.from({ length: 7 }, (_, n) => (
-              <span key={n} className={n < result.weekNights ? 'full' : ''} />
-            ))}
-          </span>
-          {result.weekDone
-            ? 'Seven nights: every scene this week. It shows in your flair.'
-            : `${result.weekNights} of 7 nights this week. Solve all seven for the Seven Nights mark.`}
-        </div>
-      )}
-      <p className="muted small collect">
-        Your book: {owned} of {PUSAKA.length} pusaka
-      </p>
-      {!props.practice && (
-        <p className="oil" aria-label={`Lamp oil ${result.oil} of ${MAX_OIL}`}>
-          <span className="oil-drops">
-            {Array.from({ length: MAX_OIL }, (_, n) => (
-              <span key={n} className={n < result.oil ? 'full' : ''} />
-            ))}
-          </span>
-          {result.oilUsed > 0
-            ? `Your lamp burned ${result.oilUsed} oil through the nights you missed. Streak kept.`
-            : 'Lamp oil: each gold solve adds one. It keeps your streak if you miss a day.'}
+      {earned.length > 0 && (
+        <p className="muted small pusaka-note">
+          {earned.some((id) => result.cards[id] !== 'gold')
+            ? 'In your book now. Solve at par with no hints and it turns gold.'
+            : 'Gold, in your book now. Tap it to read its story.'}
         </p>
       )}
-      {!data.author && !props.practice && (
-        <div className="tomorrow">
-          <PuppetArt
-            id={data.tomorrow.figure}
-            style="locked"
-            className="tomorrow-art"
-          />
-          <div>
-            <p className="eyebrow">Tomorrow · {data.tomorrow.level}</p>
-            <p>
-              Who steps onto the screen next? New shadow at 07:00 WIB (00:00
-              UTC).
-            </p>
-          </div>
-        </div>
-      )}
-      <p className="muted small">
-        Your rank: {result.rank}
-        {RANKS.find((r) => r.name === result.rank)?.note
-          ? ` (${RANKS.find((r) => r.name === result.rank)!.note})`
-          : ''}
-        {result.gold ? '' : '. Solve at par with no hints for a gold pusaka.'}
-      </p>
-      {!props.practice && (
-        <div className="row">
-          <button className="btn" onClick={props.onShare}>
-            Post my result
-          </button>
-          <button className="btn ghost" onClick={() => props.onCopy(copyText)}>
-            Copy
-          </button>
-        </div>
-      )}
-      <div className="row">
-        <button className="btn ghost" onClick={props.onPicture}>
-          Picture
-        </button>
-        <button className="btn ghost" onClick={props.onAlbum}>
-          Book
-        </button>
-        <button className="btn ghost" onClick={props.onLeaders}>
-          Leaders
-        </button>
-      </div>
       {props.onMonthFilm && (
         <button className="btn wide" onClick={props.onMonthFilm}>
           Your film of {props.monthLabel} is ready
@@ -1239,14 +1145,120 @@ const ResultCard = (props: {
           Watch the week's finale
         </button>
       )}
-      {props.canMake && (
-        <button className="btn ghost wide" onClick={props.onMake}>
-          Make a shadow for others
-        </button>
+      {result.tale && (
+        <div className="tale">
+          <p className="eyebrow">The story so far</p>
+          <p>{result.tale}</p>
+        </div>
       )}
-      <button className="link-btn behind" onClick={props.onBehind}>
-        See the dalang's side
-      </button>
+      {!props.practice && (
+        <div className="row">
+          <button className="btn" onClick={props.onShare}>
+            Post my result
+          </button>
+          <button className="btn ghost" onClick={() => props.onCopy(copyText)}>
+            Copy
+          </button>
+        </div>
+      )}
+      <details className="more">
+        <summary>Leaders, your book and more</summary>
+        {result.board.length > 0 && (
+          <ol className="board" aria-label="Today's best dalang">
+            {result.board.map((r, n) => (
+              <li key={r.name} className={r.name === data.username ? 'me' : ''}>
+                <span className="place">{n + 1}</span>
+                <span className="who">u/{r.name}</span>
+                <span className="mv">
+                  {r.moves}
+                  {r.gold ? ' ★' : ''}
+                </span>
+              </li>
+            ))}
+            {result.myRank !== null && result.myRank > result.board.length && (
+              <li className="me">
+                <span className="place">{result.myRank}</span>
+                <span className="who">you</span>
+                <span className="mv">{result.moves}</span>
+              </li>
+            )}
+          </ol>
+        )}
+        {!data.author && !props.practice && (
+          <div
+            className={`nights ${result.weekDone ? 'done' : ''}`}
+            aria-label={`${result.weekNights} of 7 nights this week`}
+          >
+            <span className="dots">
+              {Array.from({ length: 7 }, (_, n) => (
+                <span key={n} className={n < result.weekNights ? 'full' : ''} />
+              ))}
+            </span>
+            {result.weekDone
+              ? 'Seven nights: every scene this week. It shows in your flair.'
+              : `${result.weekNights} of 7 nights this week. Solve all seven for the Seven Nights mark.`}
+          </div>
+        )}
+        {!props.practice && (
+          <p
+            className="oil"
+            aria-label={`Lamp oil ${result.oil} of ${MAX_OIL}`}
+          >
+            <span className="oil-drops">
+              {Array.from({ length: MAX_OIL }, (_, n) => (
+                <span key={n} className={n < result.oil ? 'full' : ''} />
+              ))}
+            </span>
+            {result.oilUsed > 0
+              ? `Your lamp burned ${result.oilUsed} oil through the nights you missed. Streak kept.`
+              : 'Lamp oil: each gold solve adds one. It keeps your streak if you miss a day.'}
+          </p>
+        )}
+        {!data.author && !props.practice && (
+          <div className="tomorrow">
+            <PuppetArt
+              id={data.tomorrow.figure}
+              style="locked"
+              className="tomorrow-art"
+            />
+            <div>
+              <p className="eyebrow">Tomorrow · {data.tomorrow.level}</p>
+              <p>
+                Who steps onto the screen next? New shadow at 07:00 WIB (00:00
+                UTC).
+              </p>
+            </div>
+          </div>
+        )}
+        <p className="muted small">
+          Your rank: {result.rank}
+          {RANKS.find((r) => r.name === result.rank)?.note
+            ? ` (${RANKS.find((r) => r.name === result.rank)!.note})`
+            : ''}
+        </p>
+        <p className="muted small collect">
+          Your book: {owned} of {PUSAKA.length} pusaka
+        </p>
+        <div className="row">
+          <button className="btn ghost" onClick={props.onPicture}>
+            Picture
+          </button>
+          <button className="btn ghost" onClick={props.onAlbum}>
+            Book
+          </button>
+          <button className="btn ghost" onClick={props.onLeaders}>
+            Leaders
+          </button>
+        </div>
+        {props.canMake && (
+          <button className="btn ghost wide" onClick={props.onMake}>
+            Make a shadow for others
+          </button>
+        )}
+        <button className="link-btn behind" onClick={props.onBehind}>
+          See the dalang's side
+        </button>
+      </details>
       <button
         className="close-x"
         onClick={props.onClose}

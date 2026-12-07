@@ -24,6 +24,12 @@ type Props = {
   /** puppet masks in stage order, for tapping a shadow to pick it */
   pickable?: { index: number; mask: Mask }[];
   onPick?: (index: number | null) => void;
+  /**
+   * Dragging a held puppet: each step across the screen walks it one place,
+   * each step up or down brings it closer to or farther from the lamp. Every
+   * step is an ordinary move (and counts as one).
+   */
+  onDragStep?: (step: 'left' | 'right' | 'near' | 'far') => void;
   /** the puppet being held, so a tap on overlapping shadows keeps it */
   picked?: number | null;
   label?: string;
@@ -87,10 +93,13 @@ export const Kelir = (props: Props) => {
    * passes to the next one underneath. A near miss (a few cells) still
    * counts; a tap on empty screen changes nothing.
    */
-  const onPointer = (e: PointerEvent<HTMLCanvasElement>) => {
-    if (!props.onPick || !canvas.current) return;
+  const pickAt = (
+    e: PointerEvent<HTMLCanvasElement>
+  ): { k: number | null; next: number | null } => {
+    const none = { k: null, next: null };
+    if (!props.onPick || !canvas.current) return none;
     const cell = cellAt(canvas.current, e.clientX, e.clientY);
-    if (!cell) return;
+    if (!cell) return none;
     const [i, j] = cell;
     const prev = lastTap.current;
     const again =
@@ -105,10 +114,17 @@ export const Kelir = (props: Props) => {
     if (hits.length > 0) {
       const held = props.picked ?? null;
       const at = held === null ? -1 : hits.indexOf(held);
-      if (at < 0) return props.onPick(hits[0]!);
-      if (again && hits.length > 1)
-        return props.onPick(hits[(at + 1) % hits.length]!);
-      return props.onPick(held);
+      // pressing keeps the puppet in hand (so it can be dragged); a second
+      // plain tap on the same spot passes to the one underneath (on release)
+      const k = at < 0 ? hits[0]! : held!;
+      props.onPick(k);
+      return {
+        k,
+        next:
+          at >= 0 && again && hits.length > 1
+            ? hits[(at + 1) % hits.length]!
+            : null,
+      };
     }
     // forgiving, but only just: the nearest shadow within a few cells
     const R = 5;
@@ -127,6 +143,70 @@ export const Kelir = (props: Props) => {
         }
     }
     if (best !== null) props.onPick(best);
+    return { k: best, next: null };
+  };
+
+  /** a drag in progress: where it began and how many steps it has made */
+  const drag = useRef<{
+    id: number;
+    x0: number;
+    y0: number;
+    axis: 'x' | 'y' | null;
+    done: number;
+    /** the puppet underneath, for a plain second tap */
+    next: number | null;
+  } | null>(null);
+
+  const onPointer = (e: PointerEvent<HTMLCanvasElement>) => {
+    const { k, next } = pickAt(e);
+    if (k === null) return;
+    drag.current = {
+      id: e.pointerId,
+      x0: e.clientX,
+      y0: e.clientY,
+      axis: null,
+      done: 0,
+      next,
+    };
+    if (!props.onDragStep) return;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      /* not capturable: the drag still works while over the screen */
+    }
+  };
+
+  const onMove = (e: PointerEvent<HTMLCanvasElement>) => {
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId || !props.onDragStep || !canvas.current)
+      return;
+    const r = canvas.current.getBoundingClientRect();
+    const dx = e.clientX - d.x0;
+    const dy = e.clientY - d.y0;
+    // the first clear direction decides the drag: across walks, up and down
+    // changes the distance to the lamp
+    if (!d.axis) {
+      if (Math.hypot(dx, dy) < 8) return;
+      d.axis = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+    }
+    // one place on the banana trunk is 24 of the screen's 200 cells
+    const stepPx = d.axis === 'x' ? (r.width * 24) / GW : r.height * 0.13;
+    const want = Math.trunc((d.axis === 'x' ? dx : -dy) / stepPx);
+    while (d.done !== want) {
+      const up = want > d.done;
+      props.onDragStep(
+        d.axis === 'x' ? (up ? 'right' : 'left') : up ? 'near' : 'far'
+      );
+      d.done += up ? 1 : -1;
+    }
+  };
+
+  const onUp = (e: PointerEvent<HTMLCanvasElement>) => {
+    const d = drag.current;
+    if (d?.id !== e.pointerId) return;
+    drag.current = null;
+    // a tap, not a drag: pass to the puppet underneath
+    if (!d.axis && d.next !== null) props.onPick?.(d.next);
   };
 
   return (
@@ -138,11 +218,30 @@ export const Kelir = (props: Props) => {
         <canvas
           ref={canvas}
           className="kelir"
-          style={{ width: size.w, height: size.h }}
+          style={{
+            width: size.w,
+            height: size.h,
+            // dragging a puppet must not scroll the page
+            ...(props.onDragStep ? { touchAction: 'none' } : {}),
+          }}
           onPointerDown={onPointer}
+          onPointerMove={onMove}
+          onPointerUp={onUp}
+          onPointerCancel={() => {
+            drag.current = null;
+          }}
           role="img"
           aria-label={props.label ?? 'The shadow screen'}
         />
+        {/* the living lamp: its light breathes, smoke and dust drift in it */}
+        <div className="kelir-life" aria-hidden="true">
+          <div className="flicker" />
+          <div className="smoke" />
+          <div className="smoke two" />
+          {[0, 1, 2, 3, 4, 5].map((n) => (
+            <span key={n} className={`mote m${n}`} />
+          ))}
+        </div>
         <div className="lamp" aria-hidden="true" />
         {props.lamps === 2 && (
           <div

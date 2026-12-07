@@ -123,9 +123,16 @@ const updateLeaders = async (
   points: number
 ) => {
   const week = Math.floor(day / 7);
-  const had = Number((await kv.hGet(k.weekPts(week), user)) ?? 0) || 0;
-  await kv.hSet(k.weekPts(week), { [user]: String(had + points) });
-  await kv.zAdd(k.leadWeek(week), { member: user, score: -(had + points) });
+  // one day scores once, however many posts show it
+  const scored = await kv.hGet(k.weekPts(week), `${user}:${day}`);
+  if (!scored) {
+    const had = Number((await kv.hGet(k.weekPts(week), user)) ?? 0) || 0;
+    await kv.hSet(k.weekPts(week), {
+      [user]: String(had + points),
+      [`${user}:${day}`]: '1',
+    });
+    await kv.zAdd(k.leadWeek(week), { member: user, score: -(had + points) });
+  }
   await kv.zAdd(k.leadStreak, { member: user, score: -profile.bestStreak });
   await kv.zAdd(k.leadGold, {
     member: user,

@@ -105,3 +105,85 @@ test('the shared result dares a friend, without the answer', () => {
   assert.match(t, /Can you beat 12\?/);
   assert.doesNotMatch(t, /"x"|\d+,\s*\d+/);
 });
+
+test('the story never points at the wrong puppet or spoils what is next', async () => {
+  const { figure } = await import('./figures.ts');
+
+  const bad: string[] = [];
+  for (const def of BANK.puzzles) {
+    const decoys = def.offered.filter((id) => !def.cast.includes(id));
+    for (const id of decoys) {
+      const name = figure(id).name;
+      if (new RegExp(`\b${name}\b`).test(def.scene))
+        bad.push(`${def.id}: scene names decoy ${name}`);
+    }
+    if (/\b(Cast|Bring) (him|her|them)\b/.test(def.scene))
+      bad.push(`${def.id}: scene gives an order`);
+    const tale = def.tale;
+    const words = tale.trim().split(/\s+/).length;
+    if (words < 20 || words > 65) bad.push(`${def.id}: tale is ${words} words`);
+    if (/\bNext (week|month)\b/.test(tale)) bad.push(`${def.id}: spoiler`);
+    if (def.scene.split(/\s+/).length > 34)
+      bad.push(`${def.id}: scene too long`);
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('global boards at their edges', async () => {
+  const kv = memoryKV();
+  // nobody yet, or a logged-out viewer: empty boards, no rank, no crash
+  const empty = await leaders(kv, null, 0);
+  assert.deepEqual(
+    [empty.week, empty.streak, empty.gold, empty.me],
+    [[], [], [], { streak: null, gold: null, week: null }]
+  );
+  // a solve far over par still scores, never below the base points
+  const def = BANK.puzzles[3]!;
+  await recordSolve(kv, {
+    postId: 't3_slow',
+    user: 'slow',
+    info: { day: 3, index: 3 },
+    def,
+    slots: def.solution,
+    moves: def.par + 500,
+  });
+  const b = await leaders(kv, 'slow', 3);
+  assert.equal(b.week[0]!.value, 10);
+  // a new calendar week starts a new weekly board, the streak board stays
+  const next = await leaders(kv, 'slow', 7);
+  assert.equal(next.week.length, 0);
+  assert.equal(next.streak[0]!.name, 'slow');
+  // a wrong shadow never reaches any board
+  await recordSolve(kv, {
+    postId: 't3_wrong',
+    user: 'cheat',
+    info: { day: 4, index: 4 },
+    def: BANK.puzzles[4]!,
+    slots: BANK.puzzles[4]!.start,
+    moves: 1,
+  });
+  const after = await leaders(kv, 'cheat', 4);
+  assert.equal(after.me.week, null);
+  assert.equal(after.me.streak, null);
+});
+
+test('seven nights does not count the same day twice or another week', async () => {
+  const kv = memoryKV();
+  const solve = (day: number, post: string) =>
+    recordSolve(kv, {
+      postId: post,
+      user: 'u',
+      info: { day, index: day },
+      def: BANK.puzzles[day]!,
+      slots: BANK.puzzles[day]!.solution,
+      moves: BANK.puzzles[day]!.par,
+    });
+  await solve(8, 't3_a');
+  const twice = await solve(8, 't3_b'); // same day, another post
+  assert.equal(twice.weekNights, 1);
+  // ...and its weekly points count once
+  assert.equal((await leaders(kv, 'u', 8)).week[0]!.value, 20);
+  const nextWeek = await solve(14, 't3_c');
+  assert.equal(nextWeek.weekNights, 1);
+  assert.equal(nextWeek.weekDone, false);
+});

@@ -47,7 +47,17 @@ import {
   type Pose,
 } from '../shared/shadow.ts';
 import { api } from './api.ts';
-import { isMuted, setMuted, solvedPhrase, tick, wrongPhrase } from './audio.ts';
+import {
+  duckMusic,
+  isMuted,
+  keprak,
+  setMuted,
+  solvedPhrase,
+  startMusic,
+  stopMusic,
+  tick,
+  wrongPhrase,
+} from './audio.ts';
 import { Kelir } from './board.tsx';
 import { Book, PusakaView } from './book.tsx';
 import { monthFilms } from './films.ts';
@@ -142,10 +152,10 @@ const dailyGuide = (args: {
   if (onStage === 0)
     return 'Tap a card in the chest below to stand a puppet on the screen.';
   if (sel === null || !slots[sel] || !held)
-    return "Tap a puppet's shadow, or its card below, to hold it. Then the buttons move it.";
+    return "Tap a puppet's shadow, or its card below, to hold it. Then drag it, or use the buttons.";
   const name = figure(puzzle.offered[sel]!).name;
   if (!meter)
-    return `Holding ${name}. Left and Right walk, Closer and Farther change the size, Tilt and Flip turn${puzzle.joints > 0 ? ', the joint buttons pose' : ''}. Make the shadow fill the gold outline exactly.`;
+    return `Holding ${name}. Drag it across to walk, up or down to change its size, Tilt and Flip turn${puzzle.joints > 0 ? ', the joint buttons pose' : ''}. Make the shadow fill the gold outline exactly.`;
   const size = count(held);
   const [spill] = spillAndGap(held, target);
   const [, gap] = scene ? spillAndGap(scene, target) : [0, count(target)];
@@ -357,6 +367,26 @@ const App = () => {
         : undefined,
     [puzzle, mode, previous]
   );
+  // the gamelan under the play: browsers only allow sound after a tap, so
+  // it starts on the first one, and follows the day on screen
+  // (the film and the finale bring their own gamelan, so it rests then)
+  const musicDay =
+    mode === 'daily' && puzzle && !film && !finale ? puzzle.weekday : null;
+  useEffect(() => {
+    if (musicDay === null) return;
+    let started = false;
+    const go = () => {
+      if (started || isMuted()) return;
+      started = true;
+      startMusic(musicDay);
+    };
+    window.addEventListener('pointerdown', go);
+    return () => {
+      window.removeEventListener('pointerdown', go);
+      if (started) stopMusic();
+    };
+  }, [musicDay]);
+
   /** the "Previously" card, once per scene */
   const [prevSeen, setPrevSeen] = useState<Record<string, true>>({});
   const solvedNow = !!(shadow && target && equal(shadow, target));
@@ -366,6 +396,7 @@ const App = () => {
   useEffect(() => {
     if (!solvedNow || !puzzle || result || reveal || sending.current) return;
     sending.current = true;
+    duckMusic(6);
     solvedPhrase();
     const t0 = performance.now();
     let raf = 0;
@@ -457,6 +488,7 @@ const App = () => {
   const tapChestCard = (k: number) => {
     setSel(k);
     if (!slots[k]) {
+      keprak();
       act((s) => {
         const out = [...s];
         out[k] = { ...DEFAULT_POSE };
@@ -643,6 +675,7 @@ const App = () => {
           onClick={() => {
             setMuted(!muted);
             setMute(!muted);
+            if (muted && puzzle && mode === 'daily') startMusic(puzzle.weekday);
           }}
           aria-label={muted ? 'Sound on' : 'Sound off'}
         >
@@ -685,6 +718,9 @@ const App = () => {
         pickable={pickable}
         picked={sel}
         onPick={(k) => setSel(k)}
+        onDragStep={(t) => {
+          if (!result && !solvedNow) runTool(t);
+        }}
         label={
           meter
             ? `Shadow screen, ${Math.round(match * 100)} percent match`

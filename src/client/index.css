@@ -1548,3 +1548,174 @@ button:focus-visible {
   background: none;
   box-shadow: none;
 }
+
+/* ---------- the living lamp: breathing light, smoke and dust ---------- */
+.kelir-life {
+  position: absolute;
+  inset: 12px;
+  border-radius: 3px;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* the blencong's oil flame never burns still: the cloth dims and brightens */
+.kelir-life .flicker {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 6%,
+    rgba(255, 214, 140, 0.32),
+    rgba(255, 214, 140, 0) 60%
+  );
+  mix-blend-mode: screen;
+  animation:
+    lamp-breathe 3.7s ease-in-out infinite,
+    lamp-shiver 0.43s steps(3, end) infinite;
+}
+.kelir-life .flicker::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(60, 30, 10, 0.12);
+  mix-blend-mode: multiply;
+  animation: lamp-dim 5.3s ease-in-out infinite;
+}
+/* thin smoke rising from the flame */
+.kelir-life .smoke {
+  position: absolute;
+  left: 46%;
+  top: -10%;
+  width: 14%;
+  height: 60%;
+  background: radial-gradient(
+    ellipse at 50% 80%,
+    rgba(90, 70, 55, 0.16),
+    rgba(90, 70, 55, 0) 65%
+  );
+  filter: blur(6px);
+  mix-blend-mode: multiply;
+  animation: smoke-rise 9s ease-in-out infinite;
+}
+.kelir-life .smoke.two {
+  left: 52%;
+  animation-duration: 12s;
+  animation-delay: -5s;
+}
+/* dust caught in the lamplight */
+.kelir-life .mote {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 240, 200, 0.75);
+  box-shadow: 0 0 4px rgba(255, 220, 150, 0.8);
+  opacity: 0;
+  animation: mote-drift 11s linear infinite;
+}
+.kelir-life .m0 {
+  left: 18%;
+  top: 70%;
+}
+.kelir-life .m1 {
+  left: 34%;
+  top: 40%;
+  animation-delay: -3s;
+  animation-duration: 13s;
+}
+.kelir-life .m2 {
+  left: 58%;
+  top: 62%;
+  animation-delay: -6s;
+}
+.kelir-life .m3 {
+  left: 72%;
+  top: 30%;
+  animation-delay: -1.5s;
+  animation-duration: 15s;
+}
+.kelir-life .m4 {
+  left: 86%;
+  top: 55%;
+  animation-delay: -8s;
+}
+.kelir-life .m5 {
+  left: 44%;
+  top: 22%;
+  animation-delay: -10s;
+  animation-duration: 12s;
+}
+@keyframes lamp-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  30% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.9;
+  }
+}
+@keyframes lamp-shiver {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(0.6%);
+  }
+  100% {
+    transform: translateX(-0.4%);
+  }
+}
+@keyframes lamp-dim {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 0.7;
+  }
+  60% {
+    opacity: 0.15;
+  }
+}
+@keyframes smoke-rise {
+  0% {
+    transform: translate(0, 30%) scaleX(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-30%, -40%) scaleX(1.6);
+    opacity: 0;
+  }
+}
+@keyframes mote-drift {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(40px, -60px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kelir-life {
+    display: none;
+  }
+}
+.recap-shadows .kelir-life,
+.recap-tonight .kelir-life {
+  display: none;
+}

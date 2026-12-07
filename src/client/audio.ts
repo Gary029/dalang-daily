@@ -23,6 +23,7 @@ export const isMuted = () => muted;
 
 export const setMuted = (m: boolean) => {
   muted = m;
+  if (m) stopMusic();
   try {
     localStorage.setItem('dalang-muted', m ? '1' : '0');
   } catch {
@@ -255,4 +256,222 @@ export const wrongPhrase = () => {
   kendang(false);
   saron(1, 0.05, 0.45);
   saron(0, 0.22, 0.45);
+};
+
+// --- the keprak and the music under the play -------------------------------------
+
+/** the keprak: metal plates hung on the chest, rattled as a puppet enters */
+const keprakClip = (a: AudioContext) => {
+  let y = 0;
+  return render(a, 'keprak', 0.32, 0.04, (t) => {
+    y += (Math.random() * 2 - 1 - y) * 0.9;
+    // three plates struck almost together, each ringing a little
+    let ring = 0;
+    for (const [f, at] of [
+      [2350, 0],
+      [3120, 0.018],
+      [2780, 0.041],
+    ] as const)
+      if (t >= at)
+        ring += Math.sin(TAU * f * (t - at)) * Math.exp(-28 * (t - at));
+    return ring * 0.5 + y * Math.exp(-35 * t) * 0.7;
+  });
+};
+
+/** a puppet steps onto the screen */
+export const keprak = () => {
+  const a = ac();
+  if (a) play(keprakClip(a), 0, 0.22);
+};
+
+/** the kenong: a high kettle gong marking the phrase */
+const kenong = (a: AudioContext, at: number, gain: number) =>
+  playOn(music, gongClip(a, 293.7, 1.8), at, gain);
+
+/**
+ * Crickets at night, from the Quest game's NightAmbience: a few insects,
+ * each trilling at its own pitch and rate, rendered once as a loop.
+ */
+const cricketsClip = (a: AudioContext) => {
+  const seconds = 9;
+  let seed = 31;
+  const rnd = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  const insects = Array.from({ length: 5 }, () => ({
+    f: 3800 + rnd() * 1200,
+    rate: 18 + rnd() * 10,
+    trill: 0.35 + rnd() * 0.4,
+    gap: 0.4 + rnd() * 1.4,
+    gain: 0.08 + rnd() * 0.06,
+    starts: [] as number[],
+  }));
+  for (const i of insects) {
+    let t0 = rnd() * 2;
+    while (t0 < seconds - i.trill) {
+      i.starts.push(t0);
+      t0 += i.trill + i.gap + rnd() * 0.6;
+    }
+  }
+  return render(a, 'crickets', seconds, 0.3, (t) => {
+    let s = 0;
+    for (const i of insects)
+      for (const t0 of i.starts) {
+        const u = t - t0;
+        if (u < 0 || u > i.trill) continue;
+        const pulse = Math.max(0, Math.sin(u * i.rate * TAU)) ** 6;
+        s +=
+          Math.sin(TAU * i.f * u) *
+          pulse *
+          Math.sin((Math.PI * u) / i.trill) *
+          i.gain;
+      }
+    return s;
+  });
+};
+
+/**
+ * Balungan for the play, one gongan each (degrees of the pelog row above),
+ * after the Quest game's scene patterns: calm early in the week, livelier
+ * mid-week, and the war pattern, faster and with more kendang, at the end.
+ */
+const GONGAN: { notes: number[]; beat: number; drum: number }[] = [
+  // Monday to Wednesday: a slow, even walk
+  {
+    notes: [2, 1, 2, 3, 2, 1, 6, 5, 3, 5, 6, 7, 6, 5, 3, 2],
+    beat: 1.05,
+    drum: 0,
+  },
+  // Thursday and Friday: the journey
+  {
+    notes: [3, 5, 3, 2, 3, 5, 6, 7, 5, 6, 5, 3, 2, 3, 2, 1],
+    beat: 0.82,
+    drum: 1,
+  },
+  // Saturday and Sunday: srepegan, the fight
+  {
+    notes: [6, 5, 6, 5, 3, 2, 3, 5, 1, 2, 3, 2, 6, 5, 3, 2],
+    beat: 0.58,
+    drum: 2,
+  },
+];
+
+let music: GainNode | null = null;
+let cricketSrc: AudioBufferSourceNode | null = null;
+let musicTimer: ReturnType<typeof setInterval> | null = null;
+let musicLevel = 0.32;
+
+const playOn = (
+  bus: GainNode | null,
+  buf: AudioBuffer,
+  at: number,
+  gain: number
+) => {
+  const a = ac();
+  if (!a || !bus) return;
+  const src = a.createBufferSource();
+  src.buffer = buf;
+  const g = a.createGain();
+  g.gain.value = gain;
+  src.connect(g).connect(bus);
+  src.start(at);
+};
+
+/**
+ * Starts the gamelan under the play (after the first tap, as browsers ask).
+ * `weekday` 0..6 picks the pattern. Safe to call again: it switches pattern.
+ */
+export const startMusic = (weekday: number) => {
+  const a = ac();
+  if (!a) return;
+  stopMusic();
+  music = a.createGain();
+  music.gain.value = 0;
+  music.gain.linearRampToValueAtTime(musicLevel, a.currentTime + 3);
+  music.connect(a.destination);
+  if (tap) music.connect(tap);
+  // the night outside the pendopo
+  cricketSrc = a.createBufferSource();
+  cricketSrc.buffer = cricketsClip(a);
+  cricketSrc.loop = true;
+  const cg = a.createGain();
+  cg.gain.value = 0.18;
+  cricketSrc.connect(cg).connect(music);
+  cricketSrc.start();
+  const g = GONGAN[weekday <= 2 ? 0 : weekday <= 4 ? 1 : 2]!;
+  let k = 0;
+  let next = a.currentTime + 0.4;
+  // a look-ahead scheduler: notes are booked a little ahead on the audio clock
+  musicTimer = setInterval(() => {
+    const c = ac();
+    if (!c || !music) return;
+    while (next < c.currentTime + 0.6) {
+      const n = k % g.notes.length;
+      const d = g.notes[n]!;
+      playOn(music, metallophone(c, degree(d), 1.6, 0.012), next, 0.42);
+      // bonang plays the note ahead between beats
+      if (g.drum > 0 || n % 2 === 1)
+        playOn(
+          music,
+          metallophone(
+            c,
+            degree(g.notes[(n + 1) % g.notes.length]!) * 2,
+            1.1,
+            0.03
+          ),
+          next + g.beat / 2,
+          0.16
+        );
+      if (n % 4 === 3) kenong(c, next, 0.18);
+      if (n === 7) playOn(music, gongClip(c, 146.8, 2.4), next, 0.22);
+      if (n === g.notes.length - 1)
+        playOn(music, gongClip(c, 73.4, 4.5), next, 0.4);
+      if (g.drum > 0 && n % 2 === 0)
+        playOn(
+          music,
+          kendangClip(c, n % 4 === 0 ? 95 : 240, n % 4 === 0 ? 0.28 : 0.14),
+          next,
+          0.12 * g.drum
+        );
+      next += g.beat;
+      k++;
+    }
+  }, 120);
+};
+
+export const stopMusic = () => {
+  if (musicTimer) clearInterval(musicTimer);
+  musicTimer = null;
+  try {
+    cricketSrc?.stop();
+  } catch {
+    /* already stopped */
+  }
+  cricketSrc = null;
+  if (music && ctx) {
+    const m = music;
+    m.gain.cancelScheduledValues(ctx.currentTime);
+    m.gain.setValueAtTime(m.gain.value, ctx.currentTime);
+    m.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.6);
+    setTimeout(() => m.disconnect(), 800);
+  }
+  music = null;
+};
+
+/** dip the music under a solve or a recap, then bring it back */
+export const duckMusic = (seconds: number) => {
+  if (!music || !ctx) return;
+  const t = ctx.currentTime;
+  music.gain.cancelScheduledValues(t);
+  music.gain.setValueAtTime(music.gain.value, t);
+  music.gain.linearRampToValueAtTime(musicLevel * 0.25, t + 0.3);
+  music.gain.linearRampToValueAtTime(musicLevel, t + seconds);
+};
+
+export const isMusicOn = () => music !== null;
+
+export const setMusicLevel = (v: number) => {
+  musicLevel = v;
+  if (music && ctx) music.gain.setTargetAtTime(v, ctx.currentTime, 0.3);
 };

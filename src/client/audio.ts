@@ -23,7 +23,10 @@ export const isMuted = () => muted;
 
 export const setMuted = (m: boolean) => {
   muted = m;
-  if (m) stopMusic();
+  if (m) {
+    stopMusic();
+    stopOpening(0.2);
+  }
   try {
     localStorage.setItem('dalang-muted', m ? '1' : '0');
   } catch {
@@ -249,7 +252,7 @@ export const solvedPhrase = () => {
     if (k === 2 || k === 6) kendang(false, k * step);
   });
   kempul(3 * step);
-  gong(7 * step);
+  bigGong(7 * step);
 };
 
 export const wrongPhrase = () => {
@@ -361,6 +364,7 @@ let music: GainNode | null = null;
 let cricketSrc: AudioBufferSourceNode | null = null;
 let musicTimer: ReturnType<typeof setInterval> | null = null;
 let musicLevel = 0.32;
+let bedSrc: AudioBufferSourceNode | null = null;
 
 const playOn = (
   bus: GainNode | null,
@@ -399,6 +403,28 @@ export const startMusic = (weekday: number) => {
   cg.gain.value = 0.18;
   cricketSrc.connect(cg).connect(music);
   cricketSrc.start();
+  // the Quest game's recorded gamelan bed takes over as soon as it arrives:
+  // two tunings at once would fight, so the synthesised loop then stops
+  const bus = music;
+  void loadRec('gamelan').then((buf) => {
+    const c = ac();
+    if (!buf || !c || music !== bus || !bus) return;
+    if (musicTimer) clearInterval(musicTimer);
+    musicTimer = null;
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    src.loop = true;
+    // skip the encoder's silence at both ends so the loop doesn't gap
+    src.loopStart = 0.06;
+    src.loopEnd = Math.max(0.1, buf.duration - 0.06);
+    const g = c.createGain();
+    g.gain.value = 0;
+    // a little more present at the weekend, as the fights come
+    g.gain.linearRampToValueAtTime(weekday >= 5 ? 1 : 0.8, c.currentTime + 2.5);
+    src.connect(g).connect(bus);
+    src.start(c.currentTime + 0.05, 0.06);
+    bedSrc = src;
+  });
   const g = GONGAN[weekday <= 2 ? 0 : weekday <= 4 ? 1 : 2]!;
   let k = 0;
   let next = a.currentTime + 0.4;
@@ -449,6 +475,12 @@ export const stopMusic = () => {
     /* already stopped */
   }
   cricketSrc = null;
+  try {
+    bedSrc?.stop(ctx ? ctx.currentTime + 0.7 : 0);
+  } catch {
+    /* already stopped */
+  }
+  bedSrc = null;
   if (music && ctx) {
     const m = music;
     m.gain.cancelScheduledValues(ctx.currentTime);
@@ -475,3 +507,160 @@ export const setMusicLevel = (v: number) => {
   musicLevel = v;
   if (music && ctx) music.gain.setTargetAtTime(v, ctx.currentTime, 0.3);
 };
+
+// --- the Quest game's recordings ---------------------------------------------------
+//
+// Dalang Quest's own recorded gamelan and stage sounds, compressed into
+// public/audio. Each is fetched once and decoded; until it arrives (or if it
+// cannot be fetched) the synthesised version above plays instead.
+
+type Rec =
+  | 'gamelan'
+  | 'opening'
+  | 'cempala'
+  | 'gong'
+  | 'kendang-roll'
+  | 'miss'
+  | 'pickup'
+  | 'cheer'
+  | 'saweran';
+
+const recs = new Map<Rec, AudioBuffer | null>();
+const loading = new Map<Rec, Promise<AudioBuffer | null>>();
+
+const loadRec = (name: Rec): Promise<AudioBuffer | null> => {
+  const a = ac();
+  if (!a) return Promise.resolve(null);
+  const have = loading.get(name);
+  if (have) return have;
+  const p = fetch(`${import.meta.env.BASE_URL}audio/${name}.mp3`)
+    .then((r) =>
+      r.ok ? r.arrayBuffer() : Promise.reject(new Error(r.statusText))
+    )
+    .then((b) => a.decodeAudioData(b))
+    .then((buf) => {
+      recs.set(name, buf);
+      return buf;
+    })
+    .catch(() => {
+      recs.set(name, null);
+      return null;
+    });
+  loading.set(name, p);
+  return p;
+};
+
+/** fetch the short stage sounds early, so the first knock is already there */
+const preloadSfx = () => {
+  for (const n of [
+    'cempala',
+    'gong',
+    'pickup',
+    'miss',
+    'kendang-roll',
+  ] as Rec[])
+    void loadRec(n);
+};
+
+/** plays a recording if it has arrived; false means use the synthesised one */
+const playRec = (name: Rec, gain: number, at = 0): boolean => {
+  const buf = recs.get(name);
+  const a = ac();
+  if (!buf || !a) {
+    void loadRec(name);
+    return false;
+  }
+  play(buf, at, gain);
+  return true;
+};
+
+/** the cempala knock on every move: the real wooden knocker when loaded */
+export const knock = () => {
+  preloadSfx();
+  if (!playRec('cempala', 0.5)) tick();
+};
+
+/** a puppet lifted from the chest onto the screen */
+export const lift = () => {
+  if (!playRec('pickup', 0.45)) keprak();
+};
+
+/** the big gong: the recorded one when loaded */
+export const bigGong = (at = 0) => {
+  if (!playRec('gong', 0.6, at)) gong(at);
+};
+
+export const kendangRoll = () => {
+  if (!playRec('kendang-roll', 0.5)) {
+    kendang(true);
+    kendang(true, 0.12);
+    kendang(false, 0.26);
+  }
+};
+
+/** not quite: the Quest game's miss */
+export const miss = () => {
+  if (!playRec('miss', 0.5)) wrongPhrase();
+};
+
+/** the audience cheers a gold solve */
+export const cheer = () => {
+  void loadRec('cheer').then((b) => b && playRec('cheer', 0.35));
+};
+
+/** saweran: coins tossed to the dalang when a pusaka is won */
+export const saweran = () => {
+  void loadRec('saweran').then((b) => b && playRec('saweran', 0.45));
+};
+
+let opening: { src: AudioBufferSourceNode; g: GainNode } | null = null;
+
+/**
+ * The opening music for the recap. It starts quietly and is faded out when
+ * the play begins. Browsers hold it until the first tap.
+ */
+export const startOpening = () => {
+  const a = ac();
+  if (!a || opening) return;
+  void loadRec('opening').then((buf) => {
+    const c = ac();
+    if (!buf || !c || opening) return;
+    const src = c.createBufferSource();
+    src.buffer = buf;
+    const g = c.createGain();
+    g.gain.value = 0;
+    g.gain.linearRampToValueAtTime(0.55, c.currentTime + 1.5);
+    src.connect(g).connect(c.destination);
+    src.start();
+    opening = { src, g };
+    src.onended = () => {
+      if (opening?.src === src) opening = null;
+    };
+  });
+};
+
+export const stopOpening = (fade = 1.5) => {
+  const o = opening;
+  opening = null;
+  if (!o || !ctx) return;
+  const t = ctx.currentTime;
+  o.g.gain.cancelScheduledValues(t);
+  o.g.gain.setValueAtTime(o.g.gain.value, t);
+  o.g.gain.linearRampToValueAtTime(0, t + fade);
+  try {
+    o.src.stop(t + fade + 0.05);
+  } catch {
+    /* already stopped */
+  }
+};
+
+/** wake the sound on a tap (browsers keep it asleep until one) */
+export const wakeAudio = () => {
+  ac();
+};
+
+// dev only: lets the browser checks see the sound state
+if (import.meta.env.DEV)
+  Object.assign(window, {
+    __dalangAudio: { isMusicOn, hasBed: () => bedSrc !== null },
+  });

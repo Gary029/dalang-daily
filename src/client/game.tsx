@@ -48,15 +48,17 @@ import {
 } from '../shared/shadow.ts';
 import { api } from './api.ts';
 import {
+  cheer,
   duckMusic,
   isMuted,
-  keprak,
+  knock,
+  lift,
+  miss,
+  saweran,
   setMuted,
   solvedPhrase,
   startMusic,
   stopMusic,
-  tick,
-  wrongPhrase,
 } from './audio.ts';
 import { Kelir } from './board.tsx';
 import { Book, PusakaView } from './book.tsx';
@@ -410,10 +412,12 @@ const App = () => {
       .solve({ puzzleId: puzzle.id, actions: actions.current })
       .then((r) => {
         if (!r.ok) {
-          wrongPhrase();
+          miss();
           say(r.message ?? 'Not quite');
           return;
         }
+        if (r.gold) cheer();
+        if (r.newCards.length > 0) saweran();
         setCards(r.cards);
         setBook({ met: r.met, read: r.read, scenes: r.scenes });
         setSentTrail([...trail.current]);
@@ -440,7 +444,7 @@ const App = () => {
           matchRatio(shadowOf(puzzle.offered, next, puzzle.lamps), target)
         )
       );
-    tick();
+    knock();
     setHistory((h) => [...h.slice(-60), slots]);
     setSlots(next);
     setMoves((m) => m + 1);
@@ -459,7 +463,7 @@ const App = () => {
         matchRatio(shadowOf(puzzle.offered, prev, puzzle.lamps), target)
       )
     );
-    tick();
+    knock();
     setSlots(prev);
     setMoves((m) => m + 1);
   };
@@ -488,7 +492,7 @@ const App = () => {
   const tapChestCard = (k: number) => {
     setSel(k);
     if (!slots[k]) {
-      keprak();
+      lift();
       act((s) => {
         const out = [...s];
         out[k] = { ...DEFAULT_POSE };

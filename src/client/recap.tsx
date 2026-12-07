@@ -5,7 +5,15 @@ import {
   ornamentsFor,
 } from '../shared/ornaments.ts';
 import type { PuzzlePublic } from '../shared/puzzle.ts';
-import { gong, kempul, saron } from './audio.ts';
+import {
+  bigGong,
+  kendangRoll,
+  kempul,
+  saron,
+  startOpening,
+  stopOpening,
+  wakeAudio,
+} from './audio.ts';
 import { Kelir } from './board.tsx';
 
 /**
@@ -69,8 +77,9 @@ export const Recap = (props: {
 
   // the gamelan marks the moments (silent until the page may play sound)
   useEffect(() => {
-    if (step === 2) gong();
+    if (step === 2) bigGong();
     if (step === 3) {
+      kendangRoll();
       kempul();
       [4, 5, 7, 8].forEach((d, n) => saron(d, 0.25 + n * 0.16, 0.35));
     }
@@ -97,7 +106,21 @@ export const Recap = (props: {
     [puzzle, opens]
   );
 
-  const next = () => setStep((s) => (s < 3 ? ((s + 1) as Step) : s));
+  const next = () => {
+    wakeAudio();
+    setStep((s) => (s < 3 ? ((s + 1) as Step) : s));
+  };
+
+  // the Quest game's opening music under the recap, faded out on Begin
+  useEffect(() => {
+    startOpening();
+    const wake = () => wakeAudio();
+    window.addEventListener('pointerdown', wake);
+    return () => {
+      window.removeEventListener('pointerdown', wake);
+      stopOpening();
+    };
+  }, []);
 
   return (
     <div
@@ -177,6 +200,7 @@ export const Recap = (props: {
               className="btn recap-begin"
               onClick={(e) => {
                 e.stopPropagation();
+                stopOpening();
                 props.onDone();
               }}
             >

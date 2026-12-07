@@ -96,7 +96,7 @@ export const Book = (props: {
             ['wayang', `Wayang ${metCount}/${FIGURES.length}`],
             [
               'lakon',
-              `Lakon ${props.read.filter((id) => id !== 'warmup').length}/${told}`,
+              `Story ${props.read.filter((id) => id !== 'warmup' && dayOfTale(id) <= props.today).length}/${told}`,
             ],
           ] as const
         ).map(([id, label]) => (

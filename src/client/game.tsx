@@ -15,7 +15,7 @@ import type {
   SolveResponse,
   TodayResponse,
 } from '../shared/api.ts';
-import { MAX_OIL, rankFor } from '../shared/api.ts';
+import { MAX_OIL, RANKS, rankFor } from '../shared/api.ts';
 import { shareText } from '../shared/share.ts';
 import { SETS, figure } from '../shared/figures.ts';
 import { ornamentShapes, ornamentsFor } from '../shared/ornaments.ts';
@@ -779,7 +779,7 @@ const App = () => {
               )}
             </>
           ) : (
-            <span className="muted">Tap a shadow or a puppet to hold it</span>
+            <span className="muted">No puppet in hand</span>
           )}
         </div>
         <div className="pad">
@@ -1097,26 +1097,19 @@ const ResultCard = (props: {
       <h2 className="display">
         {result.gold ? 'Gold at par' : 'The shadow is true'}
       </h2>
-      <div className="stats">
-        <div>
-          <b>100%</b>
-          <span>match</span>
-        </div>
-        <div>
-          <b className={result.moves <= result.par ? 'good' : ''}>
-            {result.moves}
-          </b>
-          <span>moves, par {result.par}</span>
-        </div>
-        <div>
-          <b>{result.streak}</b>
-          <span>day streak</span>
-        </div>
-        <div>
-          <b>{pct}%</b>
-          <span>solved today</span>
-        </div>
-      </div>
+      <p className="result-line">
+        <b className={result.moves <= result.par ? 'good' : ''}>
+          {result.moves} moves
+        </b>{' '}
+        against a par of {result.par}
+        {!props.practice && !data.author && result.streak > 0 && (
+          <>
+            {' '}
+            · day <b>{result.streak}</b> of your streak
+          </>
+        )}
+        {!props.practice && <> · {pct}% of players solved it</>}
+      </p>
       {earned.length > 0 && (
         <div className="earned">
           {earned.map((id) => (
@@ -1180,16 +1173,18 @@ const ResultCard = (props: {
       <p className="muted small collect">
         Your book: {owned} of {PUSAKA.length} pusaka
       </p>
-      <p className="oil" aria-label={`Lamp oil ${result.oil} of ${MAX_OIL}`}>
-        <span className="oil-drops">
-          {Array.from({ length: MAX_OIL }, (_, n) => (
-            <span key={n} className={n < result.oil ? 'full' : ''} />
-          ))}
-        </span>
-        {result.oilUsed > 0
-          ? `Your lamp burned ${result.oilUsed} oil through the nights you missed. Streak kept.`
-          : 'Lamp oil: each gold solve adds one. It keeps your streak if you miss a day.'}
-      </p>
+      {!props.practice && (
+        <p className="oil" aria-label={`Lamp oil ${result.oil} of ${MAX_OIL}`}>
+          <span className="oil-drops">
+            {Array.from({ length: MAX_OIL }, (_, n) => (
+              <span key={n} className={n < result.oil ? 'full' : ''} />
+            ))}
+          </span>
+          {result.oilUsed > 0
+            ? `Your lamp burned ${result.oilUsed} oil through the nights you missed. Streak kept.`
+            : 'Lamp oil: each gold solve adds one. It keeps your streak if you miss a day.'}
+        </p>
+      )}
       {!data.author && !props.practice && (
         <div className="tomorrow">
           <PuppetArt
@@ -1207,26 +1202,31 @@ const ResultCard = (props: {
         </div>
       )}
       <p className="muted small">
-        {result.rank}
-        {result.gold ? '' : ' · match at par with no hints for gold'}
+        Your rank: {result.rank}
+        {RANKS.find((r) => r.name === result.rank)?.note
+          ? ` (${RANKS.find((r) => r.name === result.rank)!.note})`
+          : ''}
+        {result.gold ? '' : '. Solve at par with no hints for a gold pusaka.'}
       </p>
+      {!props.practice && (
+        <div className="row">
+          <button className="btn" onClick={props.onShare}>
+            Post my result
+          </button>
+          <button className="btn ghost" onClick={() => props.onCopy(copyText)}>
+            Copy
+          </button>
+        </div>
+      )}
       <div className="row">
-        <button className="btn" onClick={props.onShare}>
-          Comment
-        </button>
-        <button className="btn ghost" onClick={() => props.onCopy(copyText)}>
-          Copy
+        <button className="btn ghost" onClick={props.onPicture}>
+          Picture
         </button>
         <button className="btn ghost" onClick={props.onAlbum}>
           Book
         </button>
-      </div>
-      <div className="row">
-        <button className="btn ghost" onClick={props.onPicture}>
-          <Icon name="image" size={16} /> Save picture
-        </button>
         <button className="btn ghost" onClick={props.onLeaders}>
-          <Icon name="trophy" size={16} /> Leaders
+          Leaders
         </button>
       </div>
       {props.onMonthFilm && (

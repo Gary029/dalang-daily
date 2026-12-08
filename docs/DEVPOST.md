@@ -212,9 +212,9 @@ over a week and a month, in one place.
 4. **Open the book** (top left): the pusaka you earned, the wayang you met,
    the chapters you unlocked, and **Films** (your scenes played back with
    the gamelan; "Save as video" where the browser can record).
-   Open the game with `?album=all` on the local build to fill the book and
-   see **the last scene**: with all 69 pusaka you become Dalang Sejati and
-   the gunungan is planted to close the year.
+   The book's top line has **Preview it** for **the last scene**: with all
+   69 pusaka a player becomes Dalang Sejati and the gunungan is planted to
+   close the year (on the demo post only, so you need not play a year).
 5. **Make a shadow** (in the book, or on a result card) from the wayang you
    have met; the solver checks it has one answer before it can be posted.
 6. **Comment** posts a spoiler-free result under your name that dares the

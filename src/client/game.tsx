@@ -1003,6 +1003,7 @@ const App = () => {
             setAlbum(false);
             setEnding(true);
           }}
+          preview={data.practice.length > 0}
           onMake={
             data.username && Object.keys(book.met).length >= 2
               ? () => {

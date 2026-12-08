@@ -55,6 +55,8 @@ export const Book = (props: {
   onFilm: (title: string, scenes: SceneShot[]) => void;
   /** the last scene, once every pusaka is in the book */
   onEnding: () => void;
+  /** the start-here post: judges may preview the last scene */
+  preview: boolean;
 }) => {
   const [tab, setTab] = useState<Tab>('pusaka');
   const owned = Object.keys(props.cards).length;
@@ -100,6 +102,14 @@ export const Book = (props: {
           <p className="muted small">
             Fill the book with all {PUSAKA.length} pusaka to see the last scene.{' '}
             {PUSAKA.length - owned} to go.
+            {props.preview && (
+              <>
+                {' '}
+                <button className="link-btn" onClick={props.onEnding}>
+                  Preview it
+                </button>
+              </>
+            )}
           </p>
         )}
       </div>

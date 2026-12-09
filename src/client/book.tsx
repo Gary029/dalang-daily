@@ -3,7 +3,7 @@ import type { CardGrade, SceneShot } from '../shared/api.ts';
 import { RANKS, rankFor } from '../shared/api.ts';
 import { FIGURES, SETS, figure } from '../shared/figures.ts';
 import { PUSAKA, pusaka } from '../shared/pusaka.ts';
-import { dayNumber } from '../shared/puzzle.ts';
+import { dayNumber, monthOf } from '../shared/puzzle.ts';
 import tales from '../shared/tales.json';
 import { lakonScenes, monthFilms } from './films.ts';
 import { Icon, KAWUNG, PuppetArt, PusakaArt } from './ui.tsx';
@@ -57,6 +57,8 @@ export const Book = (props: {
   onEnding: () => void;
   /** the start-here post: judges may preview the last scene */
   preview: boolean;
+  /** the start-here post: this month so far, posed as the answers */
+  monthPreview: SceneShot[];
 }) => {
   const [tab, setTab] = useState<Tab>('pusaka');
   const owned = Object.keys(props.cards).length;
@@ -241,6 +243,23 @@ export const Book = (props: {
                 </p>
               )}
             </div>
+            {props.monthPreview.length > 0 && (
+              <p className="muted small">
+                A month of nights makes a long film.{' '}
+                <button
+                  className="link-btn"
+                  onClick={() =>
+                    props.onFilm(
+                      `${monthOf(props.monthPreview[0]!.day).label} so far`,
+                      props.monthPreview
+                    )
+                  }
+                >
+                  Preview {monthOf(props.monthPreview[0]!.day).label} so far
+                </button>{' '}
+                ({props.monthPreview.length} nights)
+              </p>
+            )}
           </section>
           {started.map((l) => (
             <section key={l} className="set">

@@ -232,6 +232,11 @@ const App = () => {
   const [history, setHistory] = useState<Slot[][]>([]);
   const [moves, setMoves] = useState(0);
   const [result, setResult] = useState<SolveResponse | null>(null);
+  /** the result card you closed, so a button can bring it back */
+  const [closed, setClosed] = useState<{
+    id: string;
+    result: SolveResponse;
+  } | null>(null);
   const [glow, setGlow] = useState(0);
   /** solved, now showing the dalang's side before the result */
   const [reveal, setReveal] = useState<SolveResponse | null>(null);
@@ -268,6 +273,13 @@ const App = () => {
   const [tip, setTip] = useState<string | null>(null);
   const [cards, setCards] = useState<Record<string, CardGrade>>({});
   const sending = useRef(false);
+  /**
+   * The puzzle already solved on screen. Closing the result card leaves the
+   * matching shadow up; without this the solve, and the turn-around, ran again.
+   */
+  const solvedId = useRef<string | null>(null);
+  /** today's solve from this visit, so the day button brings it back */
+  const todayDone = useRef<{ slots: Slot[]; moves: number } | null>(null);
 
   const say = useCallback((text: string) => {
     const id = Date.now();
@@ -288,6 +300,7 @@ const App = () => {
         });
         setHints(d.hints);
         if (d.solved) {
+          solvedId.current = d.puzzle.id;
           setMode('daily');
           setSlots(d.solved.slots);
           setMoves(d.solved.moves);
@@ -399,6 +412,7 @@ const App = () => {
   // solved: glow, gamelan, tell the server
   useEffect(() => {
     if (!solvedNow || !puzzle || result || reveal || sending.current) return;
+    if (solvedId.current === puzzle.id) return;
     sending.current = true;
     duckMusic(6);
     solvedPhrase();
@@ -418,6 +432,9 @@ const App = () => {
           say(r.message ?? 'Not quite');
           return;
         }
+        solvedId.current = puzzle.id;
+        if (mode === 'daily' && practice === null && data)
+          todayDone.current = { slots, moves: r.moves };
         if (r.gold) cheer();
         if (r.newCards.length > 0) saweran();
         setCards(r.cards);
@@ -433,7 +450,18 @@ const App = () => {
         sending.current = false;
       });
     return () => cancelAnimationFrame(raf);
-  }, [solvedNow, puzzle, result, reveal, slots, moves, mode, say]);
+  }, [
+    solvedNow,
+    puzzle,
+    result,
+    reveal,
+    slots,
+    moves,
+    mode,
+    say,
+    practice,
+    data,
+  ]);
 
   const act = (fn: (s: Slot[]) => Slot[] | null, action: string) => {
     if (result || solvedNow) return;
@@ -556,12 +584,15 @@ const App = () => {
     setSide('front');
     setSel(null);
     const day = k === null ? null : (data.practice[k] ?? null);
+    const done = data.solved ?? todayDone.current;
+    // a practice day starts over and can be solved again; today stays solved
+    solvedId.current = !day && done ? data.puzzle.id : null;
     if (day) {
       setSlots(day.start);
       setTip(firstTip(day));
-    } else if (data.solved) {
-      setSlots(data.solved.slots);
-      setMoves(data.solved.moves);
+    } else if (done) {
+      setSlots(done.slots);
+      setMoves(done.moves);
       setGlow(1);
     } else {
       setSlots(data.puzzle.start);
@@ -828,6 +859,14 @@ const App = () => {
             <span>{figure(id).name}</span>
           </button>
         ))}
+        {!result && closed?.id === puzzle.id && solvedNow && (
+          <button
+            className="chip reset"
+            onClick={() => setResult(closed.result)}
+          >
+            <span>Your result</span>
+          </button>
+        )}
         <button
           className="chip reset"
           onClick={undo}
@@ -933,7 +972,10 @@ const App = () => {
           result={result}
           onShare={() => void share()}
           onAlbum={() => setAlbum(true)}
-          onClose={() => setResult(null)}
+          onClose={() => {
+            setClosed({ id: puzzle.id, result });
+            setResult(null);
+          }}
           onCard={setCard}
           onBehind={() => setReplay(true)}
           practice={practice !== null}
@@ -1004,6 +1046,7 @@ const App = () => {
             setEnding(true);
           }}
           preview={data.practice.length > 0}
+          monthPreview={data.monthPreview}
           onMake={
             data.username && Object.keys(book.met).length >= 2
               ? () => {

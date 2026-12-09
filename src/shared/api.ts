@@ -84,6 +84,11 @@ export type TodayResponse = {
   practice: PuzzlePublic[];
   /** yesterday's scene in the same calendar, for the "Previously" card */
   previously: PuzzlePublic | null;
+  /**
+   * on the start-here post: this month's past days as the answers cast them,
+   * so a judge can watch a whole month's film without playing a month
+   */
+  monthPreview: SceneShot[];
 };
 
 export type HintResponse = { type: 'hint'; hints: string[] };

@@ -143,6 +143,7 @@ export const local = {
       info,
       peek: false,
       subredditName: 'dalang_daily',
+      today: day,
     }),
   hint: async (): Promise<HintResponse> => ({
     type: 'hint',

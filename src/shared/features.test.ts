@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { BANK } from './bank.ts';
-import { leaders, previousOf, recordSolve } from './game.ts';
+import { leaders, monthPreview, previousOf, recordSolve } from './game.ts';
 import { GH, GW } from './grid.ts';
 import { memoryKV } from './memkv.ts';
 import { ornamentShapes, ornamentsFor } from './ornaments.ts';
-import { toPublic } from './puzzle.ts';
+import { monthOf, toPublic } from './puzzle.ts';
 import { shareText } from './share.ts';
 
 test('every day is dressed as a scene, inside the screen', () => {
@@ -196,4 +196,15 @@ test('the last rank needs every pusaka, and Sundays have one lamp', async () => 
   assert.equal(rankFor(PUSAKA.length - 1), 'Dalang Agung');
   assert.equal(rankFor(PUSAKA.length), 'Dalang Sejati');
   for (const p of BANK.puzzles) assert.equal(p.lamps, 1, p.id);
+});
+
+test('the demo month film holds past days of one month, never today', () => {
+  const films = monthPreview(20);
+  assert.ok(films.length > 0);
+  for (const q of films) {
+    assert.ok(q.day < 20);
+    assert.equal(monthOf(q.day).key, monthOf(19).key);
+    assert.equal(q.cast.length, q.poses.length);
+  }
+  assert.equal(films[films.length - 1]!.day, 19);
 });

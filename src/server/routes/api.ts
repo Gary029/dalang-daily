@@ -74,6 +74,7 @@ api.get('/today', async (c) => {
         info,
         peek: !!c.req.query('peek'),
         subredditName: context.subredditName ?? null,
+        today: today(),
       })
     );
   } catch (error) {

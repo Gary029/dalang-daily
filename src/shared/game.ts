@@ -9,6 +9,7 @@ import {
   type Tomorrow,
   type CardGrade,
   type Profile,
+  type SceneShot,
   type SolveResponse,
   type TodayResponse,
   type TodaySolve,
@@ -23,6 +24,7 @@ import {
 import {
   LEVELS,
   dateLabel,
+  monthOf,
   hintsFor,
   isSolved,
   toPublic,
@@ -579,6 +581,8 @@ export const todayFor = async (
     info: PostInfo;
     peek: boolean;
     subredditName: string | null;
+    /** the calendar day now (a demo post's info.day is its own) */
+    today: number;
   }
 ): Promise<TodayResponse> => {
   const { postId, user, info } = a;
@@ -614,7 +618,33 @@ export const todayFor = async (
     author: ugc?.author ?? null,
     practice: isDemoPost(info) ? PRACTICE.map(toPublic) : [],
     previously: previousOf(def),
+    monthPreview: isDemoPost(info) ? monthPreview(a.today) : [],
   };
+};
+
+/**
+ * Every past day of the month so far (the month before, on the 1st), posed
+ * as the answer. Past answers are no secret, and today's is never included.
+ */
+export const monthPreview = (today: number): SceneShot[] => {
+  const key = monthOf(today - 1).key;
+  const out: SceneShot[] = [];
+  for (let day = today - 1; day >= 0 && monthOf(day).key === key; day--) {
+    const def = puzzleForDay(day);
+    const placed = def.offered.flatMap((id, k) => {
+      const pose = def.solution[k];
+      return pose ? [{ id, pose }] : [];
+    });
+    out.unshift({
+      day,
+      id: def.id,
+      cast: placed.map((q) => q.id),
+      poses: placed.map((q) => q.pose),
+      lamps: def.lamps,
+      setting: def.setting,
+    });
+  }
+  return out;
 };
 
 export { puzzleById };

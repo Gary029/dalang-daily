@@ -83,6 +83,7 @@ test('the story chapter is only sent once the shadow is solved', async () => {
     info,
     peek: false,
     subredditName: null,
+    today: 2,
   });
   assert.equal(before.tale, null);
   assert.ok(!JSON.stringify(before).includes('solution'));
@@ -94,6 +95,7 @@ test('the story chapter is only sent once the shadow is solved', async () => {
     info,
     peek: false,
     subredditName: null,
+    today: 2,
   });
   assert.equal(after.tale, r.tale);
 });
@@ -180,6 +182,7 @@ test('a player shadow plays like any post, on its own board, with no cards or st
     info,
     peek: true,
     subredditName: null,
+    today: 2,
   });
   assert.equal(t.author, 'maker');
 });
@@ -281,7 +284,11 @@ test('practice days exist only on the start-here post', async () => {
     PRACTICE.map((p) => p.weekday),
     [0, 1, 2, 3, 4, 5, 6]
   );
-  assert.equal(PRACTICE[6]!.cast.length, 3, 'the practice Sunday has three wayang');
+  assert.equal(
+    PRACTICE[6]!.cast.length,
+    3,
+    'the practice Sunday has three wayang'
+  );
   assert.equal(isDemoPost({ day: 6, index: 0 }), true, 'old demo posts');
   assert.equal(isDemoPost({ day: 9, index: 9, demo: true }), true);
   assert.equal(isDemoPost({ day: 0, index: 0 }), false, "day 0's own post");
